@@ -977,7 +977,7 @@ function compartirPantalla() {
   else aviso('No se pudo copiar: el link quedó en la barra de direcciones');
 }
 function bloqueJuego() {
-  const J = E.juego, H = J.hitos.slice().reverse();
+  const J = E.juego, H = J.hitos.toReversed();
   return `<div class="titulo-sec u-margin-top-14px"><h3>Avisos de progreso</h3></div>
     <label class="elige ${J.on ? 'on' : ''}"><input type="checkbox" data-f="juego-on" ${J.on ? 'checked' : ''} data-cambio="setJuego" data-cambio-a="[{&quot;c&quot;:1}]"><span>Mostrar avisos de progreso y retos</span></label>
     <p class="chico tenue u-margin-top-6px">Son ayudas para ver cuánto avanzaste: el cierre de cada ronda de Practicar, el estado del repaso de cada apunte, retos en los simuladores, un aviso para retomar y el registro de lo que hiciste. No hay puntos, niveles ni rachas, no te comparan con nadie y no salen de este navegador.</p>
@@ -1261,7 +1261,7 @@ function abrirMateria(id) {
     ${recursos.length ? `<div class="c">Apuntes y recursos</div>${recursos.map(r => `<p class="u-margin-2px-0"><a href="${urlSegura(r.url)}" target="_blank" rel="noopener">${esc(r.t)} ↗</a></p>`).join('')}` : ''}
     ${e.estado === 'aprobada' && !V.demo ? `<p class="fila u-margin-10px-0-0"><button class="btn lin ch" data-clic="abrirEjemplar" data-clic-a="[${arg(id)}]">Mi ejemplar</button>${juegoOn() ? `<button class="btn lin ch" data-clic="abrirRecorrido" data-clic-a="[${arg(id)}]">📋 Mi recorrido en esta materia</button>` : ''}</p>` : ''}
     <div class="titulo-sec"><h3>Parciales, entregas y finales</h3></div>
-    ${(e.examenes || []).slice().sort((a, b) => (a.fecha || '') < (b.fecha || '') ? -1 : 1).map(x => `<div class="fila u-padding-6px-0_border-bottom-1px-solid-var-borde">
+    ${(e.examenes || []).toSorted((a, b) => (a.fecha || '') < (b.fecha || '') ? -1 : 1).map(x => `<div class="fila u-padding-6px-0_border-bottom-1px-solid-var-borde">
       <span class="crece"><b>${esc(x.tipo)}</b>${x.detalle ? ' · ' + esc(x.detalle) : ''}<span class="chico tenue u-display-block">${x.fecha ? fmt(x.fecha) + (x.hora ? ', ' + esc(x.hora) + ' h' : '') : 'sin fecha'}${x.nota ? ' · nota: ' + esc(x.nota) : ''}</span></span>
       <input class="nota u-width-70px" maxlength="10" inputmode="decimal" placeholder="Nota" aria-label="Nota de ${esc(x.tipo)}" data-f="n${esc(x.id)}" value="${esc(x.nota || '')}" data-cambio="notaExamen" data-cambio-a="[${arg(id)},${arg(x.id)},{&quot;v&quot;:1}]">
       <button class="btn lin ch" data-clic="borrarExamen" data-clic-a="[${arg(id)},${arg(x.id)}]" aria-label="Borrar ${esc(x.tipo)}" data-f="b${esc(x.id)}">✕</button></div>`).join('') || '<p class="chico tenue">Todavía no cargaste fechas.</p>'}
@@ -1408,7 +1408,7 @@ function vHorarios() {
 }
 function vListo(sel, of) {
   const h = hor(), por = {};
-  sel.forEach(c => { (por[c.materia] = por[c.materia] || []).push(c); });
+  sel.forEach(c => { (por[c.materia] ??= []).push(c); });
   return `<div class="gl-tarjeta"><div class="gl-flex"><b>Tus horarios están guardados</b><span class="gl-crece"></span>
       <button class="gl-btn gl-btn--ter gl-btn--c" data-clic="editarHorarios">Cambiar materias o comisiones</button></div>
     <ul class="gl-resumen">${Object.keys(por).map(m => `<li><b>${esc(nombreMateria(m))}</b>
@@ -1584,7 +1584,7 @@ function calMes(todos, t, previo, turnos) {
   const MIO = ['mio', 'mesa', 'repaso'];
   const vis = todos.filter(e => ocultos.indexOf(calGrupo(e.tipo)) < 0 && (!soloMias || MIO.indexOf(e.tipo) >= 0));
   const porDia = {};
-  vis.forEach(e => { [e.desde, e.hasta].filter((x, i, a) => a.indexOf(x) === i).forEach(d => { (porDia[d] = porDia[d] || []).push(e); }); });
+  vis.forEach(e => { [e.desde, e.hasta].filter((x, i, a) => a.indexOf(x) === i).forEach(d => { (porDia[d] ??= []).push(e); }); });
   const primero = new Date(y, m - 1, 1), vacios = (primero.getDay() + 6) % 7, dias = new Date(y, m, 0).getDate();
   const celdas = [];
   for (let i = 0; i < vacios; i++) celdas.push('<div class="gl-cal-cel vacia" aria-hidden="true"></div>');
@@ -1742,7 +1742,7 @@ function vResumenes() {
   const faltan = D.plan.materias.filter(p => p.grupo === 'grado' && !R.materias.some(r => r.id === p.id));
   // Las que la persona cursa o tiene para final van primero.
   const est = id => (E.materias[id] || {}).estado, suya = id => est(id) === 'cursando' || est(id) === 'regular';
-  const primero = L => L.slice().sort((x, y) => suya(y.id) - suya(x.id));
+  const primero = L => L.toSorted((x, y) => suya(y.id) - suya(x.id));
   const marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';
   const nAp = R.materias.reduce((t, r) => t + r.apuntes.length, 0), nPr = R.materias.reduce((t, r) => t + r.apuntes.reduce((s, a) => s + (a.preguntas || 0), 0), 0);
   const solo = V.resFiltro === 'con', total = R.materias.length + faltan.length;
@@ -2369,10 +2369,10 @@ function vFormatos() {
   const grupo = (id, t) => `<label class="elige ${s.g[id] ? 'on' : ''}"><input type="checkbox" ${s.g[id] ? 'checked' : ''} data-cambio="fmtGrupo" data-cambio-a="[${arg(id)},{&quot;c&quot;:1}]"><span>${t}</span></label>`;
   // --- Diagrama: todos los formatos pegados en la misma esquina, a la misma escala ---
   const W = Math.max(...vis.map(f => f.ancho)), H = Math.max(...vis.map(f => f.alto)), pad = H * 0.03, fs = H / 36;
-  const orden = [...vis].sort((a, b) => b.ancho * b.alto - a.ancho * a.alto);
+  const orden = vis.toSorted((a, b) => b.ancho * b.alto - a.ancho * a.alto);
   let ultimoY = -1e9;
   const rects = orden.map(f => `<rect class="fmt-r g${f.grupo} ${f.id === sel.id ? 'sel' : ''}" x="0" y="0" width="${f.ancho}" height="${f.alto}" data-clic="fmtSel" data-clic-a="[${arg(f.id)}]"><title>${esc(fmtNombre(f))}: ${esc(fmtMed(f))}</title></rect>`).join('');
-  const etiquetas = [...vis].sort((a, b) => b.alto - a.alto).map(f => {
+  const etiquetas = vis.toSorted((a, b) => b.alto - a.alto).map(f => {
     const y = f.alto - fs * 0.35, dentro = f.ancho > fs * 2.2, elegida = f.id === sel.id;
     if (!elegida && (ultimoY - y < fs * 1.15 || !dentro)) return '';
     if (!elegida) ultimoY = y;
@@ -3763,7 +3763,7 @@ function gloGrafoHtml() {
   if (s < 0) panel = `<div class="gl-tarjeta gl-m16"><p class="meta">Cada punto es un término y cada línea une dos términos cuando la definición de uno nombra al otro. Cuanto más conectado, más grande. Tocá un punto para ver su definición y con qué se conecta.</p>
     <p class="meta gl-tenue">Las relaciones salen del texto de las definiciones: no es un mapa conceptual exhaustivo, sirve para encontrar caminos entre materias. Los términos sin líneas están en la lista.</p></div>`;
   else {
-    const x = G.terminos[s], sale = v[s].sale.slice().sort((a, b) => a - b), entra = v[s].entra.slice().sort((a, b) => a - b);
+    const x = G.terminos[s], sale = v[s].sale.toSorted((a, b) => a - b), entra = v[s].entra.toSorted((a, b) => a - b);
     panel = `<div class="gl-tarjeta gl-m16" aria-live="polite"><h3 class="gl-t3">${esc(x.t)}${x.sigla ? ` <span class="gl-tenue">(${esc(x.sigla)})</span>` : ''}</h3><p class="glo-tags">${gloChips(x.materias)}</p>
       ${x.acepciones.map(a => `<p class="meta">${x.acepciones.length > 1 ? `<span class="glo-ac">${gloChips(a.materias)}</span> ` : ''}${esc(a.def)}</p>`).join('')}
       ${sale.length ? `<p class="meta"><span class="gl-tenue">Su definición nombra a:</span> ${gloEnlaces(sale, 'gloElegir')}</p>` : ''}

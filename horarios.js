@@ -33,7 +33,7 @@ var Horarios = (function () {
     var porDia = {}, clase = 0, enBloqueo = 0;
     comisiones.forEach(function (c) {
       c.bloques.forEach(function (b) {
-        (porDia[b.dia] = porDia[b.dia] || []).push(b);
+        (porDia[b.dia] ??= []).push(b);
         clase += min(b.hasta) - min(b.desde);
         (bloqueos || []).forEach(function (q) {
           if (sePisan(b, q)) enBloqueo += Math.min(min(b.hasta), min(q.hasta)) - Math.max(min(b.desde), min(q.desde));
@@ -42,7 +42,7 @@ var Horarios = (function () {
     });
     var huecos = 0, salida = 0, entrada = 24 * 60;
     Object.keys(porDia).forEach(function (d) {
-      var L = porDia[d].slice().sort(function (x, y) { return min(x.desde) - min(y.desde); });
+      var L = porDia[d].toSorted(function (x, y) { return min(x.desde) - min(y.desde); });
       for (var i = 1; i < L.length; i++) huecos += Math.max(0, min(L[i].desde) - min(L[i - 1].hasta));
       entrada = Math.min(entrada, min(L[0].desde));
       salida = Math.max(salida, min(L[L.length - 1].hasta));
@@ -56,7 +56,7 @@ var Horarios = (function () {
     var g = [];
     materias.forEach(function (m) {
       var tipos = {};
-      comisiones.filter(function (c) { return c.materia === m; }).forEach(function (c) { (tipos[c.tipo] = tipos[c.tipo] || []).push(c); });
+      comisiones.filter(function (c) { return c.materia === m; }).forEach(function (c) { (tipos[c.tipo] ??= []).push(c); });
       Object.keys(tipos).forEach(function (t) { g.push({ materia: m, tipo: t, opciones: tipos[t] }); });
     });
     return g;

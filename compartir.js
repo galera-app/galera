@@ -885,7 +885,7 @@ function abrirLogros() {
   const falta = sig ? Math.ceil(sig * p.total[1] / 100) - p.total[0] : 0;
   abrir(cab('Mis logros') + (L.length
     ? `<p class="chico tenue u-margin-top-0">Cada uno se puede compartir como imagen sobria, sin tu nombre ni tus notas.</p>
-      <ul class="lista-mas">${L.slice().reverse().map(g => `<li><button type="button" data-clic="compartirLogro" data-clic-a="[${arg(g.id)}]"><span>${esc(g.frase)}<small>${esc(g.detalle || '')}</small></span><i aria-hidden="true"></i></button></li>`).join('')}</ul>`
+      <ul class="lista-mas">${L.toReversed().map(g => `<li><button type="button" data-clic="compartirLogro" data-clic-a="[${arg(g.id)}]"><span>${esc(g.frase)}<small>${esc(g.detalle || '')}</small></span><i aria-hidden="true"></i></button></li>`).join('')}</ul>`
     : '<p class="vacio">Todavía no hay logros: marcá las materias que aprobaste y aparecen solos. También hay tarjetas por ayudar a Galera: confirmar el mail de los lunes, responder una pregunta, sumar tus apuntes o hacer un aporte.</p>')
     + (falta > 0 ? `<p class="chico tenue">Para el ${sig} % te ${falta === 1 ? 'falta 1 requisito' : 'faltan ' + falta + ' requisitos'}.</p>` : '')
     + '<div class="botones"><button class="btn sec" data-clic="abrirAlbum">Mi álbum</button><button class="btn lin" data-clic="cerrar">Cerrar</button></div>', 'logros');
