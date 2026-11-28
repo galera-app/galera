@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-04",
+ "actualizado": "2026-11-28",
  "temas": [
   {
    "id": "empezar",
@@ -567,6 +567,19 @@
       "en qué sede es la clase"
      ],
      "respuesta": "Las sedes son Puan 480 y el anexo de José Bonifacio 1337 (Ciudad de Buenos Aires). Cada comisión indica su aula en [Horarios](/horarios/). Los mapas de las dos sedes están en [Links útiles](/links/), y el CBC tiene su propio calendario y su propio SIU Guaraní."
+    },
+    {
+     "id": "computadoras-facultad",
+     "pregunta": "¿Hay computadoras o un laboratorio para estudiantes en la facultad?",
+     "variantes": [
+      "laboratorio de computación",
+      "dónde hay computadoras en la facultad",
+      "sala de computadoras para estudiantes",
+      "usar una compu en Filo",
+      "computadoras en Bonifacio",
+      "laboratorio de informática"
+     ],
+     "respuesta": "Sí. En Bonifacio hay un par de computadoras en la sala de descanso, al lado del cafetín. En el edificio viejo hay un laboratorio de computación en el primer piso, pero se usa para dar clases. Esta respuesta la mandó una persona de la comunidad: antes de contar con una compu, confirmalo en la facultad. Gracias a quien la mandó."
     }
    ]
   },
@@ -782,11 +795,6 @@
    "id": "imprenta-en-el-dia",
    "tema": "estudiar",
    "pregunta": "¿Qué imprenta cerca de la facultad imprime en el día y cuánto cobra?"
-  },
-  {
-   "id": "computadoras-facultad",
-   "tema": "contacto-sedes",
-   "pregunta": "¿Hay computadoras o un laboratorio para estudiantes en la facultad?"
   },
   {
    "id": "wifi-facultad",
