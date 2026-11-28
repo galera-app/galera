@@ -393,7 +393,7 @@
       '<p class="chico tenue u-margin-6px-0-0">' + (tipo === 'roy' ? 'En cada caja: <b>T</b> = inicio y fin más tempranos; <b>L</b> = más tardíos; <b>h</b> = holgura.' : 'En cada caja: duración esperada <b>te</b> = (a + 4m + b) ÷ 6 y varianza <b>σ²</b>.') + ' Solo se dibuja la ruta crítica; el resto está en la tabla de abajo.</p>';
   }
   function tablaCritica(res) {
-    var ts = S.tareas, filas = res.tareas.filter(function (v) { return !v.na; }).slice().sort(function (a, b) { return a.hol - b.hol || a.es - b.es; }).slice(0, 15);
+    var ts = S.tareas, filas = res.tareas.filter(function (v) { return !v.na; }).toSorted(function (a, b) { return a.hol - b.hol || a.es - b.es; }).slice(0, 15);
     return '<h3 class="u-margin-14px-0-6px">Las 15 tareas con menos holgura</h3><div class="tabla-scroll"><table class="tabla"><thead><tr><th>N.º</th><th>Tarea</th><th>Inicio</th><th>Fin</th><th>Holgura</th></tr></thead><tbody>' +
       filas.map(function (v) { return '<tr><td>' + (ts.findIndex(function (z) { return z.id === v.id; }) + 1) + '</td><td>' + esc(v.t) + '</td><td>' + f1(v.es) + '</td><td>' + f1(v.ef) + '</td><td>' + (v.crit ? '<b class="alerta">0 (crítica)</b>' : f1(v.hol)) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }

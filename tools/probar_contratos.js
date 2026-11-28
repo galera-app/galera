@@ -30,7 +30,7 @@ const CASOS = {
 
 console.log('Los tipos');
 const TIPOS = ['traduccion', 'edicion', 'cesion', 'encargo', 'ilustracion', 'correccion', 'coedicion', 'autoedicion', 'audiolibro'];
-check(JSON.stringify(Object.keys(C.MODELOS).sort()) === JSON.stringify(TIPOS.slice().sort()), 'hay nueve tipos de contrato');
+check(JSON.stringify(Object.keys(C.MODELOS).sort()) === JSON.stringify(TIPOS.toSorted()), 'hay nueve tipos de contrato');
 TIPOS.forEach(id => {
   const cl = C.CLAUSULAS[id], ids = cl.map(c => c.id);
   check(cl.length >= 9, `${id}: tiene ${cl.length} cláusulas (9 o más)`);

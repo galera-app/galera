@@ -48,7 +48,7 @@ function panelMesas() {
   }).join('')}</div>`;
   const bloques = vigentes.map(tn => {
     const porNombre = {};
-    tn.mesas.filter(x => grupoMesa(x) === g && x.fecha >= t).forEach(x => { (porNombre[nombreMesa(x)] = porNombre[nombreMesa(x)] || []).push(x); });
+    tn.mesas.filter(x => grupoMesa(x) === g && x.fecha >= t).forEach(x => { (porNombre[nombreMesa(x)] ??= []).push(x); });
     const filas = Object.keys(porNombre).sort((a, b) => a.localeCompare(b, 'es')).map(n => {
       const L = porNombre[n], x0 = L[0], tuya = L.some(x => x.materia && tuyas.indexOf(x.materia) >= 0);
       const datos = [x0.origen && x0.origen !== 'Lenguas Modernas' && 'Se rinde en ' + x0.origen, tuya && 'La tenés regular o en curso'].filter(Boolean);

@@ -82,7 +82,7 @@ const Cronograma = (() => {
     const total = Math.max(0, ...[...r.values()].map(v => v.ef));
     const suc = new Map(ts.map(x => [x.id, []]));
     ts.forEach(x => rels(x).forEach(q => suc.get(q.id).push({ id: x.id, q })));
-    [...o.orden].reverse().forEach(id => {
+    o.orden.toReversed().forEach(id => {
       const v = r.get(id), s = suc.get(id);
       v.lf = s.length ? Math.min(...s.map(k => maxLf(k.q, r.get(k.id), v.dur))) : total;
       v.ls = v.lf - v.dur;

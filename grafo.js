@@ -24,7 +24,7 @@ const Grafo = (() => {
     const P = G.terminos.map((t, i) => { const [ax, ay] = ancla[t.materias[0]] || [W / 2, H / 2]; return { x: ax + (az() - 0.5) * 160, y: ay + (az() - 0.5) * 160, vx: 0, vy: 0 }; });
     // resortes: relaciones (firmes) y mismo eje (flojos)
     const R = [], porEje = {};
-    G.terminos.forEach((t, i) => ejes(t).forEach(e => (porEje[e] = porEje[e] || []).push(i)));
+    G.terminos.forEach((t, i) => ejes(t).forEach(e => (porEje[e] ??= []).push(i)));
     (G.relaciones || []).forEach(([a, b]) => { if (a !== b) R.push([a, b, 46, 0.06]); });
     Object.keys(porEje).forEach(e => { const L = porEje[e]; for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) R.push([L[x], L[y], 70, 0.008]); });
     const IT = 260;
