@@ -85,6 +85,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Redactor de contratos del libro | 0919 | Elegí el tipo de contrato (edición, traducción, cesión de derechos, encargo, ilustración, corrección, coedición, autoedición o audiolibro), completá los datos y descargá un borrador con la fuente y el porqué de cada cláusula. Orientativo: no es asesoramiento legal. |
 | Leyes: jerarquía de normas y traductor jurídico | 0919 | Las normas argentinas del derecho de autor y editorial ordenadas en una pirámide (qué manda sobre qué) y un traductor de términos jurídicos a castellano común, con ejemplos de editorial. |
 | Formatos de papel y serie A | 0905 | Los tamaños de FPI a escala (serie A, pliegos y libros) y por qué la serie A conserva su forma al doblarse: la relación de aspecto √2. |
+| Proporcionadora de página | 0917 | Los márgenes y la caja de texto de una página a partir de su formato, con el canon de Van de Graaf o la proporción áurea, y cuántos renglones entran. |
 | Cálculo de papel e imposición | 0905 | Pliegos, resmas, kilos y costo de los interiores o de la tapa, con pinza, cola, calles e imposición. Compara los formatos de pliego. |
 | Lomo y plantilla de tapa | 0905 | Cuánto mide el lomo según las páginas y el espesor del papel, cómo queda la tapa abierta y una plantilla en PDF o SVG para diseñar encima. |
 | Escandallo de un título | 0909 | Si el precio de un libro es viable: del PVP al margen de contribución, con los puntos de equilibrio. |
@@ -106,12 +107,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 152 páginas. Por sección:
+`sitemap.xml` lista 153 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 12 |
+| /simuladores/ | 13 |
 | /lecturas/ | 6 |
 | / | 1 |
 | /antes-de-imprimir/ | 1 |
