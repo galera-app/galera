@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v190 · 2026-11-28
+- Proporcionadora de página (simulador nuevo, `/simuladores/proporcion.html`). `proporcion.js` (sin DOM, con `module.exports`) calcula, desde el formato (13 × 20, 14 × 21, 15 × 23, 17 × 24, A5, A4 o medidas propias en cm) y un canon, los cuatro márgenes, la caja de texto, el porcentaje de página que ocupa y, con corpo e interlineado, los renglones que entran y la caja ajustada a renglones enteros. Canon de Van de Graaf (página en nueve partes: interior y superior 1/9, exterior e inferior 2/9, caja de 2/3) y proporción áurea (caja de 1/φ, exterior = φ × interior). `vProporcion()` en `app.js` dibuja la doble página en SVG con las diagonales; estado solo de la sesión (`V.prop`, nada en `localStorage`), acciones `setProp` y `ejemploProp`. Estilos `.prop-*` en `estilos.css`. Suma el simulador a `marco/sitio.json` (tema «Producción y planificación», materia 0917), a `CARGA.sim` de `tools/armar.py`, a la página estática `simuladores/proporcion.html` con su imagen og, a `datos/simuladores-info.json`, al índice y al sitemap. Pruebas: `tools/pruebas/proporcion.test.js` y el caso de `probar_simuladores.js`. Novedad v190 en borrador (voz de Fidel).
+
 ## v189 · 2026-11-26
 - Press kit en `/prensa/`: sección «De dónde sale el nombre» (texto aprobado por Fidel, PK2) y «Capturas», seis JPG del sitio sin datos (Mi carrera, Horarios y Resúmenes en escritorio 1360 × 900; Mi carrera, Glosario y Arcade en celular 390 × 844 a 2×) en `prensa/img/capturas/`, con enlace de descarga como los íconos. Fecha de actualización y `dateModified` al 26/11. Novedad v189 menor, borrador para la voz de Fidel.
 

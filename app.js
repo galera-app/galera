@@ -2644,7 +2644,7 @@ async function cargarSimInfo() {
   try { D.simInfo = await json('simuladores-info.json'); } catch (e) { D.simInfo = {}; }
   if (V.tab === 'simuladores' && V.sim) render();
 }
-const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']]];
+const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'proporcion', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']]];
 function vSimuladores() {
   const sim = SIMULADORES.find(x => x.id === V.sim);
   const plan = id => D.plan.materias.find(x => x.id === id) || { id, nombre: id, sigla: '' };
@@ -2657,7 +2657,7 @@ function vSimuladores() {
         <button class="gl-btn gl-btn--sec" type="button" data-clic="compSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]">Compartir</button>
         <button class="gl-btn gl-btn--sec" type="button" data-clic="qrSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]" aria-label="Código QR de este simulador">QR</button></div>
       <p class="gl-baja">${esc(p.sigla ? p.sigla + ' · ' : '')}${esc(p.nombre)}. ${esc(sim.d)}</p>${SOLO_AR.has(sim.id) ? '<p class="gl-chico"><span class="gl-chip">Argentina</span> Normas, modelos y referencias de Argentina: en otro país pueden ser distintos.</p>' : ''}
-      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
+      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
   }
   cargarSimInfo();
   const est = id => (E.materias[id] || {}).estado, marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';
@@ -3136,6 +3136,58 @@ function tildarPag(todas) {
   guardar(); render();
 }
 function vaciarPag() { E.paginacion = null; guardar(); render(); }
+
+// =====================================================================
+// PROPORCIONADORA DE PÁGINA (FPI): caja tipográfica y márgenes con Van de Graaf o la proporción áurea; las cuentas están en proporcion.js. Estado solo de la sesión (V.prop).
+// =====================================================================
+Object.assign(AYUDA, {
+  propFormato: 'El tamaño de la página cerrada (ancho × alto). Si el tuyo no está, elegí «Otro» y cargalo en centímetros.',
+  propCanon: 'Un canon es una regla para repartir la página: cuánto margen va en cada lado y qué tamaño tiene la caja de texto. Van de Graaf usa nueve partes; la áurea, la proporción 1 : 1,618.',
+  propTipo: 'El corpo es el tamaño de la letra y el interlineado, la distancia entre una línea y la siguiente, los dos en puntos. Con eso se cuentan los renglones que entran en la caja. Es opcional.',
+  propDiag: 'Dibuja las diagonales de cada página y de la doble página: es la base de la construcción de Van de Graaf.'
+});
+const propS = () => (V.prop = V.prop || Object.assign({ diag: true }, Proporcion.EJEMPLO));
+const propMm = v => n2(v, 1);
+function vProporcion() {
+  const s = propS(), P = Proporcion, c = P.canonPorId(s.canon);
+  const campo = (k, t, suf, ph, ayK) => `<div class="campo-esc"><label class="c" for="prop-${k}">${t} ${ayK ? ay(ayK) : ''}</label>${ayK ? exp(ayK) : ''}
+    <div class="con-unidad"><input id="prop-${k}" maxlength="8" inputmode="decimal" autocomplete="off" value="${esc(s[k] || '')}" placeholder="${esc(ph || '')}" data-entra="setProp" data-entra-a="[${arg(k)},{&quot;v&quot;:1}]">${suf ? `<span>${suf}</span>` : ''}</div></div>`;
+  return `<p class="u-mt0 chico tenue">Elegí el formato de la página y un canon: te da los cuatro márgenes, el tamaño de la caja de texto y cuántos renglones entran, y dibuja la doble página con la construcción. Sirve para armar la maqueta de un libro.</p>
+    <div class="fila u-margin-10px-0"><button class="btn sec ch" data-clic="ejemploProp">Cargar el ejemplo (14 × 21, Van de Graaf)</button></div>
+    <div class="esc"><div class="esc-datos">
+      <div class="tarjeta"><h3>1. La página</h3>
+        <div class="campo-esc"><label class="c" for="prop-formato">Formato ${ay('propFormato')}</label>${exp('propFormato')}
+          <select id="prop-formato" data-cambio="setProp" data-cambio-a="[&quot;formato&quot;,{&quot;v&quot;:1},true]">${P.FORMATOS.map(f => `<option value="${f.id}" ${s.formato === f.id ? 'selected' : ''}>${esc(f.t)}</option>`).join('')}<option value="otro" ${s.formato === 'otro' ? 'selected' : ''}>Otro (en cm)</option></select></div>
+        ${s.formato === 'otro' ? `<div class="dos">${campo('ancho', 'Ancho', 'cm', '14')}${campo('alto', 'Alto', 'cm', '21')}</div>` : ''}
+        <div class="campo-esc"><label class="c" for="prop-canon">Canon ${ay('propCanon')}</label>${exp('propCanon')}
+          <select id="prop-canon" data-cambio="setProp" data-cambio-a="[&quot;canon&quot;,{&quot;v&quot;:1},true]">${P.CANONES.map(k => `<option value="${k.id}" ${s.canon === k.id ? 'selected' : ''}>${esc(k.t)}</option>`).join('')}</select>
+          <p class="u-mt6 chico tenue">${esc(c.ay)}</p></div></div>
+      <div class="tarjeta"><h3>2. La letra (opcional) ${ay('propTipo')}</h3>${exp('propTipo')}
+        <div class="dos">${campo('corpo', 'Corpo', 'pt', '11')}${campo('interlinea', 'Interlineado', 'pt', '15')}</div>
+        <div class="eligen u-margin-top-10px"><label class="elige ${s.diag ? 'on' : ''}"><input type="checkbox" data-f="prop-diag" ${s.diag ? 'checked' : ''} data-cambio="setProp" data-cambio-a="[&quot;diag&quot;,{&quot;c&quot;:1},true]"><span>Mostrar las diagonales</span></label> ${ay('propDiag')}${exp('propDiag')}</div></div>
+    </div><div class="esc-res" id="prop-res" aria-live="polite">${propResultado()}</div></div>`;
+}
+function propResultado() {
+  const s = propS(), P = Proporcion, r = P.calcular(s);
+  if (r.error) return `<div class="tarjeta"><p class="vacio u-padding-10px">${esc(r.error)}</p></div>`;
+  const d = P.doble(r), m = r.margenes, pad = r.alto * 0.04;
+  const caja = c => `<rect class="prop-caja" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}"/>`;
+  const diag = s.diag ? d.diagonales.map(l => `<line class="prop-diag" x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('') : '';
+  const svg = `<svg class="prop" viewBox="${-pad} ${-pad} ${d.ancho + pad * 2} ${d.alto + pad * 2}" role="img" aria-label="Doble página de ${propMm(r.ancho)} por ${propMm(r.alto)} milímetros con la caja de texto: margen interior ${propMm(m.interior)}, superior ${propMm(m.superior)}, exterior ${propMm(m.exterior)} e inferior ${propMm(m.inferior)} milímetros">
+    <rect class="prop-pag" x="0" y="0" width="${r.ancho}" height="${r.alto}"/><rect class="prop-pag" x="${r.ancho}" y="0" width="${r.ancho}" height="${r.alto}"/>${diag}${caja(d.verso.caja)}${caja(d.recto.caja)}</svg>`;
+  const mm = v => `<b>${propMm(v)} mm</b> <span class="chico tenue">(${n2(v / 10, 2)} cm)</span>`;
+  const renglones = r.lineas ? `<div class="tarjeta"><h3>Renglones</h3><p class="u-mt0"><b>${n2(r.lineas, 0)} renglones</b> por página con interlineado de ${n2(r.interlinea, 1)} pt (${n2(r.renglon, 2)} mm).</p>
+    <p class="u-mt6 chico">Para que la caja termine en un renglón entero, su alto pasa de ${propMm(r.caja.alto)} a <b>${propMm(r.altoAjustado)} mm</b> (sobran ${n2(r.sobra, 2)} mm, que se pueden sumar al margen inferior).${r.caracteresRenglon ? ` Con corpo ${n2(r.corpo, 1)} entran unos <b>${n2(r.caracteresRenglon, 0)} caracteres</b> por renglón (cuenta aproximada).` : ''}</p></div>` : '';
+  return `<div class="tarjeta"><h3>Los márgenes</h3><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Margen</th><th>Medida</th></tr></thead><tbody>
+      <tr><td>Interior (hacia el lomo)</td><td>${mm(m.interior)}</td></tr><tr><td>Superior</td><td>${mm(m.superior)}</td></tr>
+      <tr><td>Exterior</td><td>${mm(m.exterior)}</td></tr><tr><td>Inferior</td><td>${mm(m.inferior)}</td></tr></tbody></table></div></div>
+    <div class="tarjeta"><h3>La caja de texto</h3><p class="u-mt0">${mm(r.caja.ancho)} de ancho por ${mm(r.caja.alto)} de alto.</p>
+      <p class="u-mt6 chico">Ocupa el ${n2(r.areaPct, 1)} % de la página. Proporción de la página ${n2(r.proporcionPagina, 3)} y de la caja ${n2(r.proporcionCaja, 3)}: ${Math.abs(r.proporcionPagina - r.proporcionCaja) < 0.001 ? 'son iguales, por eso la caja es semejante a la página.' : 'no son iguales.'}</p></div>
+    ${renglones}
+    <div class="tarjeta"><h3>La doble página</h3><div class="prop-dib">${svg}</div><p class="u-mt8 chico tenue">Verso a la izquierda y recto a la derecha: el margen interior queda junto al lomo.</p></div>`;
+}
+function setProp(k, v, todo) { propS()[k] = v; if (todo) render(); else { const r = $('#prop-res'); if (r) r.innerHTML = propResultado(); } }
+function ejemploProp() { V.prop = Object.assign({ diag: true }, Proporcion.EJEMPLO); render(); aviso('Ejemplo cargado'); }
 
 // Cronograma: interfaz (CSS grid / SVG propios). Se inserta en app.js.
 // =====================================================================
@@ -4388,7 +4440,7 @@ Object.assign(ACC, {
   ecoAjustar: (...a) => ecoAjustar(...a), ecoCat: (...a) => ecoCat(...a), ecoElegir: (...a) => ecoElegir(...a), ecoPaso: (...a) => ecoPaso(...a),
   ecoPractica: (...a) => ecoPractica(...a), ecoSig: (...a) => ecoSig(...a), ecoTecla: (...a) => ecoTecla(...a), ecoZoom: (...a) => ecoZoom(...a),
   editarHorarios: (...a) => editarHorarios(...a), ejemploCmp: (...a) => ejemploCmp(...a), ejemploCr: (...a) => ejemploCr(...a),
-  ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a),
+  ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a), ejemploProp: (...a) => ejemploProp(...a),
   elegirComision: (...a) => elegirComision(...a), elegirEnInicio: (...a) => elegirEnInicio(...a), empezarPractica: (...a) => empezarPractica(...a),
   enviarAviso: (...a) => enviarAviso(...a), exportar: (...a) => exportar(...a), exportarIcs: (...a) => exportarIcs(...a), exportarMesas: (...a) => exportarMesas(...a), alternarMesa: (...a) => alternarMesa(...a), limpiarMesas: (...a) => limpiarMesas(...a),
   fmtBase: (...a) => fmtBase(...a), fmtGrupo: (...a) => fmtGrupo(...a), fmtPaso: (...a) => fmtPaso(...a), fmtSel: (...a) => fmtSel(...a),
@@ -4408,7 +4460,7 @@ Object.assign(ACC, {
   responder: (...a) => responder(...a), responderPrac: (...a) => responderPrac(...a), salirEjemplo: (...a) => salirEjemplo(...a),
   setCanal: (...a) => setCanal(...a), setCmp: (...a) => setCmp(...a), setCmpG: (...a) => setCmpG(...a), setCr: (...a) => setCr(...a),
   setCrPre: (...a) => setCrPre(...a), setCrT: (...a) => setCrT(...a), setEsc: (...a) => setEsc(...a), setEstado: (...a) => setEstado(...a),
-  setJuego: (...a) => setJuego(...a), setJuegoCfg: (...a) => setJuegoCfg(...a), setNota: (...a) => setNota(...a), setPag: (...a) => setPag(...a),
+  setJuego: (...a) => setJuego(...a), setJuegoCfg: (...a) => setJuegoCfg(...a), setNota: (...a) => setNota(...a), setPag: (...a) => setPag(...a), setProp: (...a) => setProp(...a),
   setPagParte: (...a) => setPagParte(...a), setPap: (...a) => setPap(...a), setStats: (...a) => setStats(...a),
   siguientePrac: (...a) => siguientePrac(...a), sugerir: (...a) => sugerir(...a), sugerirActor: (...a) => sugerirActor(...a),
   sugerirLibro: (...a) => sugerirLibro(...a), sugerirPeriodica: (...a) => sugerirPeriodica(...a), sumarAplazo: (...a) => sumarAplazo(...a),

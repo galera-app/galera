@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 190,
+   "fecha": "2026-11-28",
+   "tipo": "herramientas",
+   "perfil": "todos",
+   "titulo": "Proporcionadora de página: márgenes y caja de texto",
+   "texto": "Nuevo simulador: elegís el formato de la página y un canon (Van de Graaf o proporción áurea) y te da los cuatro márgenes, la caja de texto y cuántos renglones entran con tu corpo e interlineado. (Borrador: Fidel lo pasa a su voz.)",
+   "materias": ["0917"],
+   "url": "https://galera.com.ar/simuladores/proporcion.html"
+  },
+  {
    "v": 189,
    "fecha": "2026-11-26",
    "tipo": "herramientas",

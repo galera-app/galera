@@ -1,5 +1,5 @@
 {
-  "total": 92.53,
+  "total": 92.74,
   "archivos": {
     "arcade.js": 100,
     "contratos.js": 100,
@@ -13,6 +13,7 @@
     "num.js": 100,
     "paginacion.js": 100,
     "papel.js": 100,
+    "proporcion.js": 100,
     "retos.js": 100,
     "traspaso.js": 100
   }
