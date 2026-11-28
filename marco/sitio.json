@@ -413,6 +413,13 @@
    "d": "Los tamaños de FPI a escala (serie A, pliegos y libros) y por qué la serie A conserva su forma al doblarse: la relación de aspecto √2."
   },
   {
+   "id": "proporcion",
+   "materia": "0917",
+   "ico": "📖",
+   "t": "Proporcionadora de página",
+   "d": "Los márgenes y la caja de texto de una página a partir de su formato, con el canon de Van de Graaf o la proporción áurea, y cuántos renglones entran."
+  },
+  {
    "id": "papel",
    "materia": "0905",
    "ico": "📄",

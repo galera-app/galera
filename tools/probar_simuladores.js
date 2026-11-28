@@ -5,7 +5,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
-const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', escandallo: 'Escandallo', leyes: 'Leyes',
+const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escandallo: 'Escandallo', leyes: 'Leyes',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
 const falla = m => fallas.push(m);
@@ -39,6 +39,7 @@ if (!fallas.length) {
   caso('Paginacion.armar', 'Paginacion.armar(Paginacion.EJEMPLO)', r => (r.tramos && r.tramos.length) ? '' : 'sin tramos');
   caso('Cronograma.calcular', 'Cronograma.calcular(Cronograma.EJEMPLO)', r => (r.tareas && r.tareas.length) ? '' : 'sin tareas');
   caso('Formatos', 'Formatos.TODOS.map(x => Formatos.area(x))');
+  caso('Proporcion.calcular', 'Proporcion.calcular(Proporcion.EJEMPLO)', r => r.error ? r.error : (r.lineas > 0 ? '' : 'sin renglones'));
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
   caso('Leyes.buscar', `Leyes.buscar('ley')`);
   caso('Ecosistema', `Ecosistema.ACTORES.map(a => Ecosistema.vecinos(a.id))`);
