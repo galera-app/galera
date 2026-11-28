@@ -2,16 +2,16 @@
   "pesos": {
     "archivos": {
       "app.js": {
-        "bytes": 469009,
-        "gzip": 143579
+        "bytes": 477262,
+        "gzip": 145779
       },
       "componentes.css": {
-        "bytes": 87556,
-        "gzip": 16109
+        "bytes": 88415,
+        "gzip": 16230
       },
       "estilos.css": {
-        "bytes": 57845,
-        "gzip": 12647
+        "bytes": 58301,
+        "gzip": 12728
       },
       "galera.css": {
         "bytes": 12028,
@@ -24,28 +24,28 @@
     },
     "paginas": {
       "/": {
-        "bytes": 767483,
-        "gzip": 222277,
+        "bytes": 778335,
+        "gzip": 224979,
         "archivos": 13
       },
       "/r/0905/e2-soportes-y-papel.html": {
-        "bytes": 840253,
-        "gzip": 243673,
+        "bytes": 851089,
+        "gzip": 246252,
         "archivos": 13
       },
       "/simuladores/escandallo.html": {
-        "bytes": 787296,
-        "gzip": 226140,
+        "bytes": 797172,
+        "gzip": 228666,
         "archivos": 13
       },
       "/directorio/": {
-        "bytes": 800144,
-        "gzip": 225304,
+        "bytes": 809256,
+        "gzip": 227633,
         "archivos": 13
       },
       "/carrera/": {
-        "bytes": 792084,
-        "gzip": 224110,
+        "bytes": 801978,
+        "gzip": 226644,
         "archivos": 13
       }
     },
