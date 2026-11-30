@@ -126,6 +126,18 @@
    "url": "/fuentes/",
    "desc": "Todas las fuentes de Galera, herramientas abiertas para quienes hacen libros en español: plan, calendario, horarios, mesas, directorio, eventos, tarifas y leyes."
   },
+  "/guias/registrar-una-editorial/": {
+   "t": "Registrar una editorial",
+   "url": "/guias/registrar-una-editorial/",
+   "solo_menu": true,
+   "desc": "Guía para dar de alta una editorial o un autor-editor en la Agencia Argentina de ISBN: papeles de ARCA, documentación, costos y qué hacer después. Gratis."
+  },
+  "/guias/registrar-un-libro/": {
+   "t": "Registrar un libro",
+   "url": "/guias/registrar-un-libro/",
+   "solo_menu": true,
+   "desc": "Guía para pedir el ISBN, imprimir con la ficha técnica correcta y registrar la edición ante la DNDA: pasos, plazos, ejemplares y costos. Gratis."
+  },
   "/legal/": {
    "t": "Legal",
    "url": "/legal/",
@@ -207,7 +219,9 @@
      "eventos",
      "directorio",
      "links",
-     "lecturas"
+     "lecturas",
+     "/guias/registrar-una-editorial/",
+     "/guias/registrar-un-libro/"
     ]
    ],
    [
@@ -237,7 +251,9 @@
      "eventos",
      "directorio",
      "links",
-     "lecturas"
+     "lecturas",
+     "/guias/registrar-una-editorial/",
+     "/guias/registrar-un-libro/"
     ]
    ],
    [
