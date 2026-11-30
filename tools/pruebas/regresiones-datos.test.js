@@ -135,3 +135,16 @@ test('v137: las leyes del visualizador abren en argentina.gob.ar (InfoLEG ya no 
   assert.deepEqual(malas, []);
   assert.doesNotMatch(leer('leyes.js'), /https?:\/\/(servicios\.|www\.)?infoleg\.gob\.ar/);
 });
+
+// ---------- v172: el plan público decía «ya están» al lado de «Planeado» ----------
+test('v172: en el plan público, nada planeado o en curso dice que ya está hecho', () => {
+  const P = json('datos', 'plan.json');
+  const items = P.etapas.flatMap(e => e.items.map(i => Object.assign({ etapa: e.id }, i)));
+  assert.ok(items.length > 10);
+  const ids = items.map(i => i.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
+  const estados = new Set(items.map(i => i.estado));
+  for (const s of estados) assert.ok(['planeado', 'en curso', 'listo'].includes(s), 'estado desconocido: ' + s);
+  const malos = items.filter(i => i.estado !== 'listo' && /\bya (est[aá]n?|sali[oó]|se puede|funciona)\b/i.test(i.t + ' ' + (i.d || ''))).map(i => i.id);
+  assert.deepEqual(malos, []);
+});

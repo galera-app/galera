@@ -211,3 +211,23 @@ test('el comparador de títulos se dibuja con el ejemplo y con dos o más títul
     assert.doesNotThrow(() => f.cmpPasos());
   }, { n: 200 });
 });
+
+// ---------- v180: una aprobada sin ejemplar (el sorteo falló por la red) ----------
+test('v180: en el álbum, una aprobada sin ejemplar se cuenta como aprobada pero no inventa un ejemplar', () => {
+  const E = { materias: {} };
+  const { itemsAlbum } = correr('compartir.js', ['itemsAlbum'], { D: { plan: PLAN }, E, nombreDe: m => m.nombre, inicial: s => s.charAt(0) });
+  const ids = PLAN.materias.map(m => m.id);
+  const ej = g.unoDe(g.constante(undefined), g.constante(null), g.objeto({ p: g.elegir(['ocre', 'sepia']), f: g.elegir(['monje', 'imprenta']), n: g.constante(0), r: g.constante(0) }));
+  propiedad(g.lista(g.tupla(g.elegir(ids), g.elegir(['aprobada', 'aprobada', 'regular', 'pendiente', 'cursando']), ej), 0, 20), filas => {
+    E.materias = {};
+    for (const [id, estado, x] of filas) E.materias[id] = x === undefined ? { estado } : { estado, ejemplar: x };
+    const items = JSON.parse(JSON.stringify(itemsAlbum()));
+    assert.deepEqual(items.map(i => i.id), ids, 'van todas las materias del plan, en orden');
+    for (const it of items) {
+      const e = E.materias[it.id] || {};
+      assert.equal(it.aprobada, e.estado === 'aprobada', it.id);
+      if (e.estado !== 'aprobada') assert.equal(it.ej, null, `${it.id}: una no aprobada no muestra ejemplar`);
+      else assert.deepEqual(it.ej, e.ejemplar || null, `${it.id}: el ejemplar es el guardado o ninguno`);
+    }
+  }, { n: 300 });
+});
