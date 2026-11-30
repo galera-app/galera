@@ -15,7 +15,7 @@ Galera tiene dos perfiles; cada uno ve los mismos grupos con otro orden y conten
 | Planificar | [Mi carrera](/carrera/) · [Horarios](/horarios/) · [Calendario](/calendario/) |
 | Estudiar | [Resúmenes](/r/) · [Biblioteca](/biblioteca/) · [Glosario](/glosario/) |
 | Producir | [Simuladores](/simuladores/) · [Antes de imprimir](/antes-de-imprimir/) · [Imprenta](/imprenta/) |
-| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) |
+| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Registrar una editorial](/guias/registrar-una-editorial/) · [Registrar un libro](/guias/registrar-un-libro/) |
 | Galera | [Novedades](/novedades/) · [Preguntas frecuentes](/preguntas/) · [Cómo ayudar](/sostener/) · [Configuración](/config/) · [Fuentes](/fuentes/) · [Legal](/legal/) |
 
 ### Profesional del libro
@@ -23,7 +23,7 @@ Galera tiene dos perfiles; cada uno ve los mismos grupos con otro orden y conten
 | Grupo | Secciones |
 |---|---|
 | Producir | [Simuladores](/simuladores/) · [Antes de imprimir](/antes-de-imprimir/) · [Imprenta](/imprenta/) |
-| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) |
+| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Registrar una editorial](/guias/registrar-una-editorial/) · [Registrar un libro](/guias/registrar-un-libro/) |
 | Consultar | [Resúmenes](/r/) · [Glosario](/glosario/) · [Biblioteca](/biblioteca/) |
 | Galera | [Novedades](/novedades/) · [Preguntas frecuentes](/preguntas/) · [Cómo ayudar](/sostener/) · [Configuración](/config/) · [Fuentes](/fuentes/) · [Legal](/legal/) |
 
@@ -73,6 +73,8 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Buscar | [/buscar/](/buscar/) | Buscá en todo Galera: resúmenes, glosario, simuladores, plan de la carrera y más. |
 | Inicio | [/](/) | Herramientas abiertas para quienes hacen libros en español y una guía para cursar Edición en la UBA. Hecha en Argentina, gratis y sin cuenta. |
 | Fuentes | [/fuentes/](/fuentes/) | Todas las fuentes de Galera, herramientas abiertas para quienes hacen libros en español: plan, calendario, horarios, mesas, directorio, eventos, tarifas y leyes. |
+| Registrar una editorial | [/guias/registrar-una-editorial/](/guias/registrar-una-editorial/) | Guía para dar de alta una editorial o un autor-editor en la Agencia Argentina de ISBN: papeles de ARCA, documentación, costos y qué hacer después. Gratis. |
+| Registrar un libro | [/guias/registrar-un-libro/](/guias/registrar-un-libro/) | Guía para pedir el ISBN, imprimir con la ficha técnica correcta y registrar la edición ante la DNDA: pasos, plazos, ejemplares y costos. Gratis. |
 | Legal | [/legal/](/legal/) | Qué datos guarda Galera, para qué y bajo qué condiciones se usa. Sitio gratuito, sin cuentas ni publicidad, para quienes hacen libros en español. |
 
 ## Simuladores
@@ -107,13 +109,14 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 153 páginas. Por sección:
+`sitemap.xml` lista 155 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
 | /simuladores/ | 13 |
 | /lecturas/ | 6 |
+| /guias/ | 2 |
 | / | 1 |
 | /antes-de-imprimir/ | 1 |
 | /arcade/ | 1 |
