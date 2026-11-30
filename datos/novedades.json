@@ -8,7 +8,7 @@
    "perfil": "profesional",
    "materias": [],
    "titulo": "Dos guías: registrar una editorial y registrar un libro",
-   "texto": "Los pasos para darte de alta como editorial o autor-editor en la Agencia de ISBN, y para pedir el ISBN y registrar la edición en la DNDA, con documentos, plazos y costos. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Los pasos para darte de alta como editorial o autor-editor en la Agencia de ISBN, y para pedir el ISBN y registrar la edición en la DNDA, con documentos, plazos y costos.",
    "url": "https://galera.com.ar/guias/registrar-un-libro/"
   },
   {
@@ -27,7 +27,7 @@
    "tipo": "herramientas",
    "perfil": "todos",
    "titulo": "Proporcionadora de página: márgenes y caja de texto",
-   "texto": "Nuevo simulador: elegís el formato de la página y un canon (Van de Graaf o proporción áurea) y te da los cuatro márgenes, la caja de texto y cuántos renglones entran con tu corpo e interlineado. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Nuevo simulador: elegís el formato de la página y un canon (Van de Graaf o proporción áurea) y te da los cuatro márgenes, la caja de texto y cuántos renglones entran con tu corpo e interlineado.",
    "materias": [
     "0917"
    ],
