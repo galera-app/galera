@@ -20,6 +20,8 @@ PERFIL = {"estudiante": "Estudiante", "profesional": "Profesional del libro"}
 def _item(i):
     """(título, url) de un id de pantalla o de una ruta suelta del menú («/legal/»)."""
     if i.startswith("/"):
+        if i in S["pantallas"]:
+            return S["pantallas"][i]["t"], i
         return i.strip("/").capitalize() or "Inicio", i
     p = S["pantallas"][i]
     return p["t"], p["url"]

@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v192 · 2026-11-29
+- Dos guías de trámites, a partir de una consulta del buzón: `/guias/registrar-una-editorial/` (ARCA, alta de editorial o autor-editor en la Agencia Argentina de ISBN, documentos, costos) y `/guias/registrar-un-libro/` (ISBN, cuadro de catalogación y pie de imprenta, registro de la edición en la DNDA por TAD, ejemplares, plazos y costos). Páginas estáticas hechas a mano, con enlaces a los simuladores, al planificador, a Imprenta, al glosario, al directorio y entre sí, y a las fuentes oficiales; montos con fecha del 29/11/2026. Suman dos pantallas `solo_menu` en `marco/sitio.json` (en «Descubrir» de los dos perfiles) y entradas en `sitemap.xml`. Novedad v192 en borrador (voz de Fidel).
+
 ## v191 · 2026-11-28
 - Pregunta respondida por la comunidad: «¿Hay computadoras o un laboratorio para estudiantes en la facultad?» pasa de «sin responder» a Contacto y sedes (`datos/preguntas.json`), sin firma (quien la mandó no firmó). La respuesta lleva el aviso de confirmarla en la facultad. Novedad v191 en borrador (voz de Fidel). Va después de la v190 (el CI exige el orden sin huecos).
 

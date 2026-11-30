@@ -804,6 +804,18 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://galera.com.ar/guias/registrar-una-editorial/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://galera.com.ar/guias/registrar-un-libro/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://galera.com.ar/prensa/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>yearly</changefreq>
