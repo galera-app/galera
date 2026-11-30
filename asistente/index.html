@@ -12,13 +12,14 @@
 <meta property="og:title" content="Asistente de Galera (prototipo)">
 <meta property="og:url" content="https://galera.com.ar/asistente/">
 <!--marco:recursos-->
+<link rel="stylesheet" href="/asistente/folio.css">
 <link rel="stylesheet" href="/asistente/asistente.css">
 </head>
 <body class="lectura">
 <!--marco:cabecera-->
 <main id="main" class="lectura-main">
 <article class="apunte asis">
-<h1 class="sin-cap">Preguntale a Galera</h1>
+<div class="asis-cab"><div id="asis-folio" class="asis-folio"></div><h1 class="sin-cap">Preguntale a Galera</h1></div>
 <p class="asis-nota">Prototipo. Busca en los datos de Galera (mesas, horarios, programas, feriados, calendario, glosario y preguntas frecuentes) y te muestra lo que encuentra con su fuente. No inventa: si no sabe, te lo dice. Lo que escribís no sale de tu navegador<span id="asis-llm-aviso"></span>.</p>
 <ol id="asis-chat" class="asis-chat" aria-live="polite" aria-label="Conversación"></ol>
 <form id="asis-form" class="asis-form" autocomplete="off">
@@ -31,6 +32,7 @@
 </article>
 </main>
 <!--marco:pie-->
+<script src="/asistente/folio.js"></script>
 <script src="/asistente/nucleo.js"></script>
 <script src="/asistente/asistente.js"></script>
 </body>

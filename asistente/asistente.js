@@ -8,6 +8,16 @@
   const chat = document.getElementById('asis-chat'), form = document.getElementById('asis-form'), campo = document.getElementById('asis-q');
   const EJEMPLOS = ['¿Cuándo rindo Corrección de Estilo?', 'Horarios de Marketing Editorial', '¿Cuál es el próximo feriado?', 'Programa de Derechos Editoriales', '¿Qué es la adecuación?'];
   let datos = null;
+  const folioEl = document.getElementById('asis-folio');
+  let folioSvg = null;
+  // Folio cambia de estado un rato y vuelve al reposo; se reinicia la animación quitando y poniendo la clase.
+  function folio(estado, ms) {
+    if (!folioSvg) return;
+    folioSvg.setAttribute('class', 'folio');
+    void folioSvg.getBoundingClientRect();
+    if (estado) folioSvg.setAttribute('class', 'folio folio--' + estado);
+    if (ms) setTimeout(() => { if (folioSvg) folioSvg.setAttribute('class', 'folio'); }, ms);
+  }
 
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -22,7 +32,10 @@
     return { edicion, calendario, oferta, mesas: mesas ? [mesas] : [], idiomas, preguntas, glosario, cuentas };
   }
 
-  function burbuja(quien, nodo) { const li = el('li', 'asis-b asis-' + quien); li.appendChild(nodo); chat.appendChild(li); li.scrollIntoView({ block: 'nearest' }); return li; }
+  function burbuja(quien, nodo) {
+    const li = el('li', 'asis-b asis-' + quien);
+    if (quien === 'galera') { const av = el('span', 'asis-av'); av.appendChild(window.Folio.nodo(document, { estatico: true })); li.appendChild(av); }
+    li.appendChild(nodo); chat.appendChild(li); li.scrollIntoView({ block: 'nearest' }); return li; }
 
   function pintar(r) {
     const c = el('div', 'asis-resp');
@@ -53,9 +66,11 @@
 
   async function preguntar(texto) {
     burbuja('yo', el('p', '', texto));
+    folio('piensa');
     if (!datos) { try { datos = await cargar(); } catch (e) { burbuja('galera', el('p', '', 'No pude cargar los datos de Galera. Probá de nuevo en un rato.')); return; } }
     const r = window.Asistente.responder(texto, datos, hoy());
     const b = burbuja('galera', pintar(r));
+    if (r.intencion === 'nada') folio('no-sabe', 800); else if (r.confianza >= 0.6) folio('contento', 1300); else folio('', 0);
     const ok = document.getElementById('asis-llm-ok');
     if (LLM_URL && ok && ok.checked && r.intencion === 'nada') {
       const espera = el('p', 'asis-aviso', 'Consultando a la IA…'); b.firstChild.appendChild(espera);
@@ -69,5 +84,6 @@
   const ej = document.getElementById('asis-ejemplos');
   EJEMPLOS.forEach(t => { const b = el('button', 'asis-ej', t); b.type = 'button'; b.addEventListener('click', () => preguntar(t)); ej.appendChild(b); });
   if (LLM_URL) { document.getElementById('asis-llm').hidden = false; document.getElementById('asis-llm-aviso').textContent = ' (salvo que actives la IA de respaldo)'; }
-  burbuja('galera', el('p', '', 'Hola. Preguntame por mesas, horarios, programas, feriados o fechas del calendario.'));
+  if (folioEl && window.Folio) { folioSvg = window.Folio.nodo(document, { estado: 'saluda' }); folioEl.appendChild(folioSvg); setTimeout(() => folio('', 0), 1200); }
+  burbuja('galera', el('p', '', 'Hola, soy Folio. Preguntame por mesas, horarios, programas, feriados o fechas del calendario.'));
 })();
