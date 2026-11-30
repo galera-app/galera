@@ -226,5 +226,16 @@
     return r;
   }
 
-  return { responder, buscarMateria, norm, contexto, respMesas, respHorarios, respFeriados, respCalendario };
+  // Baja los datos que el motor necesita, a partir de datos/indice.json. `json(nombre)` devuelve la promesa del archivo (la pone quien llama:
+  // fetch en el navegador, lectura de disco en las pruebas). Un archivo opcional que falla no tira todo: queda vacío.
+  async function cargarDatos(json) {
+    const ind = await json('indice.json');
+    const ultimo = a => (a && a[0]) ? json(a[0].archivo) : Promise.resolve(null);
+    const [edicion, calendario, oferta, mesas, idiomas, preguntas, glosario, cuentas] = await Promise.all([
+      ultimo(ind.carreras), ultimo(ind.calendarios), ultimo(ind.ofertas), ultimo(ind.mesas), ultimo(ind.idiomas),
+      json('preguntas.json'), json('glosario.json'), json('cuentas-ig.json').catch(() => ({ cuentas: [] }))]);
+    return { edicion, calendario, oferta, mesas: mesas ? [mesas] : [], idiomas, preguntas, glosario, cuentas };
+  }
+
+  return { responder, cargarDatos, buscarMateria, norm, contexto, respMesas, respHorarios, respFeriados, respCalendario };
 });
