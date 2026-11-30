@@ -1,0 +1,13 @@
+{
+ "nota": "Cuentas de Instagram que el asistente ofrece como destino. Se cargan a mano y solo las públicas y oficiales o conocidas: Galera no lee Instagram ni guarda sus publicaciones, solo manda a la cuenta. `materias` son ids de datos/edicion.json. Tipos: galera, edicion (Departamento o centro de estudiantes), facultad, materia, catedra.",
+ "actualizado": "2026-11-30",
+ "cuentas": [
+  {
+   "usuario": "galeraedicion",
+   "nombre": "Galera",
+   "tipo": "galera",
+   "materias": [],
+   "url": "https://www.instagram.com/galeraedicion/"
+  }
+ ]
+}

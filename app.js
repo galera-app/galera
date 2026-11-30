@@ -1051,7 +1051,7 @@ function vCarrera() {
 }
 // Primera vez (o sin nada cargado): qué gana la persona, una sola acción y, como mucho, lo próximo del calendario.
 function vPortada() {
-  return `<div class="tarjeta portada"><h2>Armá tu cursada sin superposiciones y llevá tu promedio al día.</h2>
+  return `<div class="tarjeta portada"><img class="folio-img portada-folio" src="/img/folio-hola.svg" alt="" width="56" height="63"><h2>Armá tu cursada sin superposiciones y llevá tu promedio al día.</h2>
     <p class="chico tenue">Gratis y sin cuenta: lo que cargás queda solo en este navegador. <button class="enlace" data-clic="abrirDatos">Cómo funciona</button></p>
     <p><button class="btn" data-clic="marcarRapido">Marcar las materias que ya aprobé</button></p>
     <p class="chico">¿Querés ver cómo queda antes de cargar nada? <button class="enlace" data-clic="verEjemplo">Miralo con un ejemplo</button>.</p>
@@ -4361,11 +4361,11 @@ function importar(archivo) {
       confirmar('Esto reemplaza lo que tenés ahora (' + Object.keys(E.materias).length + ' materias con datos). Antes te bajo una copia de lo actual, por las dudas.', 'Reemplazar', 'Mejor no').then(ok => {
         if (!ok) return;
         descargar('galera-antes-de-importar-' + hoy() + '.json', JSON.stringify(E, null, 1), 'application/json');
-        E = e; guardar(); cerrar(); render(); aviso('Copia cargada');
+        E = e; guardar(); cerrar(); render(); aviso('Copia cargada: todo en orden');
       });
       return;
     }
-    E = e; guardar(); cerrar(); render(); aviso('Copia cargada');
+    E = e; guardar(); cerrar(); render(); aviso('Copia cargada: todo en orden');
   };
   r.readAsText(archivo);
 }

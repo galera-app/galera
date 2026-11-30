@@ -41,6 +41,21 @@ main p { max-width: 80ch; }
 main p.cargando, main p.vacio { max-width: none; }  /* mismo ancho de página en todas las pestañas; el texto corrido mantiene una medida cómoda */
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cargando, .vacio { color: var(--tenue); text-align: center; padding: 30px 10px; }
+/* Folio en imágenes animadas de img/ (SVG con su propio estilo; se queda quieto con «menos movimiento»). Recuadro blanco: el contorno negro se perdería en modo oscuro */
+.folio-img { display: block; box-sizing: content-box; padding: 5px; background: #fff; border: 2px solid #14171A; border-radius: 12px; image-rendering: pixelated; }
+.folio-404 { margin: 0 0 14px; }
+.portada-folio { float: right; width: 56px; height: 63px; margin: 0 0 8px 12px; }
+.invita .folio-img { flex: none; width: 40px; height: 45px; padding: 3px; border-width: 2px; border-radius: 10px; }
+/* Los compañeros de Folio en la página de prensa */
+.fam { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 10px; list-style: none; margin: 12px 0; padding: 0; text-align: center; font-size: var(--t-sm); line-height: 1.3; }
+.fam img { margin: 0 auto 4px; padding: 4px; background: #fff; border: 2px solid #14171A; border-radius: 10px; image-rendering: pixelated; }
+/* El aviso lleva a Folio quieto al lado del texto */
+.aviso::before { content: ""; display: inline-block; box-sizing: border-box; width: 22px; height: 22px; margin-right: 8px; vertical-align: -6px; padding: 2px; border-radius: 50%; background-color: #fff; background-image: url(/img/folio-quieto.svg);
+  background-size: contain; background-position: center; background-repeat: no-repeat; background-origin: content-box; image-rendering: pixelated; }
+/* Folio acompaña los estados vacíos y los errores de carga, en su recuadro blanco: el contorno negro se perdería en modo oscuro. Imagen quieta, sin animación */
+.vacio::before, .gl-vacio::before { content: ""; display: block; box-sizing: border-box; width: 48px; height: 48px; margin: 0 auto 12px; padding: 4px; border: 2px solid #14171A; border-radius: 50%;
+  background-color: #fff; background-image: url(/img/folio-quieto.svg); background-size: contain; background-position: center; background-repeat: no-repeat; background-origin: content-box; background-clip: padding-box; image-rendering: pixelated; }
+.gl-vacio::before { margin: 0 0 10px; }
 .cargando::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid var(--borde); border-top-color: var(--tinta); border-radius: 50%; animation: gira .8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cargando::before { animation: none; border-top-color: var(--borde); } }

@@ -1,0 +1,23 @@
+.asis-chat { list-style: none; margin: 1rem 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.asis-b { max-width: 92%; padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--borde); background: var(--sup2); color: var(--texto); }
+.asis-yo { align-self: flex-end; background: var(--marca-suave); }
+.asis-b p { margin: 0 0 .4rem; }
+.asis-b p:last-child { margin-bottom: 0; }
+.asis-filas, .asis-links { margin: .3rem 0 0; padding-left: 1.1rem; }
+.asis-aviso { font-size: .85em; color: var(--tenue); }
+.asis-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.asis-etq { flex-basis: 100%; font-size: .85em; color: var(--texto2); }
+.asis-q { flex: 1 1 14rem; min-width: 0; padding: .55rem .7rem; border: 1px solid var(--borde-campo); border-radius: 8px; background: var(--bg); color: var(--texto); font: inherit; }
+.asis-ir, .asis-ej { padding: .5rem .8rem; border: 1px solid var(--borde-campo); border-radius: 8px; background: var(--sup); color: var(--tinta); font: inherit; cursor: pointer; }
+.asis-ir { background: var(--marca-suave); }
+.asis-ejemplos { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+.asis-ej { font-size: .85em; }
+.asis-llm { font-size: .85em; color: var(--texto2); }
+
+.asis-cab { display: flex; align-items: center; gap: .9rem; margin-bottom: .4rem; }
+.asis-cab h1 { margin: 0; }
+.asis-folio { flex: none; width: 72px; box-sizing: border-box; padding: 6px; background: #fff; border: 2px solid #14171A; border-radius: 12px; }   /* recuadro blanco: en modo oscuro el contorno negro no se perdería */
+.asis-b.asis-galera { display: flex; gap: .6rem; align-items: flex-start; }
+.asis-b.asis-galera > :last-child { flex: 1; min-width: 0; }
+.asis-av { flex: none; width: 30px; height: 30px; padding: 2px; border-radius: 50%; background: #fff; border: 2px solid #14171A; display: grid; place-items: center; overflow: hidden; }
+.asis-av .folio { width: 100%; }

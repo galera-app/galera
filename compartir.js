@@ -945,7 +945,7 @@ function mostrarFelicitacion() {
   el = document.getElementById('felicita'); if (el) el.remove();
   V.invito = true;
   el = document.createElement('div'); el.id = 'felicita'; el.className = 'invita'; el.setAttribute('role', 'status');
-  el.innerHTML = `<span class="crece"><b>¡Aprobaste!</b> ¿Querés dejar tu apunte para quien viene detrás?${unica ? `<small class="tenue u-display-block">${esc(nombreDe(unica))}</small>` : ''}</span>
+  el.innerHTML = `<img class="folio-img" src="/img/folio-celebra.svg" alt="" width="40" height="45"><span class="crece"><b>¡Aprobaste!</b> ¿Querés dejar tu apunte para quien viene detrás?${unica ? `<small class="tenue u-display-block">${esc(nombreDe(unica))}</small>` : ''}</span>
     <button class="btn ch" type="button" id="fe-ej">${unica ? 'Ver mi ejemplar' : 'Ver mis ejemplares'}</button><button class="btn sec ch" type="button" id="fe-ap">Dejar mi apunte</button>${hito ? '<button class="btn sec ch" type="button" id="fe-lo">Compartir mi logro</button>' : ''}<button class="btn lin ch" type="button" id="fe-no">Ahora no</button><button class="enlace chico" type="button" id="fe-nunca">No mostrar más</button>`;
   document.body.appendChild(el);
   const quitar = () => { clearTimeout(t); el.remove(); };
