@@ -69,7 +69,7 @@ function saltarCodigo(s, i, fin) {
 
 function recortar(fuente, nombre) {
   const e = nombre.replace(/[$]/g, '\\$');
-  const m = new RegExp(`^(?:async\\s+)?function\\s*\\*?\\s*${e}\\s*\\(|^(?:const|let|var)\\s+${e}\\s*=|^class\\s+${e}\\b`, 'm').exec(fuente);
+  const m = new RegExp(`^(?:async\\s+)?function\\s*\\*?\\s*${e}\\s*\\(|^(?:const|let|var)\\s+${e}\\s*[=;,]|^class\\s+${e}\\b`, 'm').exec(fuente);
   if (!m) throw new Error(`no encontré la declaración de nivel superior «${nombre}»`);
   const desde = m.index;
   if (/^(?:async\s+)?function|^class/.test(m[0])) {
@@ -79,6 +79,7 @@ function recortar(fuente, nombre) {
     i = fuente.indexOf('{', i);
     return fuente.slice(desde, saltarCodigo(fuente, i + 1, '}'));
   }
+  if (m[0].endsWith(';')) return m[0];   // let x;
   return fuente.slice(desde, saltarCodigo(fuente, desde + m[0].length, ';')).trimEnd();
 }
 
