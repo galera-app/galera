@@ -2,8 +2,8 @@
   "pesos": {
     "archivos": {
       "app.js": {
-        "bytes": 477262,
-        "gzip": 145779
+        "bytes": 233381,
+        "gzip": 74464
       },
       "componentes.css": {
         "bytes": 88415,
@@ -24,32 +24,32 @@
     },
     "paginas": {
       "/": {
-        "bytes": 778335,
-        "gzip": 224979,
+        "bytes": 536589,
+        "gzip": 154298,
         "archivos": 13
       },
       "/r/0905/e2-soportes-y-papel.html": {
-        "bytes": 851089,
-        "gzip": 246252,
+        "bytes": 608610,
+        "gzip": 175472,
         "archivos": 13
       },
       "/simuladores/escandallo.html": {
-        "bytes": 797172,
-        "gzip": 228666,
+        "bytes": 554693,
+        "gzip": 157883,
         "archivos": 13
       },
       "/directorio/": {
-        "bytes": 809256,
-        "gzip": 227633,
+        "bytes": 566777,
+        "gzip": 156852,
         "archivos": 13
       },
       "/carrera/": {
-        "bytes": 801978,
-        "gzip": 226644,
+        "bytes": 559592,
+        "gzip": 155910,
         "archivos": 13
       }
     },
-    "fecha": "2026-11-28"
+    "fecha": "2026-11-30"
   },
   "rendimiento": {
     "lab": {
