@@ -15,7 +15,7 @@ Galera tiene dos perfiles; cada uno ve los mismos grupos con otro orden y conten
 | Planificar | [Mi carrera](/carrera/) · [Horarios](/horarios/) · [Calendario](/calendario/) |
 | Estudiar | [Resúmenes](/r/) · [Biblioteca](/biblioteca/) · [Glosario](/glosario/) |
 | Producir | [Simuladores](/simuladores/) · [Antes de imprimir](/antes-de-imprimir/) · [Imprenta](/imprenta/) |
-| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Guias/registrar-una-editorial](/guias/registrar-una-editorial/) · [Guias/registrar-un-libro](/guias/registrar-un-libro/) |
+| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Registrar una editorial](/guias/registrar-una-editorial/) · [Registrar un libro](/guias/registrar-un-libro/) |
 | Galera | [Novedades](/novedades/) · [Preguntas frecuentes](/preguntas/) · [Cómo ayudar](/sostener/) · [Configuración](/config/) · [Fuentes](/fuentes/) · [Legal](/legal/) |
 
 ### Profesional del libro
@@ -23,7 +23,7 @@ Galera tiene dos perfiles; cada uno ve los mismos grupos con otro orden y conten
 | Grupo | Secciones |
 |---|---|
 | Producir | [Simuladores](/simuladores/) · [Antes de imprimir](/antes-de-imprimir/) · [Imprenta](/imprenta/) |
-| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Guias/registrar-una-editorial](/guias/registrar-una-editorial/) · [Guias/registrar-un-libro](/guias/registrar-un-libro/) |
+| Descubrir | [Eventos](/eventos/) · [Directorio](/directorio/) · [Links útiles](/links/) · [Mapas de lectura](/lecturas/) · [Registrar una editorial](/guias/registrar-una-editorial/) · [Registrar un libro](/guias/registrar-un-libro/) |
 | Consultar | [Resúmenes](/r/) · [Glosario](/glosario/) · [Biblioteca](/biblioteca/) |
 | Galera | [Novedades](/novedades/) · [Preguntas frecuentes](/preguntas/) · [Cómo ayudar](/sostener/) · [Configuración](/config/) · [Fuentes](/fuentes/) · [Legal](/legal/) |
 
