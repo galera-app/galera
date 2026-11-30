@@ -9,6 +9,9 @@ Cuatro niveles, de lo más barato a lo más caro. Todo corre desde la raíz del 
 - Queda afuera `tools/probar_prensa.mjs`: necesita bajar Typst de npm (`python tools/bajar_typst.py && node tools/probar_prensa.mjs`, paso propio del CI).
 - Los módulos del sitio son scripts de navegador con globales. Los que dependen de otros (`Num`, `Paginacion`, `Escandallo`) se cargan con `tools/pruebas/cargar.js`.
 - Una prueba marcada `todo` documenta un bug conocido: se ve en el informe pero no falla el comando. Al arreglar el bug, sacale el `todo`.
+- **Regresiones** (`regresiones-*.test.js`, `sw.test.js`): cada bug arreglado, convertido en prueba con el nombre de su versión o commit (`v170: …`, `d2c3533: …`). Donde hay entradas, es una propiedad sobre muchos casos.
+- **Propiedades** (`tools/pruebas/propiedad.js`): generadores con semilla fija (`g.entero`, `g.texto`, `g.lista`, `g.objeto`, `g.cualquiera`…) y `propiedad(gen, prop, { n, semilla })`, que achica el caso que falla e informa la semilla. `GALERA_SEMILLA=…` repite una corrida y `GALERA_N=…` la estira.
+- **Funciones de `app.js`** (`tools/pruebas/extraer.js`): `correr('app.js', ['nombre', …], globales)` recorta declaraciones de nivel superior por nombre y las corre aisladas en `vm`. Si una se muda o cambia de nombre, la prueba falla fuerte. Lo que corre en `vm` no suma a la cobertura medida.
 
 ### El trinquete de cobertura
 
