@@ -120,9 +120,10 @@ def cabecera(rel):
 
 # Scripts que la app baja recién cuando una pantalla los necesita (los usa `cargarMods` en app.js; el prerender los suma todos).
 # El orden dentro de cada grupo es el de ejecución. No van en app-cierre.tpl.
-CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo"], "arcade": ["arcade", "arcade-ui"],
+CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "glosario-ui"], "arcade": ["arcade", "arcade-ui"],
          "sim": ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos", "simuladores-ui"],
-         "imprenta": ["imprenta"], "prensa": ["imprenta", "imprenta-editor"]}   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
+         "imprenta": ["imprenta"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
+         **{p: [p + "-ui"] for p in ("biblioteca", "directorio", "lecturas", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
 
 META_COMUN = ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
               '<meta name="author" content="Fidel Chaves">\n'

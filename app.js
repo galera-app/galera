@@ -355,7 +355,9 @@ async function conIdiomas(of) {
   return of;
 }
 // Scripts bajo demanda (MARCO.carga lo escribe tools/armar.py). Cada pantalla pide los suyos; el resto de la gente no los baja.
-const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? 'sim' : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : '';
+// Pantallas con un script propio del mismo nombre que la pestaña (directorio-ui.js, biblioteca-ui.js…).
+const PANTALLA_SOLA = new Set(['biblioteca', 'directorio', 'lecturas', 'preguntas', 'sostener']);
+const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? 'sim' : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : PANTALLA_SOLA.has(V.tab) ? V.tab : '';
 const SANEAR = ['papel', 'paginacion', 'cronograma', 'arcade'];
 const modsCargados = {}, modsPromesa = {};
 const cargarScript = n => modsPromesa[n] || (modsPromesa[n] = new Promise((ok, mal) => {
@@ -701,7 +703,7 @@ function render() {
   document.title = tituloPagina();
   altoCab();
   const gr = grupoDe(V.tab); if (gr) (V.gUlt = V.gUlt || {})[gr[0]] = V.tab;
-  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: vBiblioteca, simuladores: vSimuladores, glosario: vGlosario, preguntas: vPreguntas, lecturas: vLecturas, buscar: vBuscar, directorio: vDirectorio, links: vLinks, novedades: vNovedades, sostener: vSostener, eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
+  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: () => vBiblioteca(), simuladores: vSimuladores, glosario: () => vGlosario(), preguntas: () => vPreguntas(), lecturas: () => vLecturas(), buscar: vBuscar, directorio: () => vDirectorio(), links: vLinks, novedades: vNovedades, sostener: () => vSostener(), eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
   $('#main').className = V.tab === 'doc' ? V.docClase : '';
   document.body.classList.toggle('lectura', V.tab === 'doc');
   const can = document.querySelector('link[rel="canonical"]'); if (can && V.tab !== 'doc') can.href = 'https://galera.com.ar' + rutaActual().split('#')[0].split('?')[0];
@@ -1797,109 +1799,12 @@ async function cargarBiblioteca() {
 // Tapa: la imagen guardada, o una tapa tipográfica si no hay (o si la imagen no carga).
 const tapa = (l, grande) => `<span class="gl-tapa${grande ? ' grande' : ''}"><span class="lomo"></span><span class="ti">${esc(l.t)}</span><span class="au">${esc(l.autor)}</span><span class="tr" data-est="--s:${6 + (l.t.length % 3)}px"></span>
   ${grande && !l.sinTapa ? `<img src="/biblioteca/${esc(l.id)}.jpg" alt="" loading="lazy" data-falla="quitar" data-falla-a="[{&quot;t&quot;:1}]">` : ''}</span>`;
-// Biblioteca tiene dos solapas: «Libros» (los recomendados, la colección «Libros sobre Libros» del FCE y los libros de la bibliografía de los programas, todo junto
-// y filtrable por origen, tema y materia) y las publicaciones periódicas del sector.
-const SOLAPAS_BIB = [['libros', 'Libros'], ['per', 'Publicaciones periódicas']];
-const ORIGEN_LIBRO = { rec: 'Recomendado', fce: 'Libros sobre Libros (FCE)', prog: 'De la bibliografía de la carrera' };
-const TEMA_FCE = { oficio: 'El oficio editorial', industria: 'La industria del libro', historia: 'Historia del libro y la lectura', lectura: 'Historia del libro y la lectura', tipografia: 'Diseño y tipografía', derechos: 'Derechos y contratos' };
 async function cargarBibExtra(k, archivo) {
   if (D[k] || cargarBibExtra[k]) return;
   cargarBibExtra[k] = true;
   try { D[k] = await json(archivo); } catch (e) { D[k] = { error: true, libros: [], publicaciones: [], idiomas: [], tipos: [], temas: [], materias: {} }; }
   if (V.tab === 'biblioteca') render();
 }
-function ponerBib(s) { V.bib = s; history.replaceState(null, '', rutaActual()); render(); }
-function vBiblioteca() {
-  const solapas = `<div class="gl-filtros" role="group" aria-label="Biblioteca">${SOLAPAS_BIB.map(([k, t]) => `<button type="button" aria-pressed="${V.bib === k}" data-f="bib-${k}" data-clic="ponerBib" data-clic-a="[${arg(k)}]">${t}</button>`).join('')}</div>`;
-  return `<div class="gl-v gl-bib"><div class="gl-cab"><h1 class="gl-display">Biblioteca</h1></div>
-    <p class="gl-baja">Libros para editar, libros sobre libros, la bibliografía de la carrera y revistas y medios del sector editorial, con su link oficial. Buscá por título o autor; las tapas llevan a la ficha del libro.</p>
-    <div class="gl-barra">${solapas}</div>${V.bib === 'per' ? vPeriodicas() : vLibros()}</div>`;
-}
-// Un solo catálogo con la misma forma para los tres orígenes. La clave k es única (r:, f:, p:) y es la que usa la ficha.
-function catalogoLibros() {
-  const n = D.biblioteca.libros.length + D.sobre.libros.length + D.prog.libros.length;
-  if (catalogoLibros.c && catalogoLibros.c.n === n) return catalogoLibros.c.L;
-  const L = [], co = D.prog.coinciden || {};
-  D.biblioteca.libros.forEach(l => L.push({ ...l, k: 'r:' + l.id, origen: 'rec', materias: co['r:' + l.id] || [] }));
-  D.sobre.libros.forEach(l => L.push({ k: 'f:' + l.id, id: l.id, origen: 'fce', t: l.titulo, autor: l.autor, editorial: l.editorial, anio: l.anio, paginas: l.paginas, isbn: l.isbn, tema: TEMA_FCE[l.tema] || 'La industria del libro', url: l.url, materias: co['f:' + l.id] || [], sinTapa: true }));
-  D.prog.libros.forEach(l => L.push({ k: 'p:' + l.id, id: l.id, origen: 'prog', t: l.titulo, autor: l.autor || 'Autoría sin datos', editorial: l.editorial, anio: l.anio, tema: l.tema, materias: l.materias || [], sinTapa: true }));
-  catalogoLibros.c = { n, L };
-  return L;
-}
-function librosFiltrados() {
-  const f = V.bl, q = sinTildes(f.q).trim();
-  return catalogoLibros().filter(l => (!f.origen || l.origen === f.origen) && (!f.tema || l.tema === f.tema) && (!f.mat || (l.materias || []).some(m => m.c === f.mat))
-    && (!q || sinTildes([l.t, l.autor, l.editorial || ''].join(' ')).indexOf(q) >= 0));
-}
-function estanteLibros() {
-  const L = librosFiltrados(), tope = typeof PRERENDER !== 'undefined' ? Infinity : (V.bl.n || 48);
-  if (!L.length) return '<p class="gl-vacio" role="status">No hay libros con ese filtro.</p>';
-  const mas = L.length > tope ? `<p class="gl-m16"><button class="gl-btn gl-btn--sec" type="button" data-clic="blMas" data-clic-a="[${ja(tope + 96)}]">Mostrar más (${L.length - tope} restantes)</button></p>` : '';
-  return `<p class="gl-cuenta gl-m16" aria-live="polite">${L.length} libro${L.length === 1 ? '' : 's'}</p><div class="gl-estante">
-    ${L.slice(0, tope).map(l => `<button class="gl-libro" type="button" data-clic="abrirLibro" data-clic-a="[${arg(l.k)}]" aria-label="${esc(l.t)}, de ${esc(l.autor)}: ver ficha">${tapa(l)}</button>`).join('')}
-    <button class="gl-libro" type="button" data-clic="sugerirLibro"><span class="gl-tapa sumar"><span>¿Falta un libro?<b>Sugerir un libro</b></span></span></button></div>${mas}`;
-}
-function vLibros() {
-  if (!D.biblioteca) { cargarBiblioteca(); return '<p class="cargando">Cargando la biblioteca…</p>'; }
-  if (!D.sobre) { cargarBibExtra('sobre', 'libros-sobre-libros.json'); return '<p class="cargando">Cargando…</p>'; }
-  if (!D.prog) { cargarBibExtra('prog', 'libros-programas.json'); return '<p class="cargando">Cargando…</p>'; }
-  const B = D.biblioteca, f = V.bl;
-  if (!B.libros.length) return '<p class="vacio">No se pudo cargar la biblioteca. <button class="btn sec" type="button" data-clic="recargar">Probar de nuevo</button></p>';
-  const todos = catalogoLibros(), temas = [...new Set(todos.map(l => l.tema))].sort((a, b) => a.localeCompare(b, 'es'));
-  const mats = D.prog.materias || {}, cuenta = o => todos.filter(l => l.origen === o).length;
-  const chip = (k, t, v, n) => `<button type="button" aria-pressed="${f[k] === v}" data-f="bl-${k}-${esc(v)}" data-clic="vAsigBl" data-clic-a="[${ja(k)},${arg(v)}]">${esc(t)}${n === undefined ? '' : ' (' + n + ')'}</button>`;
-  return `<p class="gl-chico gl-m16">${esc(B.nota)} Sumamos la colección «Libros sobre Libros» del Fondo de Cultura Económica y los libros de la bibliografía de los programas de la carrera, con las materias que los piden. Tocá una tapa para ver la ficha.</p>
-    <div class="gl-barra gl-barra--b"><div class="gl-filtros" role="group" aria-label="Origen del libro">${chip('origen', 'Todos', '', todos.length)}${Object.keys(ORIGEN_LIBRO).map(o => chip('origen', ORIGEN_LIBRO[o], o, cuenta(o))).join('')}</div></div>
-    <div class="gl-barra gl-barra--b">
-      <label class="gl-busca"><span class="gl-rotulo">Buscar por título, autor o editorial</span>
-        <input id="bl-q" type="search" autocomplete="off" placeholder="Título, autor o editorial" value="${esc(f.q)}" data-entra="blBuscar" data-entra-a="[{&quot;v&quot;:1}]"></label>
-      <label class="gl-campo-sel"><span class="gl-rotulo">Tema</span><select id="bl-tema" data-cambio="vAsig" data-cambio-a="[&quot;bl.tema&quot;,{&quot;v&quot;:1},true]"><option value="">Todos los temas</option>${temas.map(t => `<option ${f.tema === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
-      <label class="gl-campo-sel"><span class="gl-rotulo">Materia</span><select id="bl-mat" data-cambio="vAsig" data-cambio-a="[&quot;bl.mat&quot;,{&quot;v&quot;:1},true]"><option value="">Todas las materias</option>${Object.keys(mats).sort().map(c => `<option value="${esc(c)}" ${f.mat === c ? 'selected' : ''}>${esc(c + ' · ' + mats[c])}</option>`).join('')}</select></label></div>
-    <div id="bl-lista">${estanteLibros()}</div>
-    <p class="gl-chico gl-m32">Libros sobre Libros: datos bibliográficos de <a href="https://fce.com.ar/colecciones/libros-sobre-libros/" target="_blank" rel="noopener">Fondo de Cultura Económica Argentina</a>. Bibliografía de la carrera: tomada de los programas de cada materia; los datos de edición son los que figuran en el programa y puede haber ediciones más nuevas.</p>`;
-}
-const fechaCorta = f => f ? f.split('-').reverse().join('/') : '';
-function vPeriodicas() {
-  if (!D.per) { cargarBibExtra('per', 'periodicas.json'); return '<p class="cargando">Cargando…</p>'; }
-  const P = D.per;
-  if (!P.publicaciones.length) return '<p class="vacio">No se pudo cargar esta lista. <button class="btn sec" type="button" data-clic="recargar">Probar de nuevo</button></p>';
-  const cuenta = id => P.publicaciones.filter(p => p.idioma === id).length;
-  const delIdioma = P.publicaciones.filter(p => p.idioma === V.perIdi);
-  const L = delIdioma.filter(p => !V.perTipo || p.tipo === V.perTipo), tipos = P.tipos.filter(t => delIdioma.some(p => p.tipo === t.id));
-  const nomTipo = id => (P.tipos.find(t => t.id === id) || {}).t || '';
-  return `<p class="gl-chico gl-m16">${esc(P.nota)}</p>
-    <div class="gl-barra gl-barra--b"><div class="gl-filtros" role="group" aria-label="Idioma de la publicación">${P.idiomas.map(i => `<button type="button" aria-pressed="${V.perIdi === i.id}" data-f="peri-${i.id}" data-clic="perIdi" data-clic-a="[${arg(i.id)}]">${esc(i.t)} (${cuenta(i.id)})</button>`).join('')}</div></div>
-    ${tipos.length > 1 ? `<div class="gl-barra gl-barra--b"><div class="gl-filtros" role="group" aria-label="Tipo de publicación"><button type="button" aria-pressed="${!V.perTipo}" data-clic="vAsig" data-clic-a="[&quot;perTipo&quot;,&quot;&quot;]">Todas</button>${tipos.map(t => `<button type="button" aria-pressed="${V.perTipo === t.id}" data-clic="vAsig" data-clic-a="[&quot;perTipo&quot;,${arg(t.id)}]">${esc(t.t)}</button>`).join('')}</div></div>` : ''}
-    <p class="gl-cuenta gl-m16" aria-live="polite">${L.length} publicacion${L.length === 1 ? '' : 'es'}</p>
-    <ul class="gl-rejilla gl-rejilla--3"><li><div class="gl-tarjeta gl-sumar"><b>¿Falta alguna?</b><span class="meta">Contame el nombre y el sitio.</span><button class="gl-btn gl-btn--sec" type="button" data-clic="sugerirPeriodica">Sugerila</button></div></li>
-    ${L.map(p => `<li><article class="gl-tarjeta"><h3 class="gl-t3">${esc(p.t)}</h3><span class="meta">${esc(p.pais)} · ${esc(nomTipo(p.tipo))} · ${esc(p.editor)}${p.aa ? ' · acceso abierto' : ''}</span>
-      <p class="gl-chico gl-m4">${esc(p.d)}</p><div class="gl-tarjeta-pie"><a href="${urlSegura(p.url)}" target="_blank" rel="noopener">Sitio oficial (se abre aparte)</a></div></article></li>`).join('')}</ul>
-    <p class="gl-chico gl-m32">Revisadas el ${esc(fechaCorta(P.actualizado))}.</p>`;
-}
-function sugerirPeriodica() {
-  idea({ titulo: '📰 Sugerir una publicación periódica', intro: 'Contame el nombre, el idioma y el sitio oficial de la revista o el medio del sector que sumarías.',
-    ejemplo: 'Ej.: «Tal revista», en portugués, https://…', prefijo: '[Periódicas] ' });
-}
-function abrirLibro(k) {
-  const l = catalogoLibros().find(x => x.k === k);
-  if (!l) return;
-  const dato = (t, v) => v ? `<dt>${t}</dt><dd>${esc(v)}</dd>` : '';
-  const mats = (l.materias || []).map(m => `<li>${esc(m.c)} · ${esc((D.prog.materias || {})[m.c] || '')} <span class="chico tenue">(${m.n === 'obl' ? 'obligatoria' : 'complementaria'})</span></li>`).join('');
-  abrir(cab(esc(l.t)) + `<div class="ficha-libro">${tapa(l, true)}<div class="crece">
-      ${l.subtitulo ? `<p class="u-margin-0-0-6px_font-style-italic">${esc(l.subtitulo)}</p>` : ''}
-      <p class="u-mb8"><b>${esc(l.autor)}</b></p><span class="chip tin">${esc(l.tema)}</span> <span class="chip">${esc(ORIGEN_LIBRO[l.origen])}</span>
-      <dl class="datos-libro">${dato('Editorial', l.editorial)}${dato('Año de la edición', l.anio)}${dato('Páginas', l.paginas)}${dato('ISBN', l.isbn)}</dl></div></div>
-    ${l.sinopsis ? `<p>${esc(l.sinopsis)}</p>` : ''}
-    ${mats ? `<p class="u-margin-10px-0-4px"><b>Lo piden en la carrera:</b></p><ul class="chico">${mats}</ul>` : ''}
-    ${l.link ? `<p><a href="${urlSegura(l.link.url)}" target="_blank" rel="noopener">${esc(l.link.t)} ↗</a></p>` : ''}
-    ${l.url ? `<p><a href="${urlSegura(l.url)}" target="_blank" rel="noopener">Ficha del editor ↗</a></p>` : ''}
-    <div class="botones"><button class="btn" data-clic="cerrar">Listo</button></div>`, 'l:' + k);
-}
-function sugerirLibro() {
-  idea({ titulo: 'Recomendar un libro', intro: '¿Qué libro sumarías a la biblioteca? Contame el título, quién lo escribió y por qué sirve para editar.',
-    ejemplo: 'Ej.: «Manual de edición», de tal autora: lo usé para…', prefijo: '[Biblioteca] ' });
-}
-
 const SIMULADORES = MARCO.simuladores;
 const SOLO_AR = new Set(['leyes', 'contratos', 'tarifario']);   // normas y tarifas de Argentina: se rotulan (no se promete cobertura de otros países)
 // ---------- Pestaña Simuladores: una tarjeta por simulador, agrupadas por tema (v114: una sola portada para los dos perfiles) ----------
@@ -2184,103 +2089,6 @@ function rankearPreguntas(q, cand) {
 const preguntasLista = () => { const r = {}; ((D.preguntas && D.preguntas.temas) || []).forEach(t => t.preguntas.forEach(p => { r[p.id] = p; })); return r; };
 // Texto con enlaces [texto](/ruta/): todo se escapa y solo se arman enlaces a rutas internas o https.
 const respuestaHtml = t => `<p>${esc(t).replace(/\[([^\]]{1,120})\]\((\/(?![\/\\])[^\s()<>"\\]*|https:\/\/[^\s()<>"\\]*)\)/g, (m, x, u) => u[0] === '/' ? `<a href="${u}">${x}</a>` : `<a href="${u}" target="_blank" rel="noopener">${x}</a>`)}</p>`;
-async function mandarPregunta(e) {
-  e.preventDefault();
-  const f = $('#p-form'), texto = val('p-t'), contacto = val('p-c'), st = $('#p-estado'), b = $('#p-b');
-  if (texto.length < 5) { st.textContent = 'Escribí tu pregunta.'; st.className = 'gl-baja gl-bad'; return; }
-  if (contacto && !mailValido(contacto)) { st.textContent = 'Revisá el mail: parece que tiene un error (o dejalo vacío).'; st.className = 'gl-baja gl-bad'; return; }
-  b.disabled = true; b.textContent = 'Enviando…'; st.textContent = ''; st.className = 'gl-baja';
-  try {
-    await postBuzon('[Pregunta] ' + texto, contacto, val('p-w'), Date.now() - (mandarPregunta.t0 || Date.now()));
-    f.reset(); b.disabled = false; b.textContent = 'Enviar pregunta';
-    st.textContent = 'Quedó anotada. Gracias: la voy a mirar para sumarla acá.'; st.className = 'gl-baja';
-  } catch (err) {
-    b.disabled = false; b.textContent = 'Enviar pregunta';
-    st.innerHTML = `No se pudo enviar (${esc(err.message || 'sin conexión')}). Probá de nuevo o <a href="mailto:${SOPORTE}?subject=${encodeURIComponent('Galera: pregunta')}&body=${encodeURIComponent(texto)}">mandala por mail</a>.`; st.className = 'gl-baja gl-bad';
-  }
-}
-// PREGUNTAS SIN RESPONDER: cada una abre un formulario para dejar la respuesta, que llega a la pestaña «respuestas» del Sheet del buzón
-// (sugerencias/Codigo.gs). Nada se publica solo: Fidel la revisa y la pasa a las respondidas con 104-edicion-cursada/faq_responder.py.
-// La firma es opcional y solo se manda con la aceptación. La misma regla de firma está en Codigo.gs y en tools/armar.py.
-const RE_FIRMA = /^\p{L}[\p{L}\p{M} .'’-]{1,59}$/u;
-const firmaHtml = p => p.firma ? `<p class="gl-faq-firma">Respondió: ${esc(p.firma)}</p>` : '';
-function verFaq(modo) { V.faq = modo; V.faqAbierta = ''; V.faqEnviada = ''; history.replaceState(null, '', rutaActual()); render(); }
-const filtroFaq = n => `<div class="gl-barra"><div class="gl-filtros" role="group" aria-label="Qué preguntas ver">${[['', 'Respondidas'], ['sin', `Sin responder (${n})`]].map(([k, t]) =>
-  `<button type="button" aria-pressed="${V.faq === k}" data-clic="verFaq" data-clic-a="[${arg(k)}]">${t}</button>`).join('')}</div></div>`;
-// Abre el formulario de una pregunta (uno por vez) y lleva el foco al campo; al cerrar, el foco vuelve a su botón.
-function abrirRespuesta(id) {
-  V.faqAbierta = id; V.faqEnviada = ''; mandarRespuesta.t0 = Date.now(); render();
-  const el = id ? $('#r-t') : document.getElementById('b-' + V.faqCerrada);
-  if (el) el.focus();
-}
-function cerrarRespuesta() { V.faqCerrada = V.faqAbierta; abrirRespuesta(''); }
-const formRespuesta = id => `<form id="r-form" class="gl-faq-form" data-envia="mandarRespuesta" data-envia-a="[{&quot;e&quot;:1},${arg(id)}]" novalidate>
-    <div class="gl-campo"><label for="r-t">Tu respuesta</label><textarea id="r-t" maxlength="2000" rows="5" required aria-describedby="r-ayuda"></textarea></div>
-    <p id="r-ayuda" class="gl-chico">Contá lo que sabés y de dónde sale: una página oficial o tu experiencia, y de cuándo. Solo texto, con dos links como máximo y sin datos personales de nadie.</p>
-    <div class="gl-campo"><label for="r-f">Tu nombre, si querés que figure (opcional)</label><input id="r-f" maxlength="60" autocomplete="name" spellcheck="false"></div>
-    <label class="gl-faq-acepto"><input type="checkbox" id="r-a"><span>Acepto que mi nombre aparezca debajo de la respuesta y entre quienes colaboran, en Cómo ayudar.</span></label>
-    <div aria-hidden="true" class="u-oculto"><label>No completar<input id="r-w" tabindex="-1" autocomplete="off"></label></div>
-    <div class="gl-faq-acc"><button class="gl-btn" id="r-b" type="submit">Enviar respuesta</button><button class="gl-btn gl-btn--sec" type="button" data-clic="cerrarRespuesta">Cancelar</button></div>
-    <p id="r-estado" class="gl-baja" role="status" aria-live="polite"></p></form>`;
-function faqSinResponder(S, T) {
-  const grupos = T.map(t => [t, S.filter(p => p.tema === t.id)]).filter(([, L]) => L.length);
-  return `<div data-pagefind-ignore><p class="gl-baja">Estas preguntas llegaron y Galera todavía no tiene la respuesta. Si sabés alguna, contala: la reviso antes de publicarla y, si querés, figura tu nombre.</p>
-    ${grupos.map(([t, L]) => `<section class="gl-faq-tema" aria-labelledby="sin-${esc(t.id)}"><h2 id="sin-${esc(t.id)}" class="gl-t2 gl-faq-h">${esc(t.titulo)}</h2>
-      ${L.map(p => `<article class="gl-tarjeta gl-faq-p"><h3 id="${esc(p.id)}" class="gl-faq-q">${esc(p.pregunta)}</h3>
-        ${V.faqAbierta === p.id ? formRespuesta(p.id)
-          : V.faqEnviada === p.id ? `<p class="gl-baja" id="r-gracias" tabindex="-1" role="status">Gracias: tu respuesta llegó. La reviso antes de publicarla.${E.extras.respuesta ? ` <button class="gl-enlace" type="button" ${dAcc('compartirLogro', 'respuesta')}>Ver tu tarjeta por ayudar</button>` : ''}</p>`
-          : `<div class="gl-faq-acc"><button class="gl-btn gl-btn--sec" id="b-${esc(p.id)}" type="button" data-clic="abrirRespuesta" data-clic-a="[${arg(p.id)}]">Sé la respuesta</button></div>`}
-      </article>`).join('')}</section>`).join('')}</div>`;
-}
-async function mandarRespuesta(e, id) {
-  e.preventDefault();
-  const texto = val('r-t'), firma = val('r-f').replace(/\s+/g, ' '), acepta = $('#r-a').checked, st = $('#r-estado'), b = $('#r-b');
-  const mal = m => { st.textContent = m; st.className = 'gl-baja gl-bad'; };
-  // Lo mismo que controla el servidor, dicho antes para que nadie pierda lo que escribió.
-  if (texto.length < 20) return mal('Escribí un poco más: la respuesta necesita al menos 20 caracteres.');
-  if (texto.length > 2000) return mal('Es muy larga: máximo 2.000 caracteres.');
-  if (/<\s*[a-z\/!?]|\[(url|link|img)[=\]]|(javascript|data|vbscript|file):/i.test(texto)) return mal('Escribila como texto común, sin etiquetas ni código.');
-  if ((texto.match(/https?:\/\//gi) || []).length > 2) return mal('Dejá dos links como máximo.');
-  if (firma && !RE_FIRMA.test(firma)) return mal('El nombre solo puede llevar letras, espacios, puntos, apóstrofos y guiones (hasta 60).');
-  if (firma && !acepta) return mal('Para que figure tu nombre, marcá la casilla de aceptación o dejá el nombre vacío.');
-  b.disabled = true; b.textContent = 'Enviando…'; st.textContent = ''; st.className = 'gl-baja';
-  try {
-    await postBuzonDatos({ tipo: 'respuesta', pregunta: id, texto, firma, acepta, web: val('r-w'), ms: Date.now() - (mandarRespuesta.t0 || Date.now()) });
-    ganarExtra('respuesta');
-    V.faqAbierta = ''; V.faqEnviada = id; render();
-    const ok = $('#r-gracias'); if (ok) ok.focus();
-  } catch (err) {
-    b.disabled = false; b.textContent = 'Enviar respuesta';
-    st.innerHTML = `No se pudo enviar (${esc(err.message || 'sin conexión')}). Probá de nuevo o <a href="mailto:${SOPORTE}?subject=${encodeURIComponent('Galera: respuesta a una pregunta')}&body=${encodeURIComponent(id + '\n\n' + texto)}">mandala por mail</a>.`; st.className = 'gl-baja gl-bad';
-  }
-}
-function vPreguntas() {
-  if (!D.preguntas) { cargarPreguntas(); return '<div class="gl-v"><p class="gl-vacio" role="status">Cargando las preguntas…</p></div>'; }
-  const T = D.preguntas.temas;
-  if (!T.length) return '<div class="gl-v"><p class="gl-vacio" role="alert">No se pudieron cargar las preguntas. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>';
-  mandarPregunta.t0 = mandarPregunta.t0 || Date.now();
-  const S = Array.isArray(D.preguntas.sinResponder) ? D.preguntas.sinResponder : [];
-  const cab = `<div class="gl-cab"><h2 class="gl-display">Preguntas frecuentes</h2></div>
-    <p class="gl-baja">Lo que más se pregunta al empezar y al cursar Edición en la UBA. Si algo cambió o no coincide con tu cátedra, vale lo que diga el Departamento y el Reglamento Académico.</p>${S.length ? filtroFaq(S.length) : ''}`;
-  if (V.faq === 'sin' && S.length) return `<div class="gl-v gl-faq">${cab}${faqSinResponder(S, T)}</div>`;
-  return `<div class="gl-v gl-faq"><span hidden data-pagefind-filter="tipo:pregunta"></span>
-    ${cab}
-    <nav class="gl-faq-ind" aria-label="Temas de las preguntas"><ul class="gl-lista">${T.map(t => `<li><a href="#${esc(t.id)}">${esc(t.titulo)}</a></li>`).join('')}</ul></nav>
-    ${T.map(t => `<section class="gl-faq-tema" aria-labelledby="${esc(t.id)}"><h2 id="${esc(t.id)}" class="gl-t2 gl-faq-h">${esc(t.titulo)}</h2>
-      ${t.preguntas.map(p => `<article class="gl-tarjeta gl-faq-p"><h3 id="${esc(p.id)}" class="gl-faq-q">${esc(p.pregunta)}</h3>
-        <div class="gl-faq-r">${respuestaHtml(p.respuesta)}</div>${firmaHtml(p)}
-        ${(p.variantes || []).length ? `<p hidden>${esc(p.variantes.join('. '))}.</p>` : ''}
-        <a class="gl-enlace gl-faq-ancla" href="#${esc(p.id)}">Link a esta pregunta</a></article>`).join('')}</section>`).join('')}
-    <section class="gl-faq-nueva" id="no-esta" aria-labelledby="no-esta-h" data-pagefind-ignore><h2 id="no-esta-h" class="gl-t2 gl-faq-h">¿No está tu pregunta?</h2>
-      <p class="gl-baja">Escribila y la sumo si le sirve a más gente. No pongas datos personales.${S.length ? ` Y si sabés la respuesta de alguna que todavía no la tiene, mirá las <a href="/preguntas/?ver=sin-responder" data-clic="verFaq" data-clic-a="[&quot;sin&quot;]" data-clic-pd>preguntas sin responder</a>.` : ''}</p>
-      <form id="p-form" class="gl-faq-form" data-envia="mandarPregunta" data-envia-a="[{&quot;e&quot;:1}]" novalidate>
-        <div class="gl-campo"><label for="p-t">Tu pregunta</label><textarea id="p-t" maxlength="1000" rows="4" required placeholder="Ej.: ¿hasta cuándo puedo anotarme a una mesa de examen?"></textarea></div>
-        <div class="gl-campo"><label for="p-c">Tu mail, solo si querés que te responda (opcional)</label><input id="p-c" type="email" maxlength="120" autocomplete="email"></div>
-        <div aria-hidden="true" class="u-oculto"><label>No completar<input id="p-w" tabindex="-1" autocomplete="off"></label></div>
-        <div class="gl-faq-acc"><button class="gl-btn" id="p-b" type="submit">Enviar pregunta</button></div>
-        <p id="p-estado" class="gl-baja" role="status" aria-live="polite"></p>
-      </form></section></div>`;
-}
 // =====================================================================
 // MAPAS DE LECTURA (v128): datos/lecturas.json (mapas > catedras, tramos, obras, teoria). Tres mapas de los programas 2026 de Letras (FFyL, UBA).
 // Lo que cada persona marca como leído va en E.lecturas ({mapa: {número: true}}), solo en su navegador. Los títulos de obras vienen entre
@@ -2295,123 +2103,9 @@ function cargarLecturas() {
 }
 const mapaLectura = id => ((D.lecturas && D.lecturas.mapas) || []).find(m => m.id === id);
 const tituloMapa = m => 'Mapa de lectura: ' + m.titulo.charAt(0).toLowerCase() + m.titulo.slice(1) + ' · Galera';
-const enCursiva = s => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
-const lecturasHechas = m => { const h = E.lecturas[m.id] || {}; return m.obras.filter(o => h[o.num]).length; };
-const avanceLecturas = (m, vivo) => {
-  const n = lecturasHechas(m), N = m.obras.length;
-  return `<div class="gl-lec-av" data-pagefind-ignore><span class="gl-chico gl-num"${vivo ? ' role="status"' : ''}>${n} de ${N} leídas</span><span class="gl-barra-p" aria-hidden="true"><i data-est="width:${Math.round(n / N * 100)}%"></i></span></div>`;
-};
-const titularesMapa = m => m.catedras.map(c => c.titular).join(' y ');
-function marcarLectura(id, n) {
-  const m = mapaLectura(id);
-  if (!m || !m.obras.some(o => o.num === n)) return;
-  const h = E.lecturas[id] = E.lecturas[id] || {};
-  if (h[n]) { delete h[n]; if (!Object.keys(h).length) delete E.lecturas[id]; }
-  else { h[n] = true; medir('marcar_lectura', { item_id: id + '/' + n }); }
-  guardar(); render();
-}
-function tarjetaObra(m, o) {
-  const hecha = !!(E.lecturas[m.id] || {})[o.num], idt = 'lec-' + m.id + '-' + o.num;
-  const titulo = o.pieza ? `«${esc(o.titulo)}»` : `<i>${esc(o.titulo)}</i>`;
-  const cat = m.catedras.length > 1 && o.catedras ? (o.catedras.length > 1 ? 'Cátedras ' : 'Cátedra ') + esc(o.catedras) : '';
-  const libre = o.url ? `<a class="gl-enlace" href="${urlSegura(o.url)}" target="_blank" rel="noopener">Leer en ${esc(o.fuente || 'una edición libre')} (se abre aparte)</a>`
-    : `<span class="gl-chico gl-lec-sin">${o.derechos === 'derechos vigentes' ? 'Derechos vigentes' : 'Sin edición libre encontrada'}</span>`;
-  const teoria = (o.teoria || []).length ? `<div class="gl-lec-ts"><span class="gl-chico">Para acompañar:</span>${o.teoria.map(x => `<a class="gl-lec-t" href="#teoria-${esc(x)}">${esc(x)}</a>`).join('')}</div>` : '';
-  return `<li><article class="gl-tarjeta gl-lec-obra${hecha ? ' gl-lec-hecha' : ''}" id="${idt}">
-    <div class="gl-lec-cab"><span class="gl-lec-casillero" aria-hidden="true"></span><span class="gl-lec-n gl-num">${esc(o.num)}</span>
-      <span class="gl-chip gl-chip--neutro">${esc(o.genero)}</span><span class="gl-chip ${o.derechos === 'derechos vigentes' ? 'gl-chip--aviso' : 'gl-chip--ok'}">${esc(o.derechos)}</span></div>
-    <h3 class="gl-lec-t3" id="${idt}-t">${titulo}</h3>
-    <p class="gl-chico gl-lec-meta">${esc(o.autor)} · ${esc(o.anio)}${cat ? ' · ' + cat : ''}</p>
-    ${o.desc ? `<p class="gl-lec-desc">${enCursiva(o.desc)}</p>` : ''}
-    ${teoria}${libre}
-    <button class="gl-btn ${hecha ? '' : 'gl-btn--sec'} gl-lec-marca" type="button" data-f="${idt}" aria-pressed="${hecha}" aria-describedby="${idt}-t" data-clic="marcarLectura" data-clic-a="[${arg(m.id)},${arg(o.num)}]">${hecha ? 'Leída' : 'Marcar como leída'}</button>
-  </article></li>`;
-}
-function hilosMapa(m) {
-  const varios = m.catedras.length > 1;
-  return `<section class="gl-lec-sec" aria-labelledby="lec-hilos"><h2 class="gl-t2" id="lec-hilos">${varios ? 'El hilo de cada cátedra' : 'El hilo del programa'}</h2>
-    <div class="gl-lec-hilos${varios ? ' gl-lec-hilos--2' : ''}">${m.catedras.map(c => `<div class="gl-lec-hilo">
-      <p class="gl-lec-rot">${c.letra ? 'Cátedra ' + esc(c.letra) + ' · ' : ''}${esc(c.titular)}</p>
-      <h3 class="gl-t3">${esc(c.hilo.titulo)}</h3>
-      <p class="gl-chico">${esc(m.materia)} · ${esc(c.cuatrimestre)}</p>
-      <p class="gl-lec-resumen">${enCursiva(c.hilo.resumen)}</p>
-      <ul class="gl-lec-unidades">${c.hilo.unidades.map(u => `<li><span class="gl-num">Unidad ${esc(u.num)}</span> ${esc(u.titulo)}</li>`).join('')}</ul>
-      <a class="gl-enlace" href="${urlSegura(c.programa_url)}" target="_blank" rel="noopener">Programa 2026 en PDF (copia de Galera)</a>
-      <p class="gl-chico gl-lec-copia">Es la copia del programa que publicó el Departamento de Letras; su sitio cambió y los enlaces de origen ya no andan. <a class="gl-enlace" href="https://letras.filo.uba.ar/programacion-2c" target="_blank" rel="noopener">Programación del Departamento</a></p></div>`).join('')}</div></section>`;
-}
-function teoriaMapa(m) {
-  return `<section class="gl-lec-sec" id="teoria" aria-labelledby="lec-teoria"><h2 class="gl-t2" id="lec-teoria">Teoría para acompañar</h2>
-    <p class="gl-baja">Artículos y capítulos de crítica que las cátedras proponen junto a las obras. Cada número (T1, T2…) enlaza desde las lecturas que acompaña.</p>
-    <ol class="gl-lista gl-lec-teoria">${m.teoria.map(x => `<li id="teoria-${esc(x.n)}"><span class="gl-lec-tn gl-num">${esc(x.n)}</span><div><b>«${esc(x.titulo)}»</b>
-      <span class="gl-chico">${esc(x.autor)}${x.donde ? ' · ' + esc(x.donde) : ''}${m.catedras.length > 1 && x.catedras ? ' · Cátedra ' + esc(x.catedras) : ''}</span>
-      ${x.obras ? `<span class="gl-chico">Lecturas: ${esc(x.obras)}</span>` : ''}</div></li>`).join('')}</ol></section>`;
-}
-function vLecturas() {
-  if (!D.lecturas) { cargarLecturas(); return '<div class="gl-v"><p class="gl-vacio" role="status">Cargando los mapas…</p></div>'; }
-  const L = D.lecturas.mapas;
-  if (!L.length) return '<div class="gl-v"><p class="gl-vacio" role="alert">No se pudieron cargar los mapas. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>';
-  const aviso = '<p class="gl-lec-aviso" role="note"><b>No es un canon oficial:</b> es lo que estas cátedras ponen a leer en 2026. Los programas cambian de un año a otro.</p>';
-  if (!V.lec) return `<div class="gl-v gl-lec">
-    <div class="gl-cab"><h2 class="gl-display">Mapas de lectura</h2></div>
-    <p class="gl-baja">Qué se lee en la carrera de Letras (FFyL, UBA), materia por materia. Cada mapa ordena las lecturas de un programa por tramos, muestra la teoría que las acompaña y te dice cuáles están en dominio público y dónde leerlas. Podés marcar las que ya leíste.</p>
-    ${aviso}
-    <ul class="gl-rejilla gl-rejilla--3 gl-lec-indice">${L.map(m => `<li><a class="gl-tarjeta gl-lec-mapa" href="/lecturas/${esc(m.id)}/">
-      <h3 class="gl-t3">${esc(m.titulo)}</h3><span class="gl-chico">${esc(m.materia)} · ${esc(titularesMapa(m))}</span>
-      <p class="gl-lec-baja">${esc(m.bajada)}</p><span class="gl-chico gl-num">${m.obras.length} lecturas</span>${avanceLecturas(m)}</a></li>`).join('')}</ul></div>`;
-  const m = mapaLectura(V.lec);
-  if (m && V.pos) return vPoster(m);
-  if (!m) return '<div class="gl-v gl-lec"><p class="gl-vacio" role="alert">No encontré ese mapa. <a class="gl-enlace" href="/lecturas/">Ver todos los mapas</a></p></div>';
-  return `<div class="gl-v gl-lec gl-lec-pag">
-    <p class="gl-chico gl-m4 gl-lec-fuera"><a class="gl-enlace" href="/lecturas/">← Todos los mapas</a></p>
-    <div class="gl-cab"><h2 class="gl-t1">${esc(m.titulo)}</h2><span class="gl-crece"></span>
-      <a class="gl-btn gl-btn--sec gl-lec-fuera" href="/lecturas/${esc(m.id)}/poster/">Ver el póster</a></div>
-    <p class="gl-baja">${esc(m.bajada)}</p>
-    ${aviso}
-    ${avanceLecturas(m, true)}
-    <div class="gl-lec-hilosw">${hilosMapa(m)}</div>
-    <section class="gl-lec-sec" aria-labelledby="lec-lecturas"><h2 class="gl-t2" id="lec-lecturas">Las lecturas</h2>
-      <p class="gl-baja">${esc(m.nota_tramos)}</p>
-      ${m.tramos.map(t => `<section class="gl-lec-tramo" aria-labelledby="tramo-${esc(t.num)}"><h3 class="gl-t3" id="tramo-${esc(t.num)}"><span class="gl-lec-tn gl-num">${esc(t.num)}</span> ${esc(t.nombre)}</h3>
-        <ul class="gl-rejilla gl-rejilla--3">${m.obras.filter(o => o.tramo === t.num).map(o => tarjetaObra(m, o)).join('')}</ul></section>`).join('')}</section>
-    ${teoriaMapa(m)}
-  </div>`;
-}
 // Póster A3 de cada mapa (v129): reproduce los pósteres del lienzo (1123 × 1587 px = A3 a 96 ppp). Los textos cortos salen de datos/lecturas.json
 // (obra.poster, teoria.autor_corto/titulo_corto/obras_poster, mapa.poster). En pantalla se escala al ancho disponible; al imprimir sale a tamaño real.
 const POSTER_W = 1123, POSTER_H = 1587;
-const gotica = (t, cl) => `<span class="lp-got${cl ? ' ' + cl : ''}">${esc(t.charAt(0))}</span>${esc(t.slice(1))}`;
-function tarjetaPoster(m, o, hecha) {
-  const P = m.poster, xix = m.catedras.length > 1;
-  const cats = xix ? esc(o.catedras.replace(/ y /g, ' ')) : '', ts = esc((o.teoria || []).join(' '));
-  const pie = xix ? `<span class="lp-cat"><b>${cats}</b> <span>${ts}</span></span>` : `<span class="lp-cat"><span>${ts}</span></span>`;
-  return `<button class="lp-obra${hecha ? ' lp-leida' : ''}" type="button" data-f="lp-${esc(o.num)}" aria-pressed="${hecha}" aria-label="${esc(o.num + '. ' + o.poster.titulo + ', de ' + o.poster.autor + (hecha ? '. Leída' : '. Sin leer'))}" data-clic="marcarLectura" data-clic-a="[${arg(m.id)},${arg(o.num)}]">
-    <span class="lp-tj lp-tj${P.alto}"><span class="lp-n"><span>${esc(o.num)}</span><span class="lp-tr">${esc(o.tramo)}</span></span>
-      <span class="lp-ti">${esc(o.poster.titulo)}</span><span class="lp-au">${esc(o.poster.autor)}</span><span class="lp-an">${esc(o.poster.anio)}</span>
-      <span class="lp-pie">${pie}<span class="lp-cas" aria-hidden="true">${hecha ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9.2 L10 3" fill="none" stroke="#0671E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' : ''}</span></span></span></button>`;
-}
-function vPoster(m) {
-  const P = m.poster, xix = m.catedras.length > 1, hechas = E.lecturas[m.id] || {}, n = lecturasHechas(m);
-  const cab = xix ? `<div class="lp-fila lp-tramos"><div class="lp-tr-l">${P.tramos.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
-      <div class="lp-cats">${m.catedras.map(c => `<span><b class="lp-letra">${esc(c.letra)}</b> ${esc(c.titular)}</span>`).join('')}</div></div>`
-    : `<section class="lp-hilo lp-hilo${P.pad}"><div class="lp-hilo-t"><h2 class="lp-h2">${gotica('El hilo del programa')}</h2><p>${enCursiva(P.hilo)}</p></div>
-      <div class="lp-unid">${P.hilo_unidades.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div></section>`;
-  const t = x => `<div><b>${esc(x.n)}</b> ${esc(x.autor_corto)}, <i>${esc(x.titulo_corto)}</i> <span>${xix ? '· ' + esc(x.cat_poster) + ' ' : ''}→ ${esc(x.obras_poster)}</span></div>`;
-  return `<div class="gl-v gl-lec gl-lec-poster">
-    <p class="gl-chico gl-m4 gl-lp-fuera"><a class="gl-enlace" href="/lecturas/${esc(m.id)}/">← Volver al mapa</a></p>
-    <p class="gl-lec-aviso gl-lp-fuera" role="note">Pensado para imprimir en A3 (29,7 × 42 cm). En A4 sale reducido.</p>
-    <div class="gl-lp-acc gl-lp-fuera"><button class="gl-btn" type="button" data-clic="imprimir" data-clic-a="[${arg('lecturas/' + m.id + '/poster')}]">Imprimir</button>
-      <a class="gl-btn gl-btn--sec" href="/lecturas/${esc(m.id)}/">Volver al mapa</a></div>
-    <div class="lp-esc"><div class="lp-hoja">
-      <header class="lp-cab"><div class="lp-cab-i"><div class="lp-logo"><span>g</span>alera</div>
-        <h1 class="lp-h1">${gotica('Mapa de lectura')}</h1><div class="lp-sub">${esc(P.subtitulo)}</div></div>
-        <div class="lp-cab-d"><div class="lp-baja">${esc(P.bajada)}</div><div class="lp-cuenta"><span class="lp-cn" role="status">${n}</span><span class="lp-cl">de ${m.obras.length} leídas</span></div></div></header>
-      ${cab}
-      <div class="lp-grilla">${m.obras.map(o => tarjetaPoster(m, o, !!hechas[o.num])).join('')}</div>
-      <section class="lp-carril"><div class="lp-carril-c"><h2 class="lp-h2 lp-h2g">${gotica('Carril de teoría')}</h2><span>${esc(P.nota_teoria)}</span></div>
-        <div class="lp-t4">${m.teoria.map(t).join('')}</div></section>
-      <footer class="lp-pie-h"><span>${esc(P.pie)}</span><span class="lp-web"><span>g</span>alera.com.ar</span></footer>
-    </div></div></div>`;
-}
 // Escala la hoja al ancho disponible (nunca más de 1:1) y le da a su caja el alto ya escalado.
 function ajustarPoster() {
   const caja = document.querySelector('.lp-esc'), hoja = caja && caja.firstElementChild;
@@ -2431,104 +2125,12 @@ async function cargarGlosario() {
   if (V.tab === 'glosario') render();
 }
 const sinTildes = t => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-function glosarioFiltrado() { // índices de D.glosario.terminos
-  const G = D.glosario, q = sinTildes(V.glo.q).trim(), r = [];
-  G.terminos.forEach((x, i) => {
-    if ((!V.glo.mat || x.materias.indexOf(V.glo.mat) >= 0)
-      && (!q || sinTildes([x.t, x.sigla || '', (x.alias || []).join(' '), x.acepciones.map(a => a.def).join(' ')].join(' ')).indexOf(q) >= 0)) r.push(i);
-  });
-  return r;
-}
-const gloNombre = id => (D.glosario.materias.find(m => m.id === id) || {}).corto || id;
-const gloChips = ids => ids.map(id => `<span class="gl-chip" title="${esc((D.glosario.materias.find(m => m.id === id) || {}).nombre || '')}">${esc(gloNombre(id))}</span>`).join(' ');
-const gloVec = () => D.glosario._v || (D.glosario._v = Grafo.vecinos(D.glosario));
-const gloDisp = () => D.glosario._g || (D.glosario._g = Grafo.armar(D.glosario));
-const gloEnlaces = (L, f) => L.map(j => `<button class="gl-enlace" type="button" data-clic="${f}" data-clic-a="[${ja(j)}]">${esc(D.glosario.terminos[j].t)}</button>`).join(', ');
-// Lista del glosario (lienzo Glosario): una sección por letra, con la inicial en gótica y cada término con su definición en Literata.
-function glosarioLista() {
-  const G = D.glosario, L = glosarioFiltrado(), v = gloVec();
-  if (!L.length) return '<p class="gl-vacio">No hay términos con ese filtro.</p>';
-  const grupos = [];
-  L.forEach(i => { const ini = inicialGlo(G.terminos[i].t); let g = grupos[grupos.length - 1]; if (!g || g.ini !== ini) grupos.push(g = { ini, L: [] }); g.L.push(i); });
-  const fila = i => {
-    const x = G.terminos[i], rel = Grafo.juntos(v, i), multi = x.acepciones.length > 1;
-    return `<article class="gl-termino" id="glo-t-${i}" tabindex="-1"><h3 class="gl-t4">${esc(x.t)}${x.sigla ? ` <span class="gl-tenue">(${esc(x.sigla)})</span>` : ''}</h3>
-      <p class="glo-tags">${gloChips(x.materias)}</p>
-      ${multi ? `<p class="gl-chico">Significa algo distinto según la materia:</p>` : ''}
-      ${x.acepciones.map((a, k) => `<p class="gl-lit">${multi ? `<span class="glo-ac">${k + 1}. ${gloChips(a.materias)}</span> ` : ''}${esc(a.def)}</p>`).join('')}
-      <p class="gl-chico gl-rel">${rel.length ? `<span class="gl-tenue">Relacionado con:</span> ${gloEnlaces(rel, 'gloIr')} · ` : ''}<button class="gl-enlace" type="button" data-clic="gloVer" data-clic-a="[${ja(i)}]">Ver en el grafo</button></p></article>`;
-  };
-  return `<p class="gl-cuenta" aria-live="polite">${L.length} de ${G.terminos.length} términos</p>`
-    + grupos.map(g => `<section class="gl-letra" id="glo-${esc(g.ini)}"><h2 class="gl-letra-h" aria-label="Letra ${esc(g.ini)}">${esc(g.ini)}</h2>${g.L.map(fila).join('')}</section>`).join('');
-}
-const inicialGlo = t => { const c = sinTildes(t).replace(/[^a-z0-9]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
 // Índice alfabético único (Glosario y Directorio): A a Z más «#»; las letras con elementos (`hay`) se dibujan con `item(letra, cls)`, las demás quedan apagadas.
 // `activa` marca la letra elegida (solo el Directorio, donde la letra filtra).
 function azIndice(hay, item, activa) {
   return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').filter(l => l !== '#' || hay.has(l))
     .map(l => hay.has(l) ? item(l, `gl-az${l === activa ? ' on' : ''}`) : `<span class="gl-az off" aria-hidden="true">${l}</span>`).join('');
 }
-// «Ir a la letra» del Glosario: las letras con términos (según lo que se está viendo) son enlaces.
-function gloAz() {
-  const hay = new Set(glosarioFiltrado().map(i => inicialGlo(D.glosario.terminos[i].t)));
-  return azIndice(hay, (l, c) => `<a class="${c}" href="#glo-${l}">${l}</a>`);
-}
-// Grafo: los términos son nodos y se unen cuando la definición de uno nombra al otro (datos/glosario.json, «relaciones»; lo arma glosario.py).
-// La disposición sale de grafo.js; el zoom y el arrastre son los del mapa del Ecosistema (ecoSetVB y los eventos de svg.eco).
-function gloGrafoHtml() {
-  const G = D.glosario, g = gloDisp(), v = gloVec(), s = V.glo.sel, ok = new Set(glosarioFiltrado()), filtrando = ok.size < G.terminos.length;
-  const ady = new Set(s >= 0 ? Grafo.juntos(v, s) : []), [fx, fy, W, H] = g.caja, vb = V.glo.vb || g.caja;
-  const lineas = (G.relaciones || []).map(([a, b, t]) => {
-    const foco = s >= 0 && (a === s || b === s), apaga = (s >= 0 && !foco) || (filtrando && !(ok.has(a) && ok.has(b)));
-    return `<line class="gl-ar${t === 'v' ? ' v' : ''}${foco ? ' foco' : ''}${apaga ? ' apaga' : ''}" x1="${g.nodos[a].x}" y1="${g.nodos[a].y}" x2="${g.nodos[b].x}" y2="${g.nodos[b].y}"/>`;
-  }).join('');
-  const nodos = g.nodos.map((n, i) => {
-    const r = +(4.5 + 1.7 * Math.sqrt(n.g)).toFixed(1), apaga = (s >= 0 && i !== s && !ady.has(i)) || (filtrando && !ok.has(i));
-    const grande = i === s || ady.has(i) || n.g >= 4 || (filtrando && ok.size <= 25 && ok.has(i));
-    return `<g class="gl-n c${n.m + 1}${i === s ? ' sel' : ''}${apaga ? ' apaga' : ''}" data-clic="gloElegir" data-clic-a="[${ja(i)}]"><circle class="gl-hit" cx="${n.x}" cy="${n.y}" r="${r + 7}"/><circle class="gl-p" cx="${n.x}" cy="${n.y}" r="${r}"/><text class="gl-t ${grande ? 'mayor' : 'menor'}" x="${n.x + r + 3}" y="${n.y + 4}">${esc(G.terminos[i].t)}</text></g>`;
-  }).join('');
-  const ley = G.materias.map((m, k) => `<span class="eco-ley"><svg width="12" height="12" aria-hidden="true" class="eco glo-sw"><circle cx="6" cy="6" r="5.5" class="gl-p c${k + 1}"/></svg>${esc(m.corto)}</span>`).join('');
-  let panel;
-  if (s < 0) panel = `<div class="gl-tarjeta gl-m16"><p class="meta">Cada punto es un término y cada línea une dos términos cuando la definición de uno nombra al otro. Cuanto más conectado, más grande. Tocá un punto para ver su definición y con qué se conecta.</p>
-    <p class="meta gl-tenue">Las relaciones salen del texto de las definiciones: no es un mapa conceptual exhaustivo, sirve para encontrar caminos entre materias. Los términos sin líneas están en la lista.</p></div>`;
-  else {
-    const x = G.terminos[s], sale = v[s].sale.toSorted((a, b) => a - b), entra = v[s].entra.toSorted((a, b) => a - b);
-    panel = `<div class="gl-tarjeta gl-m16" aria-live="polite"><h3 class="gl-t3">${esc(x.t)}${x.sigla ? ` <span class="gl-tenue">(${esc(x.sigla)})</span>` : ''}</h3><p class="glo-tags">${gloChips(x.materias)}</p>
-      ${x.acepciones.map(a => `<p class="meta">${x.acepciones.length > 1 ? `<span class="glo-ac">${gloChips(a.materias)}</span> ` : ''}${esc(a.def)}</p>`).join('')}
-      ${sale.length ? `<p class="meta"><span class="gl-tenue">Su definición nombra a:</span> ${gloEnlaces(sale, 'gloElegir')}</p>` : ''}
-      ${entra.length ? `<p class="meta"><span class="gl-tenue">Lo nombran:</span> ${gloEnlaces(entra, 'gloElegir')}</p>` : ''}
-      ${!sale.length && !entra.length ? '<p class="meta gl-tenue">Ninguna definición lo nombra y él no nombra a otro término.</p>' : ''}
-      <div class="gl-barra"><button class="gl-btn gl-btn--sec" type="button" data-clic="gloIr" data-clic-a="[${ja(s)}]">Ver en la lista</button><button class="gl-btn gl-btn--ter" type="button" data-clic="gloElegir" data-clic-a="[${ja(s)}]">Quitar la selección</button></div></div>`;
-  }
-  return `<div class="eco-scroll"><div class="eco-zoom" role="group" aria-label="Zoom del grafo">
-      <button class="gl-btn gl-btn--sec" type="button" data-clic="ecoZoom" data-clic-a="[1.4]">Acercar</button><button class="gl-btn gl-btn--sec" type="button" data-clic="ecoZoom" data-clic-a="[0.7142857142857143]">Alejar</button><button class="gl-btn gl-btn--sec" type="button" data-clic="ecoAjustar">Ver todo</button></div>
-    <svg class="eco glo-g ${vb[2] < W - 1 ? 'zoom' : ''}" viewBox="${vb.map(n => +n.toFixed(1)).join(' ')}" data-k="glo" data-z="${vb[2] < W * 0.45 ? 2 : vb[2] < W - 1 ? 1 : 0}" data-fx="${fx}" data-fy="${fy}" data-fw="${W}" data-fh="${H}" aria-hidden="true">${lineas}${nodos}</svg></div>
-    <p class="gl-chico gl-m16">Acercá con «Acercar» o pellizcando para ver más nombres; arrastrá para moverte («Ver todo» vuelve a la vista completa). La lista tiene lo mismo: cada término trae su «Relacionado con».</p>
-    <div class="eco-leyendas">${ley}</div>${panel}`;
-}
-function glosarioCuerpo() { return V.glo.vista === 'grafo' ? gloGrafoHtml() : glosarioLista(); }
-function gloElegir(i) { if (ecoArrastro) { ecoArrastro = false; return; } V.glo.sel = V.glo.sel === i ? -1 : i; render(); }
-function gloVista(vista) { V.glo.vista = vista; V.glo.vb = null; render(); }
-function gloVer(i) { V.glo.vista = 'grafo'; V.glo.sel = i; V.glo.vb = null; V.glo.q = ''; V.glo.mat = ''; render(); window.scrollTo(0, 0); }
-function gloIr(i) { // salta a un término en la lista (saca los filtros para que esté)
-  V.glo.vista = 'lista'; V.glo.q = ''; V.glo.mat = ''; render();
-  const el = document.getElementById('glo-t-' + i); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); }
-}
-function vGlosario() {
-  if (!D.glosario) { cargarGlosario(); return '<div class="gl-v"><p class="gl-vacio" role="status">Cargando el glosario…</p></div>'; }
-  const G = D.glosario;
-  if (!G.terminos.length) return '<div class="gl-v"><p class="gl-vacio" role="alert">No se pudo cargar el glosario. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>';
-  const mats = [{ id: '', corto: 'Todas' }].concat(G.materias), grafo = V.glo.vista === 'grafo';
-  const filtro = `<div class="gl-barra gl-barra--b"><div class="gl-filtros" role="group" aria-label="Filtrar por materia">${mats.map(m => `<button type="button" aria-pressed="${V.glo.mat === m.id}" data-f="glo-${esc(m.id)}" title="${esc(m.nombre || '')}" data-clic="vAsig" data-clic-a="[&quot;glo.mat&quot;,${arg(m.id)}]">${esc(m.corto)}</button>`).join('')}</div></div>`;
-  return `<div class="gl-v gl-glo"><div class="gl-cab"><h1 class="gl-display sin-cap">Glosario de edición</h1><span class="gl-crece"></span>
-      ${grafo ? `<button class="gl-btn gl-btn--sec" type="button" data-f="glo-vista-lista" data-clic="gloVista" data-clic-a="[&quot;lista&quot;]">Volver a la lista</button>` : `<button class="gl-btn gl-btn--sec" type="button" data-f="glo-vista-grafo" data-clic="gloVista" data-clic-a="[&quot;grafo&quot;]">Ver el grafo de conceptos</button>`}</div>
-    <p class="gl-baja">Los términos clave de cada materia, para buscar rápido. Si una palabra se usa en más de una materia, aparece con la etiqueta de cada una; si significa algo distinto en cada una, se separan las acepciones. Armado a partir de mis apuntes.</p>
-    <div class="gl-glo-pag"><aside class="gl-glo-lado" aria-label="Índice">
-      <label class="gl-busca" for="glo-q"><span class="gl-rotulo">Buscar un término</span><input id="glo-q" maxlength="100" type="search" autocomplete="off" placeholder="Un término o parte de su definición" value="${esc(V.glo.q)}" data-entra="gloBuscar" data-entra-a="[{&quot;v&quot;:1}]"></label>
-      ${grafo ? '' : `<p class="gl-rotulo gl-m16">Ir a la letra</p><div class="gl-azs" id="glo-az">${gloAz()}</div>`}</aside>
-    <section class="gl-glo-main" aria-label="Definiciones">${filtro}<div id="glo-lista">${glosarioCuerpo()}</div></section></div></div>`;
-}
-
 // =====================================================================
 // DIRECTORIO: editoriales, imprentas, distribuidoras, librerías, papel e instituciones (datos/directorio.json; cada ficha lleva su fuente y la fecha en que se leyó)
 // Los datos se bajan con 104-edicion-cursada/directorio_fuentes.py. Nunca hay domicilios de particulares ni correos.
@@ -2539,36 +2141,6 @@ async function cargarDirectorio() {
   try { D.directorio = await json('directorio.json'); } catch (e) { D.directorio = { actores: [], tipos: [], error: true }; }
   if (V.tab === 'directorio') render();
 }
-// Mapa de provincias: los trazos están en mapa-ar.js (lo genera 104-edicion-cursada/mapa_provincias.py desde Wikimedia Commons, CC BY-SA 3.0).
-const nombreProv = p => ({ 'Ciudad Autónoma de Buenos Aires': 'Ciudad de Buenos Aires' })[p] || p;
-// Inicial para el índice A–Z del Directorio: sin tildes ni signos; lo que no empieza con letra va a «#».
-const inicialDir = a => { const c = sinTildes(a.n).replace(/[^a-z0-9]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
-const actoresDelTipo = () => D.directorio.actores.filter(a => a.tipo === V.dir.tipo);
-function directorioFiltrado(sinProv) {
-  const q = sinTildes(V.dir.q).trim();
-  return actoresDelTipo().filter(a => (sinProv || !V.dir.prov || a.provincia === V.dir.prov) && (!V.dir.linea || (a.linea || []).indexOf(V.dir.linea) >= 0) && (!V.dir.web || a.web) && (!V.dir.letra || inicialDir(a) === V.dir.letra)
-    && (!q || sinTildes([a.n, a.provincia, a.localidad || '', (a.linea || []).join(' '), (a.servicios || []).join(' '), (a.ferias || []).join(' ')].join(' ')).indexOf(q) >= 0));
-}
-const DIR_PAG = 50;   // fichas por página: la página ya armada trae solo la primera
-function directorioLista() {
-  const L = directorioFiltrado().sort((a, b) => sinTildes(a.n) < sinTildes(b.n) ? -1 : 1), t = (D.directorio.tipos.find(x => x.id === V.dir.tipo) || {}).t || '';
-  if (!L.length) return `<p class="gl-vacio">${actoresDelTipo().length ? 'No hay fichas con ese filtro.' : esc(t) + ': todavía no hay fichas cargadas.'}</p>`;
-  const pags = Math.ceil(L.length / DIR_PAG), pag = Math.min(Math.max(V.dir.n || 0, 0), pags - 1), vis = L.slice(pag * DIR_PAG, (pag + 1) * DIR_PAG);
-  const nav = pags > 1 ? `<nav class="gl-dir-paginas" aria-label="Páginas de fichas"><button class="gl-btn gl-btn--sec" type="button" data-clic="dirPag" data-clic-a="[${pag - 1}]"${pag ? '' : ' disabled'}>Anterior</button><span class="gl-chico">Página ${pag + 1} de ${pags}</span><button class="gl-btn gl-btn--sec" type="button" data-clic="dirPag" data-clic-a="[${pag + 1}]"${pag < pags - 1 ? '' : ' disabled'}>Siguiente</button></nav>` : '';
-  let ini = '';
-  const filas = vis.map(a => {
-    const lin = a.linea || [], f = a.fuente || (D.directorio.fuentes || {})[a.fx] || {}, letra = inicialDir(a);
-    const cab = letra !== ini ? (ini = letra, `<li class="gl-dir-letra" id="dir-${esc(letra === '#' ? 'num' : letra)}" aria-hidden="true">${esc(letra)}</li>`) : '';
-    return `${cab}<li class="gl-dir-fila"><div class="gl-crece"><h3 class="gl-t4">${esc(a.n)}</h3>
-      <span class="meta">${a.localidad ? esc(a.localidad) + ', ' : ''}${esc(nombreProv(a.provincia || ''))}${a.provincia ? ' · ' : ''}${esc(t)}</span>
-      ${(a.ferias || []).length ? `<span class="meta gl-tenue">Estuvo en la ${esc(a.ferias.join(' y '))}</span>` : ''}
-      ${lin.length ? `<span class="glo-tags">${lin.slice(0, 4).map(x => `<span class="gl-chip gl-chip--neutro">${esc(x)}</span>`).join(' ')}${lin.length > 4 ? ` <span class="gl-chip gl-chip--neutro" title="${esc(lin.slice(4).join(', '))}">+${lin.length - 4}</span>` : ''}</span>` : ''}
-      ${(a.servicios || []).length ? `<span class="meta gl-tenue">Servicios: ${esc(a.servicios.join(', '))}</span>` : ''}
-      ${f.url ? `<span class="meta gl-tenue"><a href="${urlSegura(f.url)}" target="_blank" rel="noopener">Fuente</a>${f.fecha ? ` (leída el ${esc(f.fecha.split('-').reverse().join('/'))})` : ''}</span>` : ''}</div>
-      ${a.web ? `<a class="gl-dir-sitio" href="${urlSegura(a.web)}" target="_blank" rel="noopener">Sitio<span class="solo-lector"> de ${esc(a.n)} (se abre aparte)</span></a>` : ''}</li>`;
-  }).join('');
-  return `<p class="gl-cuenta" aria-live="polite">${L.length} ficha${L.length === 1 ? '' : 's'}${pags > 1 ? ` · ${pag * DIR_PAG + 1} a ${pag * DIR_PAG + vis.length}` : ''}</p><ul class="gl-dir-lista">${filas}</ul>${nav}`;
-}
 // Los trazos del mapa pesan 50 KB y solo los usa el Directorio: se bajan la primera vez que se abre.
 let mapaPidiendo = false;
 function cargarMapa() {
@@ -2578,50 +2150,6 @@ function cargarMapa() {
   s.onerror = () => { mapaPidiendo = false; const el = $('#dir-mapa'); if (el) el.innerHTML = '<p class="chico tenue">No pudimos cargar el mapa. Podés filtrar por provincia con la lista.</p>'; };
   document.head.appendChild(s);
 }
-function directorioMapa() {
-  if (typeof MAPA_AR === 'undefined') { cargarMapa(); return '<p class="chico tenue" role="status">Cargando el mapa…</p>'; }
-  const cuenta = {}; directorioFiltrado(true).forEach(a => { if (a.provincia) cuenta[a.provincia] = (cuenta[a.provincia] || 0) + 1; });
-  const M = MAPA_AR;
-  return `<figure class="dir-fig"><svg class="dir-mapa" viewBox="${M.vb.join(' ')}" role="group" aria-label="Mapa de provincias: tocá una para filtrar">${Object.keys(M.prov).map(p => {
-    const n = cuenta[p] || 0, sel = V.dir.prov === p, c = M.cen[p];
-    return `<g class="${sel ? 'sel' : n ? 'con' : 'sin'}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${esc(p)}: ${n} ficha${n === 1 ? '' : 's'}" data-f="dir-${esc(p)}"
-      data-clic="vAsig" data-clic-a="[&quot;dir.prov&quot;,${arg(sel ? '' : p)},true]" data-tecla="dirProvTecla" data-tecla-a="[{&quot;e&quot;:1},${arg(sel ? '' : p)}]">
-      <title>${esc(nombreProv(p))}: ${n}</title><path d="${M.prov[p]}"/>${n ? `<text x="${c[0]}" y="${c[1] + 5}" text-anchor="middle">${n}</text>` : ''}</g>`;
-  }).join('')}</svg><figcaption class="chico tenue">Mapa: <a href="https://commons.wikimedia.org/wiki/File:Argentina_politico.svg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 3.0), recoloreado.</figcaption></figure>`;
-}
-function vDirectorio() {
-  if (!D.directorio) { cargarDirectorio(); return '<div class="gl-v"><p class="gl-vacio" role="status">Cargando el directorio…</p></div>'; }
-  const Dd = D.directorio;
-  if (!Dd.actores.length) return '<div class="gl-v"><p class="gl-vacio" role="alert">No se pudo cargar el directorio. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>';
-  const tipo = Dd.tipos.find(x => x.id === V.dir.tipo) || Dd.tipos[0];
-  const lineas = [...new Set(actoresDelTipo().flatMap(a => a.linea || []))].sort((a, b) => a.localeCompare(b, 'es'));
-  const letras = [...new Set(actoresDelTipo().map(inicialDir))].sort();
-  const provs = [...new Set(actoresDelTipo().map(a => a.provincia).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-  return `<div class="gl-v gl-dir"><div class="gl-cab"><h1 class="gl-display">Directorio del libro en Argentina</h1></div><p class="gl-baja">${esc(Dd.nota)}</p>
-    <div class="gl-dir-pag">
-      <aside class="gl-dir-lado" aria-label="Filtros">
-        <label class="gl-busca" for="dir-q"><span class="gl-rotulo">Buscar por nombre o línea</span>
-          <input id="dir-q" type="search" autocomplete="off" placeholder="Buscar por nombre o línea" value="${esc(V.dir.q)}" data-entra="dirBuscar" data-entra-a="[{&quot;v&quot;:1}]"></label>
-        <p class="gl-rotulo gl-m32">Tipo</p>
-        <div class="gl-opts" role="group" aria-label="Tipo de actor">${Dd.tipos.map(t => `<button type="button" class="gl-opt" aria-pressed="${V.dir.tipo === t.id}" data-f="dirt-${esc(t.id)}" data-clic="dirTipo" data-clic-a="[${arg(t.id)}]"><span class="gl-opt-g" aria-hidden="true"></span>${esc(t.t)} (${Dd.actores.filter(a => a.tipo === t.id).length})</button>`).join('')}</div>
-        ${lineas.length ? `<label class="gl-campo-sel gl-m16"><span class="gl-rotulo">Línea</span><select id="dir-linea" data-cambio="vAsig" data-cambio-a="[&quot;dir.linea&quot;,{&quot;v&quot;:1},true]"><option value="">Todas las líneas</option>${lineas.map(l => `<option value="${esc(l)}" ${V.dir.linea === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : ''}
-        ${provs.length > 1 ? `<label class="gl-campo-sel gl-m16"><span class="gl-rotulo">Provincia</span><select id="dir-prov" data-cambio="vAsig" data-cambio-a="[&quot;dir.prov&quot;,{&quot;v&quot;:1},true]"><option value="">Todo el país</option>${provs.map(p => `<option value="${esc(p)}" ${V.dir.prov === p ? 'selected' : ''}>${esc(nombreProv(p))}</option>`).join('')}</select></label>` : ''}
-        <div class="gl-opts gl-m16"><button type="button" class="gl-opt" aria-pressed="${!!V.dir.web}" data-f="dir-web" data-clic="vAlt" data-clic-a="[&quot;dir.web&quot;,true]"><span class="gl-opt-g" aria-hidden="true"></span>Solo las que tienen sitio web</button></div>
-        ${(V.dir.prov || V.dir.linea || V.dir.web || V.dir.q || V.dir.letra) ? `<p class="gl-m16"><button class="gl-btn gl-btn--ter" type="button" data-clic="dirLimpiar">Limpiar filtros</button></p>` : ''}
-        <p class="gl-aviso-cob"><b>Cobertura.</b> ${esc(tipo.cobertura)}</p></aside>
-      <section class="gl-dir-main" aria-label="Mapa y fichas"><div id="dir-mapa">${directorioMapaVista()}</div><div id="dir-lista">${directorioLista()}</div></section>
-      <aside class="gl-dir-riel" aria-label="Índice">
-        ${letras.length > 1 && actoresDelTipo().length > 60 ? `<p class="gl-rotulo">Ir a la letra</p><div class="gl-azs" role="group" aria-label="Ir a la letra">${azIndice(new Set(letras), (l, c) => `<button type="button" class="${c}" aria-pressed="${V.dir.letra === l}" data-clic="vAsig" data-clic-a="[&quot;dir.letra&quot;,${arg(V.dir.letra === l ? '' : l)},true]">${l}</button>`, V.dir.letra)}</div>` : ''}
-        <div class="gl-tarjeta gl-m16"><b>¿Falta una?</b><span class="gl-chico">Sugerí una editorial, imprenta o librería que no esté.</span><button class="gl-btn gl-btn--sec" type="button" data-clic="sugerirActor">Sugerí un actor</button></div>
-        </aside></div></div>`;
-}
-const directorioMapaVista = () => directorioMapa();   // siempre arriba de las fichas, en la columna central
-function sugerirActor() {
-  const t = ({ editorial: 'una editorial', imprenta: 'una imprenta', distribuidora: 'una distribuidora', libreria: 'una librería', papel: 'un productor de papel', institucion: 'una institución (cámara, feria, biblioteca, gremio)' })[V.dir.tipo] || 'un actor';
-  idea({ titulo: 'Sugerir ' + t, intro: 'Contame el nombre, la provincia y el sitio web o la red pública donde figura. Solo datos de empresas o proyectos públicos: nada de domicilios ni teléfonos de particulares.',
-    ejemplo: 'Ej.: «Editorial tal», Rosario, Santa Fe, sitio…', prefijo: '[Directorio] ' });
-}
-
 // =====================================================================
 // LINKS ÚTILES y SUGERENCIAS
 // =====================================================================
@@ -2638,32 +2166,9 @@ async function cargarSostener() {
   if (V.tab === 'sostener' || V.tab === 'novedades') render();
 }
 const ESTADO_PLAN = { planeado: ['Planeado', 'gl-chip gl-chip--neutro'], 'en curso': ['En curso', 'gl-chip'], listo: ['Listo', 'gl-chip gl-chip--ok'] };
-const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const horasTxt = h => String(h).replace('.', ',') + (Number(h) === 1 ? ' hora' : ' horas');
-const HOLA = 'hola@galera.com.ar', HISTORIAL_GH = 'https://github.com/galera-app/galera/commits/main';
-function sostenerHoras(H) {
-  if (!H || typeof H.horas_totales !== 'number') return '<p class="gl-chico">Las horas no se pudieron cargar ahora. Probá de nuevo más tarde.</p>';
-  const sub = `de trabajo desde el ${fmtLarga(H.primer_commit)}, en ${H.sesiones} sesiones. Actualizado el ${fmtLarga(H.generado)}.`;
-  const nota = `Cómo se cuenta: se toman todos los cambios que se guardaron en Galera y se juntan en sesiones (si entre un cambio y el siguiente pasaron menos de dos horas, es la misma sesión). A cada sesión se le suman 30 minutos de arranque. Es una estimación, y cualquiera puede verificarla en el <a href="${HISTORIAL_GH}" target="_blank" rel="noopener">historial público</a>.`;
-  return `<p class="gl-cifra">${esc(horasTxt(H.horas_totales))}</p><p>${esc(sub)}</p><p class="gl-chico">${nota}</p>`;
-}
-function sostenerCostos(C) {
-  if (!C || !Array.isArray(C.items)) return '<p class="gl-chico">Los costos no se pudieron cargar ahora.</p>';
-  const nota = n => n ? ` <span class="gl-chico">${esc(n[0].toUpperCase() + n.slice(1))}.</span>` : '';
-  return `<ul class="gl-renglones">${C.items.map(i => `<li><span>${esc(i.t)}${nota(i.nota)}</span><b>${i.monto == null ? 'a calcular' : esc(i.monto)}</b></li>`).join('')}</ul>
-    ${C.actualizado ? `<p class="gl-chico">Actualizado el ${esc(fmtLarga(C.actualizado))}.</p>` : ''}`;
-}
 // El plan se muestra compacto: primero lo que falta (en curso y planeado), y lo que ya salió, plegado. Novedades lee el mismo plan.json (planPendiente).
 const planItems = P => P && Array.isArray(P.etapas) ? P.etapas.flatMap(e => (e.items || []).map(i => ({ ...i, etapa: e.t }))) : [];
 function planPendiente(P) { return planItems(P).filter(i => i.estado !== 'listo').sort((a, b) => (a.estado === 'en curso' ? 0 : 1) - (b.estado === 'en curso' ? 0 : 1)); }
-function sostenerPlan(P) {
-  if (!P || !Array.isArray(P.etapas)) return '';
-  const fila = i => { const [t, c] = ESTADO_PLAN[i.estado] || ESTADO_PLAN.planeado; return `<li><div><b>${esc(i.t)}</b><p>${esc(i.d)}</p></div><span class="${c}">${t}</span></li>`; };
-  const listos = planItems(P).filter(i => i.estado === 'listo');
-  return `<h2 id="plan">Qué se viene</h2><p>Esto es lo que tengo en el plan. Con tu ayuda llego más rápido; el orden puede cambiar según lo que me pidan.</p>` +
-    P.etapas.map(e => { const L = (e.items || []).filter(i => i.estado !== 'listo'); return L.length ? `<h3>${esc(e.t)}</h3><ul class="gl-plan">${L.map(fila).join('')}</ul>` : ''; }).join('') +
-    (listos.length ? `<details class="gl-plan-listos"><summary>Ya salió (${listos.length})</summary><ul class="gl-plan">${listos.map(fila).join('')}</ul></details>` : '');
-}
 // Para Novedades: lo que viene, en breve, con el enlace al plan completo.
 function planBreve(P) {
   const L = planPendiente(P).slice(0, 4);
@@ -2671,53 +2176,6 @@ function planBreve(P) {
   return `<div class="gl-tarjeta"><p class="gl-rotulo">Qué se viene</p><ul class="gl-viene">${L.map(i => `<li><b>${esc(i.t)}</b><span class="${(ESTADO_PLAN[i.estado] || ESTADO_PLAN.planeado)[1]}">${(ESTADO_PLAN[i.estado] || ESTADO_PLAN.planeado)[0]}</span></li>`).join('')}</ul>
     <a class="gl-btn gl-btn--sec" href="/sostener/#plan">Ver el plan completo</a></div>`;
 }
-function sostenerMecenas(M) {
-  const L = M && Array.isArray(M.mecenas) ? M.mecenas : [];
-  if (!L.length) return `<div class="gl-mecenas"><b>Todavía no hay mecenas.</b><p>Acá van a figurar quienes apoyen a Galera con un aporte y quieran que se sepa. Nadie figura sin que lo pida. Si hacés un aporte y querés estar, escribime a <a href="mailto:${HOLA}">${HOLA}</a> con el nombre que prefieras.</p></div>`;
-  return `<p>Estas personas apoyaron a Galera y aceptaron figurar acá. Gracias.</p><ul class="gl-mecenas-lista">${L.map(m => {
-    const [a, mes] = String(m.desde || '').split('-'), nombre = m.enlace ? `<a href="${urlSegura(m.enlace)}" target="_blank" rel="noopener">${esc(m.nombre)}</a>` : esc(m.nombre);
-    return `<li>${nombre}${a && MESES_ES[Number(mes) - 1] ? `<small>Desde ${MESES_ES[Number(mes) - 1]} de ${esc(a)}</small>` : ''}</li>`;
-  }).join('')}</ul><p class="gl-chico">Si querés figurar, escribime a <a href="mailto:${HOLA}">${HOLA}</a> con el nombre que quieras que aparezca.</p>`;
-}
-// Quienes respondieron preguntas frecuentes y firmaron (la firma sale de datos/preguntas.json: no hay otra lista que mantener).
-function sostenerColaboradores(P) {
-  const n = {};
-  ((P && P.temas) || []).forEach(t => t.preguntas.forEach(p => { if (p.firma) n[p.firma] = (n[p.firma] || 0) + 1; }));
-  const L = Object.keys(n).sort((a, b) => a.localeCompare(b, 'es'));
-  const sumar = '<a href="/preguntas/?ver=sin-responder">preguntas sin responder</a>';
-  if (!L.length) return `<div class="gl-mecenas"><b>Todavía no hay colaboraciones firmadas.</b><p>Si sabés la respuesta de alguna de las ${sumar}, contala. Si firmás, tu nombre aparece acá y debajo de la respuesta.</p></div>`;
-  return `<p>Estas personas respondieron preguntas frecuentes y firmaron su respuesta. Gracias.</p><ul class="gl-mecenas-lista">${L.map(x => `<li>${esc(x)}${n[x] > 1 ? `<small>${n[x]} respuestas</small>` : ''}</li>`).join('')}</ul><p class="gl-chico">Podés sumarte desde las ${sumar}.</p>`;
-}
-function vSostener() {
-  if (!D.sostener) { cargarSostener(); return '<p class="cargando">Cargando…</p>'; }
-  const S = D.sostener, fila = (t, v) => `<div class="gl-donar"><span class="gl-chico">${t}</span><code>${esc(v)}</code><button class="gl-btn gl-btn--sec" type="button" data-clic="copiar" data-clic-a="[${arg(v)}]">Copiar</button></div>`;
-  const mensual = APORTES.length ? `<div class="gl-tarjeta"><h3>Aporte mensual</h3><p>Se cobra solo cada mes por Mercado Pago, y lo cancelás cuando quieras.</p>
-        ${APORTES.map((x, i) => `<a class="gl-btn${i ? ' gl-btn--sec' : ''}" href="${urlSegura(x.url)}" target="_blank" rel="noopener" ${dAcc('aporteClic', String(i + 1))}>Aportar ${pesos(x.monto)} por mes</a>`).join('')}
-        <p class="gl-chico">Galera no ve tu tarjeta: el pago queda en Mercado Pago. La baja se hace desde Mercado Pago; para cambiar de monto, das de baja este y elegís otro. Si algo falla, escribime a <a href="mailto:${HOLA}">${HOLA}</a>.</p>
-        <p class="gl-chico">¿Ya te sumaste? <button class="gl-enlace" type="button" ${dAcc('elegirMecenas', '')}>Elegí tu tarjeta</button></p></div>` : '';
-  // En el celular el riel queda al final de la página: los montos van también como links acá, en «Con plata».
-  const montos = APORTES.map((x, i) => `<a href="${urlSegura(x.url)}" target="_blank" rel="noopener" ${dAcc('aporteClic', String(i + 1))}>${pesos(x.monto)} por mes</a>`).join(', ').replace(/, ([^,]*)$/, ' o $1');
-  return `<div class="gl-v gl-sost"><div class="gl-cab"><h1 class="gl-display">Cómo ayudar</h1></div>
-    <p class="gl-baja">Galera es gratis, no pide cuenta y no tiene publicidad. Acá está cuánto trabajo lleva, qué cuesta y cómo ayudar.</p>
-    <div class="gl-doc gl-doc--izq"><div class="gl-principal">
-      <p class="gl-lead">Galera la hago yo, ${esc(MARCO.marca.firma)}, en mi tiempo libre. No pide registro ni vende datos: lo que cargás queda en tu dispositivo.</p>
-      <h2 id="horas">Horas de trabajo</h2>${sostenerHoras(S.horas)}
-      <h2 id="costos">Qué cuesta</h2>${sostenerCostos(S.costos)}
-      <p>Con más apoyo podría pagar un plan superior de Claude y avanzar más frentes por semana.</p>
-      <h2 id="ayudar">Trabajar conmigo y colaborar</h2><p>Hay tres maneras de ayudar. Todas son opcionales.</p>
-      <ul class="gl-formas">
-        <li><b>Con plata</b><p>${APORTES.length ? `Un aporte mensual por Mercado Pago, que es lo que más ayuda porque permite planificar: ${montos}. O un` : 'Un'} aporte único, del monto que quieras, por <a href="${urlSegura(DONAR.cafecito)}" target="_blank" rel="noopener" ${dAcc('aporteClic', 'unico')}>Cafecito</a> o por transferencia al alias <b>${esc(DONAR.alias)}</b>, sin comisión. Los datos para copiar están a un costado.</p></li>
-        <li><b>Con tiempo</b><p>Avisame de un error, sugerime lo que falta o mandame tus apuntes para sumarlos: los reviso a mano antes de publicarlos. Se hace desde «Contame qué falta» o por mail.</p></li>
-        <li><b>Un proyecto en común</b><p>Si tenés un proyecto editorial en el que pueda sumar con corrección, redacción o armado de contenidos, contame. Escribime a <a href="mailto:${HOLA}">${HOLA}</a>.</p></li></ul>
-      <h2 id="mecenas">Mecenas</h2>${sostenerMecenas(S.mecenas)}
-      <h2 id="colaboradores">Colaboradores</h2>${sostenerColaboradores(S.preguntas)}
-      ${sostenerPlan(S.plan)}</div>
-    <aside class="gl-riel" aria-label="Ayudar">${mensual}
-      <div class="gl-tarjeta"><h3>Invitame un cafecito</h3><p>Un aporte único, del monto que quieras.</p><a class="gl-btn${APORTES.length ? ' gl-btn--sec' : ''}" href="${urlSegura(DONAR.cafecito)}" target="_blank" rel="noopener" ${dAcc('aporteClic', 'unico')}>Ir a Cafecito</a><p class="gl-chico">¿Ya me invitaste? <button class="gl-enlace" type="button" ${dAcc('logroExtra', 'cafe')}>Sumá tu tarjeta</button></p></div>
-      <div class="gl-tarjeta"><h3>Transferencia</h3><p>Sin comisión, desde cualquier banco o billetera.</p>${DONAR.alias ? fila('Alias', DONAR.alias) : ''}${DONAR.cvu ? fila('CVU', DONAR.cvu) : ''}</div>
-      <div class="gl-tarjeta"><h3>Escribime</h3><p>Para colaborar, sumar tus apuntes o proponer algo.</p><a class="gl-btn gl-btn--sec" href="mailto:${HOLA}">${HOLA}</a></div></aside></div></div>`;
-}
-
 // =====================================================================
 // NOVEDADES: el registro completo de lo que se fue publicando (datos/novedades.json, el mismo que arma el mail de los lunes).
 async function cargarNovedades() {
