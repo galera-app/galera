@@ -473,6 +473,7 @@ def nucleo(salida):
     huellas = json.loads(marco[marco.index("{", marco.index("const MARCO")):marco.rindex("}") + 1])["huellas"]
     lista.append(f"/horarios.js?v={huellas['horarios']}")   # lo baja app.js al abrir Horarios o Calendario (MARCO.carga)
     lista.append(f"/mesas.js?v={huellas['mesas']}")       # ídem (Qué vas a rendir, en Calendario)
+    lista += ["/img/folio-hola.svg", "/img/folio-celebra.svg"]   # Folio en la portada de Mi carrera (app.js) y en la barra «¡Aprobaste!» (compartir.js): imágenes que no están en ningún HTML ni CSS
     for css in [x for x in lista if x.split("?")[0].endswith(".css")]:
         for u in URL_CSS.findall((salida / css.split("?")[0].lstrip("/")).read_text(encoding="utf-8")):
             lista.append("/" + u.lstrip("/"))
