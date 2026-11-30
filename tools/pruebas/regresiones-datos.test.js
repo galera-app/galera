@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { raiz } = require('./cargar.js');
-const { correr, leer } = require('./extraer.js');
+const { correr, leer, PANTALLAS } = require('./extraer.js');
 
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(raiz, ...p), 'utf8'));
 const PLAN = json('datos', 'edicion.json');
@@ -88,7 +88,7 @@ test('v11: el examen de cada materia de Resúmenes se lee bien después de «Par
 });
 
 test('v11: «el los» no aparece en ningún texto del sitio', () => {
-  const archivos = ['app.js', 'compartir.js', ...fs.readdirSync(path.join(raiz, 'datos')).filter(f => f.endsWith('.json')).map(f => 'datos/' + f), 'resumenes/indice.json'];
+  const archivos = [...PANTALLAS, 'compartir.js', ...fs.readdirSync(path.join(raiz, 'datos')).filter(f => f.endsWith('.json')).map(f => 'datos/' + f), 'resumenes/indice.json'];
   const con = archivos.filter(f => /(^|[^\p{L}])[Ee]l los(?![\p{L}])/u.test(fs.readFileSync(path.join(raiz, f), 'utf8')));
   assert.deepEqual(con, []);
 });

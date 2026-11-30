@@ -92,4 +92,8 @@ function correr(archivo, nombres, globales = {}, extra = '') {
   return vm.runInContext(`${extra}\n${cuerpo}\n({ ${nombres.join(', ')} })`, ctx, { filename: `${archivo}(${nombres.join(',')})` });
 }
 
-module.exports = { recortar, correr, leer, raiz };
+// app.js y las pantallas que salieron de él para bajarse solo donde hacen falta (MARCO.carga en tools/armar.py). Las pruebas que
+// recorren el texto de app.js (campos sin tope, avisos con emoji, «el los»…) recorren todos estos, así no se pierde nada al mudar código.
+const PANTALLAS = ['app.js', 'simuladores-ui.js'];
+
+module.exports = { recortar, correr, leer, raiz, PANTALLAS };

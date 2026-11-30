@@ -27,17 +27,17 @@
   "/guias/registrar-un-libro/": ["app"]
  },
  "simuladores": {
-  "ecosistema": ["ecosistema"],
-  "paginacion": ["paginacion"],
-  "tarifario": ["app"],
-  "contratos": ["contratos"],
-  "leyes": ["leyes"],
-  "formatos": ["formatos"],
-  "proporcion": ["proporcion"],
-  "papel": ["papel"],
-  "lomo": ["lomo"],
-  "escandallo": ["escandallo"],
-  "cronograma": ["cronograma"],
-  "comparador": ["app"]
+  "ecosistema": ["ecosistema", "simuladores-ui"],
+  "paginacion": ["paginacion", "simuladores-ui"],
+  "tarifario": ["app", "simuladores-ui"],
+  "contratos": ["contratos", "simuladores-ui"],
+  "leyes": ["leyes", "simuladores-ui"],
+  "formatos": ["formatos", "simuladores-ui"],
+  "proporcion": ["proporcion", "simuladores-ui"],
+  "papel": ["papel", "simuladores-ui"],
+  "lomo": ["lomo", "simuladores-ui"],
+  "escandallo": ["escandallo", "simuladores-ui"],
+  "cronograma": ["cronograma", "simuladores-ui"],
+  "comparador": ["app", "simuladores-ui"]
  }
 }

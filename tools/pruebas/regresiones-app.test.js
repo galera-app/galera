@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { cargar, raiz } = require('./cargar.js');
-const { recortar, correr, leer } = require('./extraer.js');
+const { recortar, correr, leer, PANTALLAS } = require('./extraer.js');
 const { propiedad, g } = require('./propiedad.js');
 
 const APP = leer('app.js');
@@ -116,8 +116,8 @@ test('v56: los campos de texto del formulario de sugerencias y de la suscripció
   assert.deepEqual(sinTope, []);
 });
 
-test('v56: todos los campos de texto de app.js tienen largo máximo', () => {
-  const sinTope = [...APP.matchAll(/<(input|textarea)\b[^>]*>/g)].map(m => m[0])
+test('v56: todos los campos de texto de app.js (y de las pantallas que salieron de él) tienen largo máximo', () => {
+  const sinTope = [...PANTALLAS.map(leer).join('\n').matchAll(/<(input|textarea)\b[^>]*>/g)].map(m => m[0])
     .filter(t => !/maxlength=/.test(t) && !/tabindex="-1"|readonly|type="(checkbox|radio|file|range|date|time|number|search|hidden)"/.test(t));
   assert.deepEqual(sinTope.map(t => t.slice(0, 70)), []);
 });
@@ -136,7 +136,7 @@ function llamadas(fuente, nombre) {
 }
 
 test('v112: ningún aviso de app.js lleva emojis', () => {
-  const con = ['app.js', 'compartir.js', 'arcade-ui.js'].flatMap(f => llamadas(leer(f), 'aviso').filter(a => EMOJI.test(a)).map(a => `${f}: aviso(${a.slice(0, 60)})`));
+  const con = [...PANTALLAS, 'compartir.js', 'arcade-ui.js'].flatMap(f => llamadas(leer(f), 'aviso').filter(a => EMOJI.test(a)).map(a => `${f}: aviso(${a.slice(0, 60)})`));
   assert.deepEqual(con, []);
 });
 
@@ -179,8 +179,8 @@ test('v188: ningún script pide sostener-claude.json (ya no se genera)', () => {
 test('recorridos (NO_TOCAR): el comparador de títulos se dibuja con cualquier lista de títulos, vacía incluida', () => {
   const Escandallo = globalThis.Escandallo;
   const E = { comparador: null };
-  const f = correr('app.js', ['esc', 'n2', '$$', 'pasosMano', 'conTus', 'cmpS', 'ay', 'exp', 'cmpResultado', 'cmpPasos'],
-    { Escandallo, E, V: { ayuda: {} }, AYUDA: {}, nombreAy: k => k, arg: v => JSON.stringify(String(v)) });
+  const f = correr('simuladores-ui.js', ['n2', '$$', 'pasosMano', 'conTus', 'cmpS', 'ay', 'exp', 'cmpResultado', 'cmpPasos'],
+    { Escandallo, E, V: { ayuda: {} }, AYUDA: {}, nombreAy: k => k, arg: v => JSON.stringify(String(v)) }, recortar(APP, 'esc'));
   const cifra = g.elegir(['', '0', '1500', '18.000', '4,6', '-3', 'x']);
   const titulo = g.objeto({ t: g.elegir(['', 'Uno', 'Dos']), pvp: cifra, desc: cifra, inu: cifra, cdu: cifra, q: cifra });
   propiedad(g.objeto({ ce: cifra, ganancia: cifra, titulos: g.lista(titulo, 0, 4) }), c => {
@@ -193,8 +193,8 @@ test('recorridos (NO_TOCAR): el comparador de títulos se dibuja con cualquier l
 test('el comparador de títulos se dibuja con el ejemplo y con dos o más títulos completos', () => {
   const Escandallo = globalThis.Escandallo;
   const E = { comparador: null };
-  const f = correr('app.js', ['esc', 'n2', '$$', 'pasosMano', 'conTus', 'cmpS', 'ay', 'exp', 'cmpResultado', 'cmpPasos'],
-    { Escandallo, E, V: { ayuda: {} }, AYUDA: {}, nombreAy: k => k, arg: v => JSON.stringify(String(v)) });
+  const f = correr('simuladores-ui.js', ['n2', '$$', 'pasosMano', 'conTus', 'cmpS', 'ay', 'exp', 'cmpResultado', 'cmpPasos'],
+    { Escandallo, E, V: { ayuda: {} }, AYUDA: {}, nombreAy: k => k, arg: v => JSON.stringify(String(v)) }, recortar(APP, 'esc'));
   assert.match(f.cmpPasos(), /Cómo se hace a mano/);
   const cifra = g.mapear(g.entero(1, 99999), String);
   const titulo = g.objeto({ t: g.elegir(['Uno', 'Dos', 'Tres']), pvp: cifra, desc: g.mapear(g.entero(0, 60), String), inu: g.constante(''), cdu: cifra, q: cifra });
