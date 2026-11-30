@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v195 · 2026-11-30
+- Folio entiende más preguntas sobre las mesas y los idiomas. En `asistente/nucleo.js`: las formas de «rendir» («rendía», «rindo», «rendiste», `rend*` y `rind*`) disparan las mesas (antes solo «rendir», «rindo» y «rendís»); «hoy» y «mañana» filtran por fecha y, si ese día no hay mesas, lo dice y muestra las próximas; «hoy», «mañana» y «aula» dejan de contar como palabras de la materia; y «horarios de francés» (o de cualquier idioma de Lenguas Modernas) sale de `datos/idiomas-*.json`, que antes quedaba sin respuesta porque los idiomas no son una materia del plan. Todo sigue saliendo de los datos de la Facultad que se actualizan solos cada día. Pruebas: `tools/pruebas/asistente.test.js`. Novedad v195.
+
 ## v194 · 2026-11-30
 - Folio en el buscador (`/buscar/`). La pantalla lleva a Folio de forma permanente, con una explicación de cómo funciona: ayuda a buscar, responde primero con los datos de Galera y su fuente cuando la consulta es concreta (mesas, horarios, programa, feriados, fechas, glosario o la ficha de una materia), y debajo van los resultados de siempre; no usa inteligencia artificial y lo que se escribe no sale del navegador. `asistente/folio-busca.js` (con `asistente/folio-busca.css`) lo baja `app.js` recién al buscar, junto con `asistente/nucleo.js`, y si algo falla la búsqueda sigue sola (`cargarFolio()`, `folioBus()` y `cuerpoBusqueda()` en `app.js`; la tarjeta no repite las «Respuestas rápidas»). `Asistente.cargarDatos()` en `asistente/nucleo.js` pasa a ser la carga compartida del asistente y del buscador. Pruebas: `tools/pruebas/asistente.test.js`. Novedad v194.
 
