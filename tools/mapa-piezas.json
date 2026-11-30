@@ -22,7 +22,9 @@
   "buscar": ["buscador"],
   "inicio": ["app"],
   "/fuentes/": ["app"],
-  "/legal/": ["app"]
+  "/legal/": ["app"],
+  "/guias/registrar-una-editorial/": ["app"],
+  "/guias/registrar-un-libro/": ["app"]
  },
  "simuladores": {
   "ecosistema": ["ecosistema"],
