@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { cargar, raiz } = require('./cargar.js');
-const { recortar, correr, leer, PANTALLAS } = require('./extraer.js');
+const { recortar, recortarPantalla, correr, leer, PANTALLAS } = require('./extraer.js');
 const { propiedad, g } = require('./propiedad.js');
 
 const APP = leer('app.js');
@@ -110,7 +110,7 @@ test('v56: lo que se manda al buzón se recorta a 2.000 caracteres, venga como v
 test('v56: los campos de texto del formulario de sugerencias y de la suscripción tienen largo máximo', () => {
   const sinTope = [];
   for (const fn of ['idea', 'avisame']) {
-    const cuerpo = recortar(APP, fn);
+    const cuerpo = recortarPantalla(fn);
     for (const m of cuerpo.matchAll(/<(input|textarea)\b[^>]*>/g)) if (!/maxlength=/.test(m[0]) && !/tabindex="-1"|type="(checkbox|radio)"/.test(m[0])) sinTope.push(`${fn}: ${m[0].slice(0, 80)}`);
   }
   assert.deepEqual(sinTope, []);
@@ -148,7 +148,7 @@ test('v112: las novedades no llevan emojis', () => {
 test('v111: sin emojis ni símbolos sueltos en los botones del grafo del glosario y del directorio', () => {
   const malos = [];
   for (const fn of ['gloEnlaces', 'glosarioLista', 'gloGrafoHtml', 'vGlosario', 'vDirectorio', 'directorioMapa']) {
-    const cuerpo = recortar(APP, fn);
+    const cuerpo = recortarPantalla(fn);
     for (const m of cuerpo.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)) {
       const texto = sinEtiquetas(m[1]).replace(/\$\{[^}]*\}/g, '');
       if (EMOJI.test(texto) || /[←-⇿☀-➿⬀-⯿]/.test(texto)) malos.push(`${fn}: ${texto.trim().slice(0, 40)}`);

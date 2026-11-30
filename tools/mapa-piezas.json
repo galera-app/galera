@@ -2,8 +2,8 @@
  "_nota": "Lo único a mano del mapa de piezas (tools/mapa_pruebas.py): qué módulos JS (los de la raíz, sin .js) respaldan cada pantalla de marco/sitio.json y cada simulador. «app» es app.js. Si una pieza nueva no está acá, el control falla.",
  "pantallas": {
   "carrera": ["app", "num", "traspaso", "ejemplar", "compartir"],
-  "horarios": ["horarios"],
-  "calendario": ["app"],
+  "horarios": ["horarios", "horarios-ui"],
+  "calendario": ["app", "horarios-ui"],
   "resumenes": ["app"],
   "biblioteca": ["app"],
   "simuladores": ["app"],
