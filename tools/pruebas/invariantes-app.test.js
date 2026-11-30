@@ -241,7 +241,7 @@ test('promedio: lo que no está en el plan (seminarios sueltos, ids viejos) tamp
 // Con notas enteras pasa recién con 40 notas (aprobadas más aplazos); con medios puntos, desde 20.
 const redondeoExacto = centesimos => { const S = centesimos.reduce((a, b) => a + b, 0), n = centesimos.length; const q = Math.floor((2 * S + n) / (2 * n)); return (q / 100).toFixed(2).replace('.', ','); };
 const listaCentesimos = g.lista(g.entero(400, 1000), 1, 8);
-test('promedio: se muestra redondeado a dos decimales, mitad hacia arriba, como la media exacta', { todo: 'fmtProm(promedio) redondea la media en coma flotante: 8,66 · 4 · 4 · 4,68 da «5,33» (exacto 5,335 → 5,34); con 40 notas enteras, 167/40 = 4,175 da «4,17»' }, () => {
+test('promedio: se muestra redondeado a dos decimales, mitad hacia arriba, como la media exacta', () => {
   propiedad(listaCentesimos, cs => {
     const M = {};
     cs.forEach((c, i) => { M[PROMEDIABLES[i].id] = { estado: 'aprobada', nota: (c / 100).toFixed(2).replace('.', ','), aplazos: [] }; });
@@ -266,18 +266,19 @@ const setNota = conSetNota();
 // Lo que entra en el campo (maxlength="5", inputmode="decimal"): cifras, coma, punto y algún carácter que se escapa del teclado.
 const tipeo = g.texto(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '9', '7', ',', ',', '.', ' ', '+', '-', 'e'], 0, 5);
 
-test('setNota: acepta exactamente las notas de 4 a 10 y deja la materia aprobada; de 1 a 3 ofrece cargarlo como aplazo', () => {
+test('setNota: acepta exactamente las notas de 4 a 10 (hasta dos decimales) y deja la materia aprobada; de 1 a 3 ofrece cargarlo como aplazo', () => {
   propiedad(g.unoDe(notaValida, g.mapear(g.entero(1, 3), String), tipeo), v => {
     const { error, m } = setNota('0911', v);
     const x = Number(String(v).trim().replace(',', '.'));
     if (String(v).trim() === '') { assert.equal(error, null); assert.equal(m.nota, ''); return; }
+    if (x >= 4 && x <= 10 && Math.abs(Math.round(x * 100) / 100 - x) > 1e-9) { assert.ok(error, 'aceptó más de dos decimales: ' + v); return; }
     if (x >= 4 && x <= 10) { assert.equal(error, null, v); assert.equal(m.estado, 'aprobada'); assert.equal(numero(m.nota), x); return; }
     assert.ok(error, 'aceptó ' + JSON.stringify(v));
     if (/^\s*[123]\s*$/.test(v)) assert.equal(error.aplazo, String(v).trim());
   }, { n: 3000 });
 });
 
-test('setNota: toda nota aceptada sobrevive a guardar y recargar (es un punto fijo de normalizar)', { todo: 'setNota acepta «+6», «8.», «7,125» o «1e1» (Number las lee entre 4 y 10) pero normalizar() solo guarda /^\\d{1,2}(,\\d{1,2})?$/: al recargar, la nota se borra en silencio y la materia queda aprobada sin nota' }, () => {
+test('setNota: toda nota aceptada sobrevive a guardar y recargar (es un punto fijo de normalizar)', () => {
   propiedad(tipeo, v => {
     const { error, m } = setNota('0911', v);
     if (error) return;
@@ -295,7 +296,7 @@ test('setNota: las notas bien escritas (entera o con una o dos cifras decimales)
 
 // Contraejemplo (importar): normalizar() acepta cualquier nota de 1 o 2 cifras con 0 a 2 decimales («0», «3», «99», «0,5») y
 // promedios() las suma tal cual. Solo llega con una copia o un link de traspaso editados a mano (la pantalla no deja cargarlas).
-test('importar: después de normalizar, el promedio sin aplazos queda entre 4 y 10', { todo: 'normalizar() deja pasar notas fuera de 4 a 10 («99», «3», «0,5») en una aprobada; promedios() las cuenta (una sola aprobada con «99» da promedio 99)' }, () => {
+test('importar: después de normalizar, el promedio sin aplazos queda entre 4 y 10', () => {
   const notaCualquiera = g.mapear(g.tupla(g.entero(0, 99), g.elegir(['', ',5', ',25'])), ([e, d]) => e + d);
   propiedad(g.lista(g.tupla(g.elegir(PROMEDIABLES.map(m => m.id)), notaCualquiera), 1, 5), ps => {
     const n = N.normalizar({ v: 1, materias: Object.fromEntries(ps.map(([id, nota]) => [id, { estado: 'aprobada', nota }])) });
@@ -306,7 +307,7 @@ test('importar: después de normalizar, el promedio sin aplazos queda entre 4 y 
 
 // Contraejemplo (fechas): RE_FECHA solo mira la forma, así que «2026-02-31» o «2026-13-45» entran como fecha de aprobación.
 // La pantalla las muestra corridas (fecha() de JS desborda al mes siguiente). Llegan solo con una copia editada a mano.
-test('importar: toda fecha que normalizar() guarda es una fecha real del calendario', { todo: 'normalizar() acepta «2026-02-31» y «2026-13-45» en aprobada, copia, modif y en los exámenes (RE_FECHA = /^\\d{4}-\\d\\d-\\d\\d$/)' }, () => {
+test('importar: toda fecha que normalizar() guarda es una fecha real del calendario', () => {
   const f = g.mapear(g.tupla(g.entero(2020, 2027), g.entero(1, 13), g.entero(1, 31)), ([y, m, d]) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
   const real = s => { const [y, m, d] = s.split('-').map(Number); const x = new Date(Date.UTC(y, m - 1, d)); return x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
   propiedad(f, s => {
@@ -348,7 +349,7 @@ test('mesas: cualquier mesa con datos de la forma publicada (nombre de hasta 120
     assert.match(M.claveMesa({ id }, x), RE_MESA);
   }, { n: 2000 });
 });
-test('mesas: una mesa de nombre largo (seminario con cátedra, más de 160 caracteres) también se puede elegir', { todo: 'RE_MESA corta el nombre en 160 caracteres: un seminario largo (en la oferta ya hay uno de 152) con «(cátedra …)» da una clave que alternarMesa() descarta sin aviso' }, () => {
+test('mesas: una mesa de nombre largo (seminario con cátedra, más de 160 caracteres) también se puede elegir', () => {
   const x = { materia: '', nombre: 'Libros de ficción y no ficción infantiles y juveniles (en edad escolar) prohibidos en la dictadura cívico militar. Prácticas de lectura y de edición', catedra: 'Pérez', fecha: '2026-12-10', hora: '10:00' };
   assert.match(M.claveMesa({ id: '2026-diciembre' }, x), RE_MESA);
 });

@@ -77,7 +77,7 @@ test('horarios: sin choques, en cada día clase + huecos = de la primera entrada
 });
 // Contraejemplo: con bloques que se pisan (una combinación con choques, o una comisión que se pisa a sí misma), resumen() cuenta
 // como hueco el rato entre el fin de una clase corta y la siguiente aunque otra clase más larga lo cubra.
-test('horarios: los huecos nunca cuentan un rato en que hay clase', { todo: 'resumen() mide el hueco contra el bloque anterior, no contra la salida más tardía: lunes 08–14, 09–10 y 12–13 da 120 min de hueco (10–12) dentro de la clase de 08 a 14. Solo pasa con choques, que sugerir() ya castiga' }, () => {
+test('horarios: los huecos nunca cuentan un rato en que hay clase', () => {
   const c = (id, ...bloques) => ({ id, materia: id, tipo: 'Teórico', nombre: '', bloques });
   const r = H.resumen([c('A', { dia: 1, desde: '08:00', hasta: '14:00' }), c('B', { dia: 1, desde: '09:00', hasta: '10:00' }), c('C', { dia: 1, desde: '12:00', hasta: '13:00' })], []);
   assert.equal(r.huecos, 0);
@@ -89,7 +89,7 @@ test('horarios: resumen() no depende del orden de las comisiones si no hay bloqu
     assert.deepEqual(H.resumen(cs.slice().reverse(), bl), H.resumen(cs, bl));
   }, { n: 1500 });
 });
-test('horarios: resumen() no depende del orden de las comisiones, aunque haya choques', { todo: 'con dos bloques que empiezan a la misma hora (martes 13:30–17:00 y 13:30–17:15, más 17:30–17:45), el hueco da 30 o 15 min según cuál venga primero; sugerir() puede ordenar distinto dos combinaciones con choques iguales' }, () => {
+test('horarios: resumen() no depende del orden de las comisiones, aunque haya choques', () => {
   const c = (id, ...bloques) => ({ id, materia: id, tipo: 'Teórico', nombre: '', bloques });
   const L = [c('A', { dia: 2, desde: '13:30', hasta: '17:00' }), c('B', { dia: 2, desde: '13:30', hasta: '17:15' }), c('C', { dia: 2, desde: '17:30', hasta: '17:45' })];
   assert.deepEqual(H.resumen(L.slice().reverse(), []), H.resumen(L, []));
@@ -230,7 +230,7 @@ test('papel: el papel que se compra alcanza para todos los ejemplares (con la de
 
 // Contraejemplo: «forzar» fija las páginas por pliego aunque la doble página no entre en el pliego de impresión; entonces no avisa
 // noEntra y da kilos y costo de un pliego en el que no se imprime nada (desperdicio 100 %).
-test('papel: si la doble página no entra en el pliego, avisa noEntra también con «forzar»', { todo: 'con forzar = 12, 23 × 18 cm en 58 × 92 cortado en cuartos (29 × 46): encajan 0 piezas, pero calcular() da porImpresion 12, pliegos y costo, sin noEntra' }, () => {
+test('papel: si la doble página no entra en el pliego, avisa noEntra también con «forzar»', () => {
   propiedad(trabajo, d => {
     const r = Papel.calcular(comoTexto(d));
     if (r.incompleto || r.tipo !== 'interior') return;

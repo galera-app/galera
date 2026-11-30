@@ -52,7 +52,6 @@ test('rutas: de cualquier pantalla, la dirección que muestra la barra vuelve a 
   propiedad(vistaGen, x => {
     if (x.tab === 'lecturas' && !x.lec) return;
     ponerV(armarV(x));
-    if (/^s-/.test(ctx.V.res.sec)) return;   // ver el todo de abajo
     const antes = lo(ctx.V), ruta = R.rutaActual();
     ir(ruta);
     assert.deepEqual(lo(ctx.V), antes, ruta);
@@ -63,7 +62,7 @@ test('rutas: de cualquier pantalla, la dirección que muestra la barra vuelve a 
 
 // Contraejemplo: la sección de un apunte va en el # sin prefijo, pero al leer la dirección se le saca un «s-» inicial (el formato viejo).
 // Una sección cuyo id empieza con «s-» (p. ej. «s-1») vuelve como «1».
-test('rutas: la sección de un apunte vuelve igual aunque su id empiece con «s-»', { todo: 'rutaActual() escribe #s-1 para la sección «s-1» y desdeRuta() le saca el «s-»: vuelve «1» y el link a esa sección abre el apunte arriba. Hoy ningún título da un id así (ver el control de abajo)' }, () => {
+test('rutas: la sección de un apunte vuelve igual aunque su id empiece con «s-»', () => {
   ponerV(armarV({ tab: 'resumenes', materia: '0911', apunte: 'e1-clases', sec: 's-1', q: '' }));
   const ruta = R.rutaActual();
   ir(ruta);

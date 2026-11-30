@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
  {
+  "v": 196,
+  "fecha": "2026-11-30",
+  "tipo": "herramientas",
+  "perfil": "estudiante",
+  "materias": [],
+  "titulo": "Arreglos en notas, promedio, mesas, Horarios y papel",
+  "texto": "Una nota escrita como «8.» o «+6» ya no se pierde al recargar, y el promedio redondea bien el segundo decimal. Las mesas de nombre muy largo se pueden tildar en «Qué vas a rendir», Horarios ya no cuenta huecos dentro de una clase, la calculadora de papel avisa cuando la página no entra en el pliego y los links a una sección de un apunte abren siempre esa sección.",
+  "url": "https://galera.com.ar/carrera/"
+ },
+ {
   "v": 195,
   "fecha": "2026-11-30",
   "tipo": "herramientas",

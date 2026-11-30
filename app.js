@@ -176,9 +176,9 @@ function estadoVacio() { return { v: 1, carrera: 'edicion', perfil: '', vioAyuda
   copia: '', modif: '', primera: '', visto: '', invitacion: '', practica: {}, rendir: [], extras: extrasVacio(), juego: juegoVacio(), arcade: typeof Arcade === 'undefined' ? null : Arcade.sanear(null) }; }
 // Todo lo que entra (de localStorage o de un archivo importado) se reconstruye campo por campo:
 // solo tipos, formatos y largos esperados. Lo que no encaja se descarta.
-const RE_ID = /^(?!__proto__$|constructor$|prototype$)[\w.-]{1,60}$/, RE_FECHA = /^\d{4}-\d\d-\d\d$/, RE_HORA = /^\d\d:\d\d$/;
+const RE_ID = /^(?!__proto__$|constructor$|prototype$)[\w.-]{1,60}$/, esFecha = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v); if (!m) return false; const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3]; }, RE_HORA = /^\d\d:\d\d$/;
 const TIPOS = ['Teórico', 'Práctico', 'Teórico-práctico'];
-const RE_MESA = /^[\w.-]{1,40}\|[\w.-]{0,60}\|[^|]{1,160}\|\d{4}-\d\d-\d\d\|(\d\d:\d\d)?$/;
+const RE_MESA = /^[\w.-]{1,40}\|[\w.-]{0,60}\|[^|]{1,400}\|\d{4}-\d\d-\d\d\|(\d\d:\d\d)?$/;
 const MODOS_ESC = ['cpu', 'offset', 'demanda'];
 const CAMPOS_PAPEL = ['ancho', 'alto', 'paginas', 'solapa', 'lomo', 'tirada', 'demasia', 'gramaje', 'precioKg', 'fa', 'fb', 'calle', 'lateral', 'pinza', 'cola', 'forzar', 'espesor'];
 const CAMPOS_ESC = ['pvp', 'tirada', 'cpu', 'preproduccion', 'industrial', 'paginas', 'porPliego', 'precioPliego', 'tapasPorPliego', 'precioTapa', 'encuadernado',
@@ -196,10 +196,10 @@ function normalizar(e) {
     if (!RE_ID.test(id) || !m || typeof m !== 'object') return;
     out.materias[id] = {
       estado: ESTADOS[m.estado] ? m.estado : 'pendiente', opcion: RE_ID.test(m.opcion || '') ? m.opcion : '', detalle: txt(m.detalle, 200),
-      nota: /^\d{1,2}(,\d{1,2})?$/.test(m.nota || '') ? m.nota : '', cuando: txt(m.cuando, 80), aprobada: RE_FECHA.test(m.aprobada || '') ? m.aprobada : '',
+      nota: /^\d{1,2}(,\d{1,2})?$/.test(m.nota || '') && +String(m.nota).replace(',', '.') >= 4 && +String(m.nota).replace(',', '.') <= 10 ? m.nota : '', cuando: txt(m.cuando, 80), aprobada: esFecha(m.aprobada || '') ? m.aprobada : '',
       apuntes: txt(m.apuntes, 5000), aplazos: lista(m.aplazos, 20).map(String).filter(a => /^[123]$/.test(a)),
       examenes: lista(m.examenes, 60).filter(x => x && typeof x === 'object').map(x => ({ id: RE_ID.test(x.id || '') ? x.id : uid(), tipo: txt(x.tipo, 30) || 'Otro',
-        fecha: RE_FECHA.test(x.fecha || '') ? x.fecha : '', hora: RE_HORA.test(x.hora || '') ? x.hora : '', detalle: txt(x.detalle, 200), nota: txt(x.nota, 10) }))
+        fecha: esFecha(x.fecha || '') ? x.fecha : '', hora: RE_HORA.test(x.hora || '') ? x.hora : '', detalle: txt(x.detalle, 200), nota: txt(x.nota, 10) }))
     };
     // Ejemplar de materia aprobada (ejemplar.js): queda aunque la materia cambie de estado, para que desmarcar y volver a marcar no re-sortee.
     // Sin el módulo (solo en pruebas: se carga antes que app.js) pasa tal cual, como el Arcade, y se sanea al llegar.
@@ -268,18 +268,18 @@ function normalizar(e) {
   if (J) {
     out.juego.on = J.on !== false;
     const R = J.rondas && typeof J.rondas === 'object' ? J.rondas : {};
-    Object.keys(R).slice(0, 100).forEach(id => { const x = R[id]; if (RE_ID.test(id) && Array.isArray(x) && Number.isInteger(x[0]) && Number.isInteger(x[1]) && x[0] >= 0 && x[1] >= x[0] && x[1] <= 99 && RE_FECHA.test(x[2] || '')) out.juego.rondas[id] = [x[0], x[1], x[2]]; });
-    out.juego.hitos = lista(J.hitos, 60).filter(x => Array.isArray(x) && RE_FECHA.test(x[0] || '') && typeof x[1] === 'string' && x[1].trim()).map(x => [x[0], x[1].slice(0, 140)]);
+    Object.keys(R).slice(0, 100).forEach(id => { const x = R[id]; if (RE_ID.test(id) && Array.isArray(x) && Number.isInteger(x[0]) && Number.isInteger(x[1]) && x[0] >= 0 && x[1] >= x[0] && x[1] <= 99 && esFecha(x[2] || '')) out.juego.rondas[id] = [x[0], x[1], x[2]]; });
+    out.juego.hitos = lista(J.hitos, 60).filter(x => Array.isArray(x) && esFecha(x[0] || '') && typeof x[1] === 'string' && x[1].trim()).map(x => [x[0], x[1].slice(0, 140)]);
     const T = J.retos && typeof J.retos === 'object' ? J.retos : {};
-    Object.keys(T).slice(0, 30).forEach(id => { if (RE_ID.test(id) && RE_FECHA.test(T[id] || '')) out.juego.retos[id] = T[id]; });
+    Object.keys(T).slice(0, 30).forEach(id => { if (RE_ID.test(id) && esFecha(T[id] || '')) out.juego.retos[id] = T[id]; });
     out.juego.aprob = Array.isArray(J.aprob) ? lista(J.aprob, 200).filter(x => typeof x === 'string' && RE_ID.test(x)) : null;
     out.juego.ultimo = /^\w[\w.-]{0,59}\/\w[\w.-]{0,59}$/.test(J.ultimo || '') ? J.ultimo : '';
   } else out.juego.aprob = null;   // sin dato: la primera vez se anotan las ya aprobadas sin hacer ruido
   // Logros de lo que se hace aparte de la carrera (v174): solo fechas y, del aporte mensual, el nivel y la figura elegida.
   const X = e.extras && typeof e.extras === 'object' ? e.extras : {};
-  ['mail', 'cafe', 'resumen', 'respuesta'].forEach(k => { if (RE_FECHA.test(X[k] || '')) out.extras[k] = X[k]; });
+  ['mail', 'cafe', 'resumen', 'respuesta'].forEach(k => { if (esFecha(X[k] || '')) out.extras[k] = X[k]; });
   const MX = X.mecenas;
-  if (MX && typeof MX === 'object' && /^[123]$/.test(MX.n) && (MX.fig === 'a' || MX.fig === 'b') && RE_FECHA.test(MX.f || '')) {
+  if (MX && typeof MX === 'object' && /^[123]$/.test(MX.n) && (MX.fig === 'a' || MX.fig === 'b') && esFecha(MX.f || '')) {
     // v175: el grabado de la lámina. Las tarjetas de v174 no lo traen: se deriva de la fecha y la figura, así sale siempre el mismo.
     const sem = [...MX.f + MX.n + MX.fig].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 9973, 7);
     out.extras.mecenas = { n: String(MX.n), fig: MX.fig, f: MX.f, g: MECENAS_GRABADOS.includes(MX.g) ? MX.g : MECENAS_GRABADOS[sem % MECENAS_GRABADOS.length] };
@@ -289,7 +289,7 @@ function normalizar(e) {
   out.descarga = ['A4', 'A5', 'cuadernillo', 'epub'].indexOf(e.descarga) >= 0 ? e.descarga : '';
   // Apuntes leídos: "materia/apunte" → fecha.
   const L = e.leidos && typeof e.leidos === 'object' ? e.leidos : {};
-  Object.keys(L).slice(0, 500).forEach(k => { const p = k.split('/'); if (p.length === 2 && p.every(x => /^\w[\w.-]{0,59}$/.test(x)) && RE_FECHA.test(L[k])) out.leidos[k] = L[k]; });
+  Object.keys(L).slice(0, 500).forEach(k => { const p = k.split('/'); if (p.length === 2 && p.every(x => /^\w[\w.-]{0,59}$/.test(x)) && esFecha(L[k])) out.leidos[k] = L[k]; });
   // Mapas de lectura: «mapa» → {número de lectura: true}. Solo ids y números con la forma esperada.
   const LE = e.lecturas && typeof e.lecturas === 'object' && !Array.isArray(e.lecturas) ? e.lecturas : {};
   Object.keys(LE).slice(0, 20).forEach(id => {
@@ -298,7 +298,7 @@ function normalizar(e) {
     const hechas = {}; Object.keys(m).slice(0, 200).forEach(n => { if (/^\d{1,3}$/.test(n) && m[n] === true) hechas[n] = true; });
     if (Object.keys(hechas).length) out.lecturas[id] = hechas;
   });
-  ['copia', 'modif', 'primera', 'visto'].forEach(k => { if (RE_FECHA.test(e[k] || '')) out[k] = e[k]; });
+  ['copia', 'modif', 'primera', 'visto'].forEach(k => { if (esFecha(e[k] || '')) out[k] = e[k]; });
   // Invitación a las novedades por mail (una sola por persona): vista, abierta, cerrada o ya pedida. Nunca sale del navegador.
   out.invitacion = ['vista', 'clic', 'cerrada', 'pidio'].indexOf(e.invitacion) >= 0 ? e.invitacion : '';
   // Práctica: por pregunta, cuántas veces salió bien y mal, y cuándo fue la última.
@@ -306,7 +306,7 @@ function normalizar(e) {
   const veces = v => Number.isInteger(v) && v >= 0 ? Math.min(v, 999) : 0;
   Object.keys(P).slice(0, 3000).forEach(k => {
     const x = P[k];
-    if (/^\w[\w.-]{0,59}\/\w[\w.-]{0,59}\/\d{1,4}$/.test(k) && Array.isArray(x) && RE_FECHA.test(x[2] || '')) out.practica[k] = [veces(x[0]), veces(x[1]), x[2]];
+    if (/^\w[\w.-]{0,59}\/\w[\w.-]{0,59}\/\d{1,4}$/.test(k) && Array.isArray(x) && esFecha(x[2] || '')) out.practica[k] = [veces(x[0]), veces(x[1]), x[2]];
   });
   return out;
 }
@@ -444,7 +444,7 @@ function desdeRuta(ruta, buscar, hash) {
   const q = new URLSearchParams(buscar || ''), p = (ruta || '/').replace(/index\.html$/, '');
   let x;
   V.sim = ''; V.nov = ''; V.faq = ''; V.lec = ''; V.pos = false;
-  if ((x = /^\/r\/(?:([\w.-]+)\/(?:([\w.-]+)\.html)?)?$/.exec(p))) { V.tab = 'resumenes'; V.res = { materia: x[1] || '', apunte: x[2] || '', sec: x[2] && hash ? hash.replace(/^#(s-)?/, '') : '' }; return; }
+  if ((x = /^\/r\/(?:([\w.-]+)\/(?:([\w.-]+)\.html)?)?$/.exec(p))) { V.tab = 'resumenes'; V.res = { materia: x[1] || '', apunte: x[2] || '', sec: x[2] && hash ? hash.slice(1) : '' }; return; }
   if ((x = /^\/simuladores\/(?:([\w-]+)\.html)?$/.exec(p))) { V.tab = 'simuladores'; V.sim = SIMULADORES.some(s => s.id === x[1]) ? x[1] : ''; return; }
   if ((x = /^\/lecturas\/([\w.-]+)\/(poster\/)?$/.exec(p))) { V.tab = 'lecturas'; V.lec = x[1]; V.pos = !!x[2]; return; }
   const t = TODAS_TABS.find(([id]) => urlTab(id) === p);
@@ -464,7 +464,7 @@ function abrirVista() { if (V.tab === 'resumenes' && V.res.apunte) return cargar
 const alCambiarHash = () => {
   if (/^#(datos|horario|desafio)=|^#(avisame|aporte|cafe|colaboro)(=[123])?$/.test(location.hash)) { manejarLinkNov(); return; }
   if (rutaActual().split('#')[0] === location.pathname + location.search && !(location.hash && (/^#(pedidos|herramientas|escandallo)(\/|$)/.test(location.hash) || TODAS_TABS.some(t => t[0] === location.hash.slice(1).split('/')[0])))) {
-    if (V.tab === 'resumenes' && V.res.apunte) { V.res.sec = location.hash.replace(/^#(s-)?/, ''); irSeccion(); }
+    if (V.tab === 'resumenes' && V.res.apunte) { V.res.sec = location.hash.slice(1); irSeccion(); }
     return;
   }
   desdeUrl();
@@ -838,7 +838,8 @@ function promedios() {
   return { aplazos, sinCbc: prom(grupos.carrera), conCbc: prom(todo), sinCbcSinAplazos: prom(sinAp(grupos.carrera)), conCbcSinAplazos: prom(sinAp(todo)),
     nSinCbc: grupos.carrera.length, nConCbc: todo.length };
 }
-const fmtProm = n => n == null ? '—' : n.toFixed(2).replace('.', ',');
+// El margen (1e-7 centésimos) corrige el error de coma flotante: 5,335 se guarda como 5,33499… Las medias reales distan de la mitad mucho más que eso.
+const fmtProm = n => n == null ? '—' : (Math.floor(n * 100 + 0.5 + 1e-7) / 100).toFixed(2).replace('.', ',');
 
 // =====================================================================
 // MI CARRERA
@@ -1143,8 +1144,11 @@ function setNota(id, v) {
     V.errNota = { id, v: String(v), msg: entera ? 'Con menos de 4 es aplazo.' : 'Con menos de 4 es aplazo. Cargalo como 1, 2 o 3 en «Aplazos», dentro de la materia.', aplazo: entera ? n : '' };
     render(); return;
   }
+  // Se guarda escrita como la acepta normalizar() («+6», «8.» o «1e1» pasan a 6, 8 y 10); más de dos decimales, no.
+  const bien = /^\d{1,2}(\.\d{1,2})?$/.test(n), c = Math.round(Number(n) * 100) / 100;
+  if (n && !bien && Math.abs(c - Number(n)) > 1e-9) { V.errNota = { id, v: String(v), msg: 'La nota lleva hasta dos decimales.' }; render(); return; }
   V.errNota = null;
-  mat(id).nota = n.replace('.', ',');
+  mat(id).nota = (bien ? n : n && String(c)).replace('.', ',');
   if (n && Number(n) >= 4 && mat(id).estado !== 'aprobada') mat(id).estado = 'aprobada';
   guardar(); render();
 }
@@ -1367,6 +1371,7 @@ async function cargarApunte() {
   if (!pre || V.mainTocado) irSeccion(); // con el apunte prerenderizado intacto, la persona ya está leyendo: no se la vuelve a mover
 }
 function irSeccion() {
+  // Sirve el # con o sin «s-» (el índice usa #s-id; los links compartidos, #id), aunque el id mismo empiece con «s-».
   const el = V.res.sec && (document.getElementById('s-' + V.res.sec) || document.getElementById('s-' + V.res.sec.slice(0, 50).replace(/-+$/, '')) || document.getElementById(V.res.sec));
   if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
 }
