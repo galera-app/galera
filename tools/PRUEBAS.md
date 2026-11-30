@@ -11,7 +11,7 @@ Cuatro niveles, de lo más barato a lo más caro. Todo corre desde la raíz del 
 - Una prueba marcada `todo` documenta un bug conocido: se ve en el informe pero no falla el comando. Al arreglar el bug, sacale el `todo`.
 - **Regresiones** (`regresiones-*.test.js`, `sw.test.js`): cada bug arreglado, convertido en prueba con el nombre de su versión o commit (`v170: …`, `d2c3533: …`). Donde hay entradas, es una propiedad sobre muchos casos.
 - **Propiedades** (`tools/pruebas/propiedad.js`): generadores con semilla fija (`g.entero`, `g.texto`, `g.lista`, `g.objeto`, `g.cualquiera`…) y `propiedad(gen, prop, { n, semilla })`, que achica el caso que falla e informa la semilla. `GALERA_SEMILLA=…` repite una corrida y `GALERA_N=…` la estira.
-- **Funciones de `app.js`** (`tools/pruebas/extraer.js`): `correr('app.js', ['nombre', …], globales)` recorta declaraciones de nivel superior por nombre y las corre aisladas en `vm`. Si una se muda o cambia de nombre, la prueba falla fuerte. Lo que corre en `vm` no suma a la cobertura medida.
+- **Funciones de `app.js`** (`tools/pruebas/extraer.js`): `correr('app.js', ['nombre', …], globales)` recorta declaraciones de nivel superior por nombre y las corre aisladas en `vm`. Si una se muda o cambia de nombre, la prueba falla fuerte. Lo que corre en `vm` no suma a la cobertura medida. Desde v195 las pantallas que salieron de `app.js` (`*-ui.js`, se bajan con `MARCO.carga`) están en `PANTALLAS` de `extraer.js`: las pruebas que recorren el texto de `app.js` recorren todas, y `recortarPantalla(nombre)` busca la declaración en cualquiera.
 
 ### El trinquete de cobertura
 
@@ -22,7 +22,7 @@ Cuatro niveles, de lo más barato a lo más caro. Todo corre desde la raíz del 
 
 ## 2. Integración (sitio armado): `python tools/armar.py --salida dist` y `python tools/probar.py dist`
 
-- `probar.py` revisa datos, sitemap, CSP, service worker y enlaces internos sobre `dist` (~25 s). Sin Pagefind local, falla `/buscar/` → `/pagefind/pagefind.js`: es del entorno, el CI sí lo trae.
+- `probar.py` revisa datos, sitemap, CSP, service worker y enlaces internos sobre `dist` (~25 s). También corre el prerender una vez por grupo de `MARCO.carga` (`tools/prerender.js --grupo=G`, con solo los scripts de siempre y los del grupo) y exige que cada pantalla se dibuje igual que con todos los scripts: así una función que se mudó a un `*-ui.js` y otra pantalla todavía usa no pasa. Sin Pagefind local, falla `/buscar/` → `/pagefind/pagefind.js`: es del entorno, el CI sí lo trae.
 - Los demás controles estáticos del CI: `armar.py --comprobar`, `controlar_acciones.py`, `controlar_descargas.py`, `controlar_changelog.py` (cada versión de `novedades.json` tiene su entrada en `CHANGELOG.md`, en orden y sin huecos; `--autoprueba` corre los casos), `controlar_capitulares.py dist`, `humo.py` y `verificar_seo.py dist --dominio https://galera.com.ar`.
 
 ## 3. Navegador real: `python tools/navegador.py --navegador chromium|webkit|todos`
