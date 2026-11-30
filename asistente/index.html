@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--marco:csp-->
+<!--marco:meta-->
+<!-- Prototipo (v192): fuera del menú y del sitemap, con noindex, hasta probarlo con estudiantes. -->
+<title>Asistente de Galera (prototipo)</title>
+<meta name="description" content="Preguntale a Galera por mesas, horarios, programas, feriados y fechas de Edición (UBA). Responde con los datos del sitio, sin inteligencia artificial.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Asistente de Galera (prototipo)">
+<meta property="og:url" content="https://galera.com.ar/asistente/">
+<!--marco:recursos-->
+<link rel="stylesheet" href="/asistente/asistente.css">
+</head>
+<body class="lectura">
+<!--marco:cabecera-->
+<main id="main" class="lectura-main">
+<article class="apunte asis">
+<h1 class="sin-cap">Preguntale a Galera</h1>
+<p class="asis-nota">Prototipo. Busca en los datos de Galera (mesas, horarios, programas, feriados, calendario, glosario y preguntas frecuentes) y te muestra lo que encuentra con su fuente. No inventa: si no sabe, te lo dice. Lo que escribís no sale de tu navegador<span id="asis-llm-aviso"></span>.</p>
+<ol id="asis-chat" class="asis-chat" aria-live="polite" aria-label="Conversación"></ol>
+<form id="asis-form" class="asis-form" autocomplete="off">
+<label for="asis-q" class="asis-etq">Tu pregunta</label>
+<input id="asis-q" class="asis-q" type="text" maxlength="300" placeholder="Ej.: ¿cuándo rindo Corrección de Estilo?" required>
+<button class="asis-ir" type="submit">Preguntar</button>
+</form>
+<p id="asis-ejemplos" class="asis-ejemplos"></p>
+<p id="asis-llm" class="asis-llm" hidden><label><input type="checkbox" id="asis-llm-ok"> Si no encuentro nada, dejame consultar a una IA gratuita (se envía tu pregunta y los datos que encontré a un servicio externo).</label></p>
+</article>
+</main>
+<!--marco:pie-->
+<script src="/asistente/nucleo.js"></script>
+<script src="/asistente/asistente.js"></script>
+</body>
+</html>
