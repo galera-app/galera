@@ -120,3 +120,32 @@ test('FolioBusca: responde solo con confianza y no repite las preguntas frecuent
   assert.equal(await F.responder('qué materias conviene cursar primero'), null);
   delete globalThis.window; delete globalThis.fetch;
 });
+
+test('«¿En qué aula se rendía francés hoy?»: entiende «rendía» y «hoy», y da el aula de las mesas de ese día', () => {
+  const r = A.responder('¿En qué aula se rendía francés hoy?', datos, '2026-11-30');
+  assert.equal(r.intencion, 'mesas');
+  assert.match(r.texto, /hoy \(30 de noviembre\)/);
+  assert.ok(r.filas.length >= 1 && r.filas.every(f => /aula 126/.test(f) && /Franc/.test(f) && /^Lunes 30 de noviembre/.test(f)), r.filas.join(' | '));
+});
+
+test('«hoy» y «mañana» filtran por fecha; si ese día no hay, lo dice y muestra las próximas', () => {
+  const m = A.responder('mesas de inglés mañana', datos, '2026-11-30');
+  assert.match(m.texto, /mañana \(1 de diciembre\)/);
+  assert.ok(m.filas.every(f => /^Martes 1 de diciembre/.test(f)));
+  const sin = A.responder('mesas de francés mañana', datos, '2026-11-30');
+  assert.match(sin.texto, /No encuentro mesas mañana\. Las próximas son:/);
+  const v = A.responder('mesas de francés hoy', datos, '2026-12-20');
+  assert.match(v.texto, /ya pasaron|No encuentro mesas/);
+});
+
+test('horarios de un idioma: sale de los cursos de Lenguas Modernas', () => {
+  const r = A.responder('horarios de francés', datos, '2026-11-30');
+  assert.equal(r.intencion, 'horarios');
+  assert.ok(r.filas.length > 0 && r.filas.every(f => /Franc/.test(f)), r.filas.join(' | '));
+});
+
+test('las formas de «rendir» (rendía, rindo, rendiste) disparan las mesas', () => {
+  for (const q of ['cuándo rendías Administración de la Empresa Editorial', 'cuándo rindo Administración de la Empresa Editorial', 'dónde rendiste francés']) {
+    assert.equal(A.responder(q, datos, '2026-11-30').intencion, 'mesas', q);
+  }
+});
