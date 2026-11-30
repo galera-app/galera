@@ -123,7 +123,7 @@ def cabecera(rel):
 CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "glosario-ui"], "arcade": ["arcade", "arcade-ui"],
          "sim": ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos", "simuladores-ui"],
          "imprenta": ["imprenta"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
-         **{p: [p + "-ui"] for p in ("biblioteca", "directorio", "lecturas", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
+         **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
 
 META_COMUN = ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
               '<meta name="author" content="Fidel Chaves">\n'
@@ -292,7 +292,7 @@ def indexar(salida):
     try:
         r = subprocess.run(c + ["--site", str(salida), "--force-language", "es", "--exclude-selectors", EXCLUIR_INDICE, "--quiet"], timeout=600)
         ok = r.returncode == 0 and (salida / "pagefind" / "pagefind.js").is_file()
-        # La interfaz propia está en app.js (vBuscar): los componentes de interfaz de Pagefind no se publican.
+        # La interfaz propia está en buscar-ui.js (vBuscar): los componentes de interfaz de Pagefind no se publican.
         for f in (salida / "pagefind").glob("pagefind-*ui*"):
             f.unlink()
         (salida / "pagefind" / "pagefind-highlight.js").unlink(missing_ok=True)

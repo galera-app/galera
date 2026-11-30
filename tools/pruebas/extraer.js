@@ -94,7 +94,7 @@ function correr(archivo, nombres, globales = {}, extra = '') {
 
 // app.js y las pantallas que salieron de él para bajarse solo donde hacen falta (MARCO.carga en tools/armar.py). Las pruebas que
 // recorren el texto de app.js (campos sin tope, avisos con emoji, «el los»…) recorren todos estos, así no se pierde nada al mudar código.
-const PANTALLAS = ['app.js', 'simuladores-ui.js', 'horarios-ui.js', 'glosario-ui.js', 'directorio-ui.js', 'lecturas-ui.js', 'preguntas-ui.js', 'biblioteca-ui.js', 'sostener-ui.js'];
+const PANTALLAS = ['app.js', 'simuladores-ui.js', 'horarios-ui.js', 'glosario-ui.js', 'directorio-ui.js', 'lecturas-ui.js', 'preguntas-ui.js', 'biblioteca-ui.js', 'sostener-ui.js', 'buscar-ui.js', 'novedades-ui.js'];
 // Como recortar(), pero busca la declaración en app.js y en las pantallas que salieron de él (la primera que la tenga).
 function recortarPantalla(nombre) {
   for (const f of PANTALLAS) { try { return recortar(leer(f), nombre); } catch (e) { /* sigue con la próxima */ } }

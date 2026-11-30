@@ -356,7 +356,7 @@ async function conIdiomas(of) {
 }
 // Scripts bajo demanda (MARCO.carga lo escribe tools/armar.py). Cada pantalla pide los suyos; el resto de la gente no los baja.
 // Pantallas con un script propio del mismo nombre que la pestaña (directorio-ui.js, biblioteca-ui.js…).
-const PANTALLA_SOLA = new Set(['biblioteca', 'directorio', 'lecturas', 'preguntas', 'sostener']);
+const PANTALLA_SOLA = new Set(['biblioteca', 'buscar', 'directorio', 'lecturas', 'novedades', 'preguntas', 'sostener']);
 const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? 'sim' : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : PANTALLA_SOLA.has(V.tab) ? V.tab : '';
 const SANEAR = ['papel', 'paginacion', 'cronograma', 'arcade'];
 const modsCargados = {}, modsPromesa = {};
@@ -703,7 +703,7 @@ function render() {
   document.title = tituloPagina();
   altoCab();
   const gr = grupoDe(V.tab); if (gr) (V.gUlt = V.gUlt || {})[gr[0]] = V.tab;
-  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: () => vBiblioteca(), simuladores: vSimuladores, glosario: () => vGlosario(), preguntas: () => vPreguntas(), lecturas: () => vLecturas(), buscar: vBuscar, directorio: () => vDirectorio(), links: vLinks, novedades: vNovedades, sostener: () => vSostener(), eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
+  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: () => vBiblioteca(), simuladores: vSimuladores, glosario: () => vGlosario(), preguntas: () => vPreguntas(), lecturas: () => vLecturas(), buscar: () => vBuscar(), directorio: () => vDirectorio(), links: vLinks, novedades: () => vNovedades(), sostener: () => vSostener(), eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
   $('#main').className = V.tab === 'doc' ? V.docClase : '';
   document.body.classList.toggle('lectura', V.tab === 'doc');
   const can = document.querySelector('link[rel="canonical"]'); if (can && V.tab !== 'doc') can.href = 'https://galera.com.ar' + rutaActual().split('#')[0].split('?')[0];
@@ -1909,150 +1909,12 @@ const pagefind = () => {
     throw e;
   });
 };
-const busQ = () => V.bus.q.trim();
-// Cada archivo del índice es una página con su <h1> como título y su <main> como cuerpo.
-async function buscarPf(q) {
-  const pf = await pagefind();
-  // En paralelo: la búsqueda general arranca ya (baja el índice del término una sola vez) mientras se resuelven el filtro y preguntas.json.
-  const buscaTodos = pf.search(q);
-  buscaTodos.catch(() => {});
-  const datos = async (r, n) => Promise.all(r.results.slice(0, n).map(x => x.data()));
-  // Respuestas rápidas: la página de Preguntas frecuentes (filtro tipo:pregunta) trae por encabezado las preguntas que coinciden (sub_results, con su ancla);
-  // arriba van hasta dos con la respuesta completa de datos/preguntas.json. Otra página marcada con ese filtro va aparte, como resultado común.
-  let rap = [], pregs = [];
-  try {
-    const [fp] = await Promise.all([pf.search(q, { filters: { tipo: 'pregunta' } }), cargarPreguntas()]);
-    const dp = await datos(fp, 3);
-    const lista = preguntasLista(), ids = [];
-    // Orden de relevancia de Pagefind (suma de balanced_score de cada encabezado), no el de la página.
-    const rel = [];
-    dp.forEach(x => (x.sub_results || []).forEach(sr => { const id = (sr.anchor && sr.anchor.id) || String(sr.url || '').split('#')[1]; if (id && lista[id] && !rel.some(r => r.id === id)) rel.push({ id, sc: (sr.weighted_locations || []).reduce((n, w) => n + (w.balanced_score || 0), 0) }); }));
-    rel.sort((x, y) => y.sc - x.sc).forEach(r => ids.push(r.id));
-    pregs = rankearPreguntas(q, ids.map(id => lista[id]));
-    rap = dp.filter(x => x.url.split('#')[0] !== '/preguntas/').slice(0, 1);
-  } catch (e) { rap = []; pregs = []; }
-  const vistas = new Set(rap.map(x => x.url).concat(pregs.length ? ['/preguntas/'] : []));
-  // Pagefind tolera tanto las diferencias que «qjkvwp» encuentra la letra «q» suelta. Se descarta el resultado cuyas palabras resaltadas no empiezan
-  // como alguna de las buscadas (mismas 3 primeras letras o, si la palabra es más corta, toda ella): así «correlativas» sigue trayendo «correlación».
-  // Se comparan solo alfanuméricos y sin los puntos de adentro («1.er» ≈ «1er», «2.024» ≈ «2024»); si la consulta lleva números no se filtra.
-  const normaBus = s => sinTildes(s).replace(/([a-z0-9])\.(?=[a-z0-9])/g, '$1').split(/[^a-z0-9]+/).filter(Boolean);
-  const buscadas = normaBus(q), conNumeros = buscadas.some(p => /\d/.test(p));
-  const parecida = (w, p) => { let i = 0; while (i < w.length && i < p.length && w[i] === p[i]) i++; return i >= Math.min(3, p.length); };
-  const conSentido = x => { const m = [...String(x.excerpt).matchAll(/<mark>([^<]*)<\/mark>/g)].flatMap(k => normaBus(k[1])); return conNumeros || !m.length || m.some(w => buscadas.some(p => parecida(w, p))); };
-  // De a 10: solo se baja el fragmento de lo que se muestra; el resto queda detrás de «Ver más resultados».
-  const todos = (await buscaTodos).results;
-  const traer = async desde => {
-    const out = []; let i = desde;
-    while (out.length < 10 && i < todos.length) {
-      const lote = await Promise.all(todos.slice(i, i + 10).map(x => x.data()));
-      i += 10;
-      lote.forEach(x => { if (!vistas.has(x.url) && conSentido(x)) { vistas.add(x.url); out.push(x); } });
-    }
-    return { out, sig: i, hay: i < todos.length };
-  };
-  const p = await traer(0);
-  return { res: p.out, rap, pregs, traer, sig: p.sig, hay: p.hay, cargando: false };
-}
-function lanzarBusqueda() {
-  const B = V.bus, q = busQ();
-  if (q.length < 2) { B.pide = null; B.hecha = q; B.res = []; B.rap = []; B.pregs = []; B.error = false; B.sinIndice = false; return; }
-  if (B.pide === q) return;
-  B.pide = q; B.sinIndice = false;
-  buscarPf(q).then(r => {
-    if (B.pide !== q) return;
-    Object.assign(B, r, { hecha: q, error: false });
-    // Solo con consentimiento de Analytics y sin el término: largo y cantidad de palabras. Una vez por consulta asentada (1,5 s sin cambios), no por cada tecla.
-    if (!r.res.length && !r.rap.length && !r.pregs.length && window.galeraConsent && galeraConsent.on()) {
-      clearTimeout(B.medirT);
-      B.medirT = setTimeout(() => { if (B.pide === q && B.medida !== q) { B.medida = q; medir('busqueda_sin_resultados', { largo: q.length, palabras: q.split(/\s+/).length }); } }, 1500);
-    }
-  }).catch(e => { if (B.pide === q) Object.assign(B, { hecha: q, error: true, sinIndice: !!(e && e.sinIndice), res: [], rap: [], pregs: [] }); })
-    .finally(() => { if (V.tab === 'buscar' && B.pide === q) pintarBusqueda(); });
-}
-// «Ver más resultados»: baja los próximos fragmentos. El botón se reemplaza al repintar, así que el foco pasa al primer resultado nuevo (no salta al contenedor).
-async function verMasBus() {
-  const B = V.bus, q = busQ();
-  if (!B.hay || B.cargando || !B.traer) return;
-  const traer = B.traer;
-  B.cargando = true;
-  const antes = B.res.length;
-  const btn = document.getElementById('bus-mas'); if (btn) { btn.disabled = true; btn.textContent = 'Cargando…'; }
-  try {
-    const r = await B.traer(B.sig);
-    if (B.pide !== q || B.traer !== traer) return;   // la búsqueda cambió (aunque sea a la misma consulta) mientras cargaba: no mezclar
-    B.res.push(...r.out); B.sig = r.sig; B.hay = r.hay;
-  } catch (e) { /* queda el botón para reintentar */ }
-  B.cargando = false;
-  if (V.tab !== 'buscar') return;
-  agregarBusqueda(antes);
-  const nuevo = document.querySelectorAll('#bus-res .gl-bus-res:not(.gl-bus-rap) h2 a')[antes];
-  if (nuevo) nuevo.focus({ preventScroll: false });
-  else { const b = document.getElementById('bus-mas'); if (b) b.focus({ preventScroll: true }); }
-}
 // Calienta Pagefind (JS, worker, wasm y meta) sin buscar nada. Idempotente; los errores se ignoran (ya los muestra la búsqueda real).
 function precargarBuscador() {
   if (typeof PRERENDER !== 'undefined') return;
   precargarBuscador.p = precargarBuscador.p || pagefind().then(m => m.init && m.init()).catch(() => { precargarBuscador.p = null; });
 }
 window.precargarBuscador = precargarBuscador;
-// «Ver más»: suma solo los resultados nuevos a la lista (sin repintar los anteriores) y actualiza el botón y el estado.
-function agregarBusqueda(antes) {
-  const B = V.bus, lista = document.getElementById('bus-lista');
-  if (!lista) return pintarBusqueda();
-  lista.insertAdjacentHTML('beforeend', B.res.slice(antes).map(x => itemBus(x)).join(''));
-  const mas = document.querySelector('#bus-res .gl-bus-mas');
-  if (mas && !B.hay) mas.remove();
-  else if (mas) { const b = mas.querySelector('button'); if (b) { b.disabled = false; b.textContent = 'Ver más resultados'; } }
-  estadoBusqueda();
-}
-// Estado corto y aparte de la lista (role=status): se anuncia sin releer los resultados.
-const textoEstadoBus = () => {
-  const B = V.bus, q = busQ(), n = B.res.length + B.rap.length + B.pregs.length;
-  return q.length < 2 || B.hecha !== q || B.error || !n ? '' : (B.hay ? 'Mostrando ' + n + ' resultados' : n === 1 ? '1 resultado' : n + ' resultados') + ' para «' + q + '».';
-};
-function estadoBusqueda() { const e = document.getElementById('bus-estado'); if (e) e.textContent = textoEstadoBus(); }
-function pintarBusqueda() {
-  const el = $('#bus-res'); if (!el) return;
-  estadoBusqueda();
-  const dentro = el.contains(document.activeElement);   // si el foco estaba en lo que se repinta (p. ej. «Probar de nuevo»), pasa al contenedor
-  el.innerHTML = cuerpoBusqueda();
-  if (dentro) el.focus({ preventScroll: true });
-}
-// El extracto de Pagefind ya viene con las entidades codificadas y solo trae <mark>; cualquier otro < se escapa por las dudas.
-const extractoBus = h => String(h || '').replace(/<(?!\/?mark>)/g, '&lt;').replace(/&(?!(?:[a-z][a-z0-9]*|#\d+|#x[\da-f]+);)/gi, '&amp;');
-const etiquetaBus = u => { const p = (u || '').split('#')[0], k = Object.keys(MARCO.pantallas).find(id => id !== 'inicio' && MARCO.pantallas[id].url !== '/' && p.startsWith(MARCO.pantallas[id].url)); return k ? MARCO.pantallas[k].t : ''; };
-const itemBus = (x, rapida) => `<li class="gl-tarjeta gl-bus-res${rapida ? ' gl-bus-rap' : ''}"><h2><a href="${esc(x.url)}">${esc((x.meta && x.meta.title) || x.url)}</a></h2>${etiquetaBus(x.url) ? `<span class="gl-chip">${esc(etiquetaBus(x.url))}</span>` : ''}<p>${extractoBus(x.excerpt)}</p></li>`;
-function cuerpoBusqueda() {
-  const B = V.bus, q = busQ();
-  if (q.length < 2) return '<p class="gl-baja">Escribí al menos dos letras. Se busca en los resúmenes, el glosario, los simuladores, los links y el resto de las pantallas.</p>';
-  if (B.hecha !== q) return '<p class="gl-vacio" aria-hidden="true">Buscando…</p>';   // sin anunciar: se oye solo el resultado final
-  if (B.error && B.sinIndice) return '<p class="gl-vacio">El buscador todavía no está disponible en esta versión del sitio. Mientras tanto, podés mirar el <a href="/glosario/">Glosario</a> o los <a href="/r/">Resúmenes</a>.</p>';
-  if (B.error) return '<p class="gl-vacio">No pude cargar el buscador. Puede ser la conexión. <button class="gl-btn gl-btn--sec" type="button" data-clic="busRepetir">Probar de nuevo</button></p>';
-  if (!B.res.length && !B.rap.length && !B.pregs.length) return `<div class="gl-vacio"><p>No encontré nada para «${esc(q)}». Probá con otra palabra o con menos palabras; las tildes no importan.</p><p>También podés mirar el <a href="/glosario/">Glosario</a>, <a href="/preguntas/#no-esta">dejar tu pregunta</a> o <button class="gl-enlace" type="button" data-clic="idea">contarme qué falta</button>.</p></div>`;
-  return (B.pregs.length ? `<h2 class="gl-bus-h">Respuesta rápida</h2><ul class="gl-lista gl-bus-lista">${B.pregs.map(p => `<li class="gl-tarjeta gl-bus-res gl-bus-rap"><h3 class="gl-bus-p">${esc(p.pregunta)}</h3><div class="gl-faq-r">${respuestaHtml(p.respuesta)}</div><a class="gl-enlace" href="/preguntas/#${esc(p.id)}">Ver en Preguntas frecuentes</a></li>`).join('')}</ul>` : '')
-    + (B.rap.length ? `<h2 class="gl-bus-h">Otra respuesta rápida</h2><ul class="gl-lista gl-bus-lista">${B.rap.map(x => itemBus(x, true)).join('')}</ul>` : '')
-    + (B.res.length ? `<ul id="bus-lista" class="gl-lista gl-bus-lista">${B.res.map(x => itemBus(x)).join('')}</ul>` : '')
-    + (B.hay ? `<p class="gl-bus-mas"><button id="bus-mas" class="gl-btn gl-btn--sec" type="button" data-clic="verMasBus">Ver más resultados</button></p>` : '');
-}
-function buscarEnviar(e) {
-  e.preventDefault();
-  clearTimeout(buscarEnviar.t);
-  buscarCon($('#bus-q').value);
-}
-function buscarCon(v) {
-  const antes = rutaActual();
-  V.bus.q = String(v || '').slice(0, 100);
-  const ahora = rutaActual();
-  if (ahora !== antes) history[antes === '/buscar/' ? 'pushState' : 'replaceState'](null, '', ahora);
-  lanzarBusqueda(); pintarBusqueda();
-}
-function vBuscar() {
-  if (typeof PRERENDER === 'undefined') { if (busQ().length >= 2) lanzarBusqueda(); else precargarBuscador(); }
-  return `<div class="gl-v gl-buscar"><div class="gl-cab"><h2 class="gl-display">Buscar en Galera</h2></div>
-    <form class="gl-barra gl-bus-form" role="search" data-envia="buscarEnviar" data-envia-a="[{&quot;e&quot;:1}]"><label class="gl-busca" for="bus-q"><span class="gl-rotulo">Qué querés encontrar</span><input id="bus-q" name="q" maxlength="100" type="search" enterkeyhint="search" autocomplete="off" placeholder="correlativas, final, gramaje…" value="${esc(V.bus.q)}" data-entra="busTipeo" data-entra-a="[{&quot;v&quot;:1}]"></label><button class="gl-btn" type="submit">Buscar</button></form>
-    <p id="bus-estado" class="gl-baja" role="status">${esc(textoEstadoBus())}</p>
-    <div id="bus-res" tabindex="-1">${cuerpoBusqueda()}</div></div>`;
-}
 // ======================================================================
 // PREGUNTAS FRECUENTES: datos/preguntas.json (temas > preguntas con id, pregunta, variantes, respuesta y, si quien la respondió quiso, firma;
 // sinResponder: id, tema y pregunta de las que todavía no tienen respuesta, para que la conteste quien sepa). Una sola fuente: la pantalla, la respuesta rápida
@@ -2184,57 +2046,6 @@ async function cargarNovedades() {
   try { D.novedades = await json('novedades.json'); } catch (e) { D.novedades = { novedades: [], error: true }; }
   if (V.tab === 'novedades' || V.tab === 'inicio') render();
 }
-// PEDIDOS: lo que se pidió por 💡, resumido y sin datos personales (datos/pedidos.json lo baja cursada_datos.py de la planilla del buzón).
-async function cargarPedidos() {
-  if (D.pedidos || cargarPedidos.va) return;
-  cargarPedidos.va = true;
-  try { D.pedidos = await json('pedidos.json'); } catch (e) { D.pedidos = { pedidos: [], error: true }; }
-  if (V.tab === 'novedades') render();
-}
-const ESTADO_PEDIDO = { nuevo: ['Recibido', ''], proceso: ['En proceso', 'mos'], hecho: ['Hecho', 'ok'], no: ['No por ahora', 'tin'] };
-function verNov(modo) { V.nov = modo; history.replaceState(null, '', rutaActual()); render(); }
-function verVersionNov(v) {
-  V.nov = ''; history.replaceState(null, '', rutaActual()); render();
-  const el = document.getElementById('nov-v' + v); if (el) el.scrollIntoView({ block: 'start' });
-}
-// Cada novedad lleva su perfil: estudiante (por defecto), profesional o todos. Cada perfil ve las suyas y las de todos.
-const perfilNovVisible = x => { const p = x.perfil || 'estudiante'; return p === 'todos' || p === (esPro() ? 'profesional' : 'estudiante'); };
-const filtroNov = () => `<div class="gl-barra"><div class="gl-filtros" role="group" aria-label="Qué ver en Novedades">${[['', 'Todo'], ['pedidos', 'Lo que pidieron']].map(([k, t]) =>
-  `<button type="button" aria-pressed="${V.nov === k}" data-clic="verNov" data-clic-a="[${arg(k)}]">${t}</button>`).join('')}</div></div>`;
-const CHIP_PEDIDO = { '': 'gl-chip--neutro', mos: 'gl-chip--aviso', ok: 'gl-chip--ok', tin: 'gl-chip--neutro' };
-const cabNov = '<div class="gl-cab"><h2 class="gl-display">Novedades</h2></div><p class="gl-baja">Lo último que se publicó en el sitio, de lo más nuevo a lo más viejo.</p>';
-function vPedidos() {
-  if (!D.pedidos || !D.novedades) { cargarPedidos(); cargarNovedades(); return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}<p class="gl-vacio" role="status">Cargando los pedidos…</p></div>`; }
-  if (D.pedidos.error) return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}<p class="gl-vacio" role="alert">No pude cargar esto. Puede ser la conexión. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>`;
-  const vers = new Set(D.novedades.novedades.map(x => x.v)), orden = { nuevo: 0, proceso: 0, hecho: 1, no: 2 };
-  const L = D.pedidos.pedidos.filter(p => ESTADO_PEDIDO[p.estado]).sort((a, b) => (orden[a.estado] - orden[b.estado]) || (a.fecha < b.fecha ? 1 : -1));
-  const tarjeta = p => { const [t, c] = ESTADO_PEDIDO[p.estado];
-    return `<li><div class="gl-tarjeta"><span class="gl-chip ${CHIP_PEDIDO[c] || 'gl-chip--neutro'}">${t}</span><p class="gl-nov-tx">${esc(p.resumen)}</p>
-      <p class="meta">Pedido el ${fmtLarga(p.fecha)}${p.estado === 'hecho' && Number.isInteger(p.v) && vers.has(p.v) ? ` · <a href="/novedades/" data-clic="verVersionNov" data-clic-a="[${arg(p.v)}]" data-clic-pd>Salió en v${p.v}</a>` : ''}</p></div></li>`; };
-  return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}
-    <p class="gl-baja">Lo que se pidió con «Contame qué falta», resumido y sin datos de quien lo mandó: primero lo que sigue pendiente, después lo que ya salió.</p>
-    <p class="gl-nov-acc"><button class="gl-btn gl-btn--sec" type="button" data-clic="idea">Pedir algo</button></p>` +
-    (L.length ? `<ul class="gl-rejilla gl-rejilla--2">${L.map(tarjeta).join('')}</ul>` : '<p class="gl-vacio">Todavía nadie pidió nada. Estrenalo vos.</p>') + '</div>';
-}
-function vNovedades() {
-  if (V.nov === 'pedidos') return vPedidos();
-  cargarSostener();   // el plan (planBreve) vive en plan.json
-  cargarPedidos();   // para marcar en cada novedad los pedidos que respondió (el vínculo vive en pedidos.json: estado hecho + v)
-  if (!D.novedades) { cargarNovedades(); return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}<p class="gl-vacio" role="status">Cargando las novedades…</p></div>`; }
-  if (D.novedades.error) return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}<p class="gl-vacio" role="alert">No pude cargar esto. Puede ser la conexión. <button class="gl-btn gl-btn--sec" type="button" data-clic="recargar">Probar de nuevo</button></p></div>`;
-  const N = D.novedades.novedades.filter(x => Number.isInteger(x.v) && perfilNovVisible(x)), vers = [...new Set(N.map(x => x.v))].sort((a, b) => b - a);
-  const hechos = (D.pedidos && D.pedidos.pedidos || []).filter(p => p.estado === 'hecho' && Number.isInteger(p.v));
-  const tarjeta = x => { const tm = (TEMAS_NOV.find(t => t[0] === x.tipo) || ['', ''])[1], meta = [tm, x.para ? 'Para: ' + esc(x.para) : ''].filter(Boolean).join(' · ');
-    return `<div class="gl-nov-item"><h3 class="gl-nov-t">${esc(x.titulo)}</h3>
-    ${x.texto ? `<p class="gl-nov-tx">${esc(x.texto)}</p>` : ''}
-    ${hechos.filter(p => p.v === x.v).map(p => `<p class="meta"><span class="gl-chip gl-chip--ok">Lo pidieron</span> «${esc(p.resumen)}» <a href="/novedades/?ver=pedidos" data-clic="verNov" data-clic-a="[&quot;pedidos&quot;]" data-clic-pd>Ver pedidos</a></p>`).join('')}
-    ${(meta || enlaceNov(x.url)) ? `<p class="meta">${meta}${enlaceNov(x.url).replace(/^ · /, meta ? ' · ' : '')}</p>` : ''}</div>`; };
-  return `<div class="gl-v gl-nov">${cabNov}${filtroNov()}<div class="gl-nov-pag"><aside class="gl-lateral" aria-label="Avisos"><div class="gl-tarjeta"><p class="gl-rotulo">Mail de los lunes</p><p>Las novedades y las mesas de la semana, en tu correo. Sin cuenta.</p>
-    <button class="gl-btn" type="button" data-clic="avisame">Recibir novedades por mail</button></div>${planBreve(D.sostener && D.sostener.plan)}</aside><section class="gl-nov-lista" aria-label="Versiones">` +
-    vers.map(v => { const L = N.filter(x => x.v === v).sort((a, b) => a.fecha < b.fecha ? 1 : -1);
-      return `<article class="gl-nov-fila" id="nov-v${v}"><div class="gl-nov-ver"><b>v${v}</b>${v === vers[0] ? '<span class="gl-chip gl-chip--ok">Última</span>' : ''}<span>${fmtLarga(L[0].fecha)}</span></div><div>${L.map(tarjeta).join('')}</div></article>`; }).join('') + '</section></div></div>';
-}
-const enlaceNov = u => { const r = typeof u === 'string' && /^https:\/\/ficha\.github\.io\/cursada\/(#[a-z]+)?$/.test(u) ? u.replace(/^https:\/\/ficha\.github\.io\/cursada\//, '') : ''; return r && r !== '#donar' ? ` · <a href="${esc(r)}">Verlo en Galera →</a>` : ''; };
 const fmtLarga = s => { const d = fecha(s); return d.getDate() + ' de ' + MESES_LARGO[d.getMonth()] + ' de ' + d.getFullYear(); };
 const MESES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
