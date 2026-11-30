@@ -128,11 +128,11 @@ META_COMUN = ('<meta name="referrer" content="strict-origin-when-cross-origin">\
               '<meta name="author" content="Fidel Chaves">\n'
               '<meta name="color-scheme" content="light dark">')
 PRECARGA = ''.join(f'<link rel="preload" href="/fonts/{f}" as="font" type="font/woff2" crossorigin>\n' for f in ("instrument-sans.woff2", "unifraktur.woff2"))  # cuerpo/títulos y la «galera» de la cabecera
-RECURSOS_APP = (PRECARGA + '<link rel="icon" type="image/png" href="/img/favicon-32.png">\n'
+RECURSOS_APP = (PRECARGA + '<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">\n<link rel="icon" type="image/png" href="/img/favicon-32.png">\n'
                 '<link rel="apple-touch-icon" href="/img/icono-180.png">\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0560C8">\n'
                 '<script src="/tema.js"></script>\n'
                 + "\n".join(f'<link rel="stylesheet" href="/{c}">' for c in CSS) + '\n<script defer src="/analitica.js"></script>')
-RECURSOS = (PRECARGA + '<link rel="icon" type="image/png" href="/img/favicon-32.png">\n'
+RECURSOS = (PRECARGA + '<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">\n<link rel="icon" type="image/png" href="/img/favicon-32.png">\n'
             '<link rel="apple-touch-icon" href="/img/icono-180.png">\n'
             + "\n".join(f'<link rel="stylesheet" href="/{c}">' for c in CSS)
             + '\n<script src="/menu.js" defer></script>\n<script src="/analitica.js"></script>')

@@ -3,7 +3,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
 const F = require('../../asistente/folio.js');
 const raiz = path.join(__dirname, '..', '..');
 
@@ -28,13 +27,27 @@ test('las capas cubren cada píxel una sola vez', () => {
   F.GRILLA.forEach((f, y) => [...f].forEach((ch, x) => { if (ch !== '.') assert.ok(celdas.has(x + ',' + y), 'falta ' + x + ',' + y); }));
 });
 
-test('img/folio.svg e img/folio-quieto.svg están al día con la grilla', () => {
-  const antes = ['folio.svg', 'folio-quieto.svg'].map(f => fs.readFileSync(path.join(raiz, 'img', f), 'utf8'));
-  const r = spawnSync(process.execPath, [path.join(raiz, 'tools', 'folio_svg.js')], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
-  const despues = ['folio.svg', 'folio-quieto.svg'].map(f => fs.readFileSync(path.join(raiz, 'img', f), 'utf8'));
-  assert.deepEqual(despues, antes, 'corré: node tools/folio_svg.js');
-  assert.ok(!/<style>/.test(despues[1]));
+test('las imágenes de img/ están al día con la grilla', () => {
+  const { ARCHIVOS } = require('../../tools/folio_svg.js');
+  for (const [f, fn] of Object.entries(ARCHIVOS)) {
+    assert.ok(Buffer.from(fn()).equals(fs.readFileSync(path.join(raiz, 'img', f))), f + ' desactualizado: corré node tools/folio_svg.js');
+  }
+});
+
+test('favicon.png: 32 × 32, fondo blanco y solo los tres colores de Folio', () => {
+  const png = fs.readFileSync(path.join(raiz, 'img', 'favicon-32.png'));
+  assert.equal(png.readUInt32BE(16), 32); assert.equal(png.readUInt32BE(20), 32);
+  const svg = fs.readFileSync(path.join(raiz, 'img', 'favicon.svg'), 'utf8');
+  const colores = new Set(svg.match(/#[0-9A-Fa-f]{6}/g).map(c => c.toUpperCase()));
+  assert.deepEqual([...colores].sort(), ['#0671E0', '#14171A', '#FFFFFF']);
+});
+
+test('las variantes que se repiten (saluda, no-sabe, contento) animan sin parar y la quieta no lleva estilo', () => {
+  for (const f of ['folio-saluda.svg', 'folio-no-sabe.svg', 'folio-contento.svg']) {
+    const s = fs.readFileSync(path.join(raiz, 'img', f), 'utf8');
+    assert.match(s, /infinite/); assert.match(s, /class="folio folio--/);
+  }
+  assert.ok(!/<style>/.test(fs.readFileSync(path.join(raiz, 'img', 'folio-quieto.svg'), 'utf8')));
 });
 
 test('la animación respeta prefers-reduced-motion y no deja scripts ni estilos en línea', () => {
