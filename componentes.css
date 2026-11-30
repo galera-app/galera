@@ -779,6 +779,7 @@ a.ib{text-decoration:none}
 .gl-bus-form{align-items:flex-end}.gl-bus-form .gl-busca{flex:1 1 320px}
 .gl-bus-h{margin:32px 0 0;font:600 var(--t-md)/24px var(--gl-sans);color:var(--texto)}
 .gl-bus-lista{margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.gl-bus-cab{display:flex;gap:12px;align-items:flex-start}.gl-bus-cab p{margin:0;flex:1;min-width:0}
 .gl-bus-res{gap:4px}.gl-bus-res h2{margin:0;font:600 var(--t-md)/24px var(--gl-sans)}
 .gl-bus-res h2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
 .gl-bus-res .gl-chip{align-self:flex-start}

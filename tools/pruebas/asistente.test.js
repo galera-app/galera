@@ -97,3 +97,26 @@ test('links: solo rutas del sitio o https', () => {
 test('una pregunta larguísima no rompe', () => {
   assert.doesNotThrow(() => A.responder('mesas '.repeat(5000), datos, HOY));
 });
+
+test('cargarDatos: arma los mismos datos desde el índice y tolera que falte cuentas-ig.json', async () => {
+  const pedidos = [];
+  const json = async f => { pedidos.push(f); if (f === 'cuentas-ig.json') throw new Error('sin cuentas'); return leer(f); };
+  const d = await A.cargarDatos(json);
+  assert.ok(pedidos.includes('indice.json') && pedidos.includes('preguntas.json'));
+  assert.deepEqual(d.cuentas, { cuentas: [] });
+  assert.equal(d.mesas.length, 1);
+  assert.equal(A.responder('programa de Corrección de Estilo', d, HOY).intencion, 'programa');
+});
+
+test('FolioBusca: responde solo con confianza y no repite las preguntas frecuentes ni el «no sé»', async () => {
+  globalThis.window = { Asistente: A };
+  globalThis.fetch = async u => ({ ok: true, json: async () => leer(String(u).replace('/datos/', '')) });
+  delete require.cache[require.resolve('../../asistente/folio-busca.js')];
+  require('../../asistente/folio-busca.js');
+  const F = globalThis.window.FolioBusca;
+  const si = await F.responder('horarios de Corrección de Estilo');
+  assert.equal(si.intencion, 'horarios');
+  assert.equal(await F.responder('receta de empanadas'), null);
+  assert.equal(await F.responder('qué materias conviene cursar primero'), null);
+  delete globalThis.window; delete globalThis.fetch;
+});

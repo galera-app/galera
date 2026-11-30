@@ -1,0 +1,8 @@
+/* Tarjeta de Folio en el buscador (se baja junto con folio-busca.js) */
+.gl-bus-folio { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0 16px; padding: 14px 16px; border: 2px solid var(--tinta); border-radius: var(--radio); background: var(--sup2); }
+.gl-bus-folio .folio-img { flex: none; width: 40px; height: 45px; padding: 3px; border-radius: 10px; }
+.gl-bus-folio > div { flex: 1; min-width: 0; }
+.gl-bus-folio h2 { margin: 0 0 4px; font: 600 var(--t-md)/24px var(--gl-sans); }
+.gl-bus-folio p { margin: 0 0 6px; }
+.gl-bus-folio ul { margin: 4px 0 8px; padding-left: 20px; }
+.gl-bus-folio .gl-chico { color: var(--texto2); }

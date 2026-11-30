@@ -22,15 +22,7 @@
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const hoy = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
-  async function cargar() {
-    const j = async f => { const r = await fetch('/datos/' + f); if (!r.ok) throw new Error(f); return r.json(); };
-    const ind = await j('indice.json');
-    const ultimo = a => (a && a[0]) ? j(a[0].archivo) : Promise.resolve(null);
-    const [edicion, calendario, oferta, mesas, idiomas, preguntas, glosario, cuentas] = await Promise.all([
-      ultimo(ind.carreras), ultimo(ind.calendarios), ultimo(ind.ofertas), ultimo(ind.mesas), ultimo(ind.idiomas),
-      j('preguntas.json'), j('glosario.json'), j('cuentas-ig.json').catch(() => ({ cuentas: [] }))]);
-    return { edicion, calendario, oferta, mesas: mesas ? [mesas] : [], idiomas, preguntas, glosario, cuentas };
-  }
+  const cargar = () => window.Asistente.cargarDatos(async f => { const r = await fetch('/datos/' + f); if (!r.ok) throw new Error(f); return r.json(); });
 
   function burbuja(quien, nodo) {
     const li = el('li', 'asis-b asis-' + quien);

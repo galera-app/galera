@@ -3330,6 +3330,20 @@ const pagefind = () => {
   });
 };
 const busQ = () => V.bus.q.trim();
+// Folio en el buscador: su respuesta con los datos de Galera sale de asistente/ (se baja recién al buscar; si falla, la búsqueda sigue sola).
+const cargarFolio = () => cargarFolio.p || (cargarFolio.p = new Promise((ok, mal) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/asistente/folio-busca.css'; document.head.appendChild(l);
+  const pedir = src => new Promise((r, m) => { const s = document.createElement('script'); s.src = src; s.addEventListener('load', r); s.addEventListener('error', m); document.head.appendChild(s); });
+  pedir('/asistente/nucleo.js').then(() => pedir('/asistente/folio-busca.js')).then(ok, e => { cargarFolio.p = null; mal(e); });
+}));
+const folioBus = () => {
+  const f = V.bus.folio;
+  if (!f || V.bus.folioQ !== busQ()) return '';
+  const lista = a => a.length ? `<ul>${a.join('')}</ul>` : '';
+  return `<section class="gl-bus-folio" aria-label="Respuesta de Folio"><img class="folio-img" src="/img/folio-quieto.svg" alt="" width="40" height="45"><div><h2>Folio responde</h2><p>${esc(f.texto)}</p>`
+    + lista(f.filas.map(x => `<li>${esc(x)}</li>`)) + (f.aviso ? `<p class="gl-chico">${esc(f.aviso)}</p>` : '')
+    + lista(f.links.map(l => `<li><a href="${esc(l.url)}"${/^https:/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.t)}</a></li>`)) + '</div></section>';
+};
 // Cada archivo del índice es una página con su <h1> como título y su <main> como cuerpo.
 async function buscarPf(q) {
   const pf = await pagefind();
@@ -3375,9 +3389,10 @@ async function buscarPf(q) {
 }
 function lanzarBusqueda() {
   const B = V.bus, q = busQ();
-  if (q.length < 2) { B.pide = null; B.hecha = q; B.res = []; B.rap = []; B.pregs = []; B.error = false; B.sinIndice = false; return; }
+  if (q.length < 2) { B.folio = null; B.folioQ = ''; B.pide = null; B.hecha = q; B.res = []; B.rap = []; B.pregs = []; B.error = false; B.sinIndice = false; return; }
   if (B.pide === q) return;
-  B.pide = q; B.sinIndice = false;
+  B.pide = q; B.sinIndice = false; B.folio = null; B.folioQ = '';
+  cargarFolio().then(() => window.FolioBusca.responder(q)).catch(() => null).then(f => { if (B.pide !== q) return; B.folio = f; B.folioQ = q; if (V.tab === 'buscar') pintarBusqueda(); });
   buscarPf(q).then(r => {
     if (B.pide !== q) return;
     Object.assign(B, r, { hecha: q, error: false });
@@ -3443,6 +3458,12 @@ const extractoBus = h => String(h || '').replace(/<(?!\/?mark>)/g, '&lt;').repla
 const etiquetaBus = u => { const p = (u || '').split('#')[0], k = Object.keys(MARCO.pantallas).find(id => id !== 'inicio' && MARCO.pantallas[id].url !== '/' && p.startsWith(MARCO.pantallas[id].url)); return k ? MARCO.pantallas[k].t : ''; };
 const itemBus = (x, rapida) => `<li class="gl-tarjeta gl-bus-res${rapida ? ' gl-bus-rap' : ''}"><h2><a href="${esc(x.url)}">${esc((x.meta && x.meta.title) || x.url)}</a></h2>${etiquetaBus(x.url) ? `<span class="gl-chip">${esc(etiquetaBus(x.url))}</span>` : ''}<p>${extractoBus(x.excerpt)}</p></li>`;
 function cuerpoBusqueda() {
+  const B = V.bus, f = folioBus();
+  // Sin resultados del buscador, queda solo lo de Folio; con resultados, Folio va arriba y los resultados debajo.
+  if (f && !B.error && B.hecha === busQ() && !B.res.length && !B.rap.length && !B.pregs.length) return f;
+  return f + cuerpoBusquedaPf();
+}
+function cuerpoBusquedaPf() {
   const B = V.bus, q = busQ();
   if (q.length < 2) return '<p class="gl-baja">Escribí al menos dos letras. Se busca en los resúmenes, el glosario, los simuladores, los links y el resto de las pantallas.</p>';
   if (B.hecha !== q) return '<p class="gl-vacio" aria-hidden="true">Buscando…</p>';   // sin anunciar: se oye solo el resultado final
@@ -3469,6 +3490,7 @@ function buscarCon(v) {
 function vBuscar() {
   if (typeof PRERENDER === 'undefined') { if (busQ().length >= 2) lanzarBusqueda(); else precargarBuscador(); }
   return `<div class="gl-v gl-buscar"><div class="gl-cab"><h2 class="gl-display">Buscar en Galera</h2></div>
+    <div class="gl-bus-cab"><img class="folio-img" src="/img/folio.svg" alt="" width="48" height="54"><p class="gl-baja"><b>Folio te ayuda a buscar.</b> Si escribís algo concreto, como «cuándo rindo Corrección de Estilo», «horarios de Marketing Editorial» o «próximo feriado», responde primero con los datos de Galera y su fuente, y debajo van los resultados de siempre. No usa inteligencia artificial: si no sabe, lo dice. Lo que escribís no sale de tu navegador.</p></div>
     <form class="gl-barra gl-bus-form" role="search" data-envia="buscarEnviar" data-envia-a="[{&quot;e&quot;:1}]"><label class="gl-busca" for="bus-q"><span class="gl-rotulo">Qué querés encontrar</span><input id="bus-q" name="q" maxlength="100" type="search" enterkeyhint="search" autocomplete="off" placeholder="correlativas, final, gramaje…" value="${esc(V.bus.q)}" data-entra="busTipeo" data-entra-a="[{&quot;v&quot;:1}]"></label><button class="gl-btn" type="submit">Buscar</button></form>
     <p id="bus-estado" class="gl-baja" role="status">${esc(textoEstadoBus())}</p>
     <div id="bus-res" tabindex="-1">${cuerpoBusqueda()}</div></div>`;
