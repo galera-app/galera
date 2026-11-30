@@ -2,7 +2,9 @@
 // Genera las imágenes de Folio en img/. Fuente única: asistente/folio.js (la grilla) y asistente/folio.css (la animación).
 //   folio.svg          animado en reposo (rebote y parpadeo), con su propio estilo para verse como <img>
 //   folio-saluda.svg   saluda sin parar          folio-no-sabe.svg  niega sin parar          folio-contento.svg  salta sin parar
+//   folio-hola.svg y folio-celebra.svg   saludan o saltan una vez y siguen en reposo (las usa la app)
 //   folio-quieto.svg   sin animación
+//   folio-niega.svg    niega una vez y sigue en reposo     folio-perfil.png   640 × 640 sobre blanco, para foto de perfil
 //   favicon.svg y favicon-32.png   Folio de 16 × 16 sobre un cuadrado blanco (el contorno negro se pierde en pestañas oscuras)
 // Uso: node tools/folio_svg.js
 'use strict';
@@ -50,9 +52,13 @@ const ARCHIVOS = {
   'folio-saluda.svg': () => svg(true, 'saluda', true),
   'folio-no-sabe.svg': () => svg(true, 'no-sabe', true),
   'folio-contento.svg': () => svg(true, 'contento', true),
+  'folio-hola.svg': () => svg(true, 'saluda', false),         // saluda una vez y sigue en reposo
+  'folio-celebra.svg': () => svg(true, 'contento', false),    // dos saltitos y sigue en reposo
+  'folio-niega.svg': () => svg(true, 'no-sabe', false),       // niega una vez y sigue en reposo (la 404)
   'folio-quieto.svg': () => svg(false, '', false),
   'favicon.svg': faviconSvg,
   'favicon-32.png': () => faviconPng(2),
+  'folio-perfil.png': () => faviconPng(40),                 // 640 × 640, fondo blanco: foto de perfil (WhatsApp)
 };
 module.exports = { ARCHIVOS };
 if (require.main === module) {
