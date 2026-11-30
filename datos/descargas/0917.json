@@ -1,6 +1,6 @@
 {
  "materia": "0917",
- "nombre": "Informática para la Producción Editorial",
+ "nombre": "Informática Aplicada a la Producción Editorial",
  "version_sitio": "v121",
  "generado": "2026-11-04",
  "base_url": "https://descargas.galera.com.ar/r/0917/",
@@ -351,7 +351,7 @@
   },
   {
    "id": "z-simulacro",
-   "titulo": "Simulacro integrador (Informática para la Producción Editorial, 0917)",
+   "titulo": "Simulacro integrador (Informática Aplicada a la Producción Editorial, 0917)",
    "pagina_web": "https://galera.com.ar/r/0917/z-simulacro.html",
    "archivos": {
     "A4": {

@@ -116,7 +116,7 @@ test('v56: los campos de texto del formulario de sugerencias y de la suscripció
   assert.deepEqual(sinTope, []);
 });
 
-test('v56: todos los campos de texto de app.js tienen largo máximo', { todo: 'los del cronograma (nombre, duración, estimaciones y previas de cada tarea, y el plazo) no tienen maxlength; normalizar() y Cronograma.sanear() recortan al guardar' }, () => {
+test('v56: todos los campos de texto de app.js tienen largo máximo', () => {
   const sinTope = [...APP.matchAll(/<(input|textarea)\b[^>]*>/g)].map(m => m[0])
     .filter(t => !/maxlength=/.test(t) && !/tabindex="-1"|readonly|type="(checkbox|radio|file|range|date|time|number|search|hidden)"/.test(t));
   assert.deepEqual(sinTope.map(t => t.slice(0, 70)), []);
@@ -135,16 +135,9 @@ function llamadas(fuente, nombre) {
   return out;
 }
 
-test('v112: ningún aviso de app.js lleva emojis', { todo: 'hito() avisa «📌 » + el texto del hito (app.js, elementos de juego)' }, () => {
+test('v112: ningún aviso de app.js lleva emojis', () => {
   const con = ['app.js', 'compartir.js', 'arcade-ui.js'].flatMap(f => llamadas(leer(f), 'aviso').filter(a => EMOJI.test(a)).map(a => `${f}: aviso(${a.slice(0, 60)})`));
   assert.deepEqual(con, []);
-});
-
-test('v112: ningún aviso de app.js lleva emojis, salvo el de hito() (conocido)', () => {
-  // La parte que sí se cumple: el pin de hito() es el único. Si aparece otro, falla.
-  const con = ['app.js', 'compartir.js', 'arcade-ui.js'].flatMap(f => llamadas(leer(f), 'aviso').filter(a => EMOJI.test(a)).map(a => `${f}: ${a.slice(0, 40)}`));
-  assert.deepEqual(con, ["app.js: '📌 ' + texto"]);
-  assert.ok(llamadas(APP, 'aviso').length > 40, 'el recorte de llamadas no encontró los avisos');
 });
 
 test('v112: las novedades no llevan emojis', () => {
@@ -183,7 +176,7 @@ test('v188: ningún script pide sostener-claude.json (ya no se genera)', () => {
 });
 
 // ---------- comparador de escandallo: TypeError conocido (PRUEBAS.md, recorridos.py NO_TOCAR) ----------
-test('recorridos (NO_TOCAR): el comparador de títulos se dibuja con cualquier lista de títulos, vacía incluida', { todo: 'cmpPasos() evalúa n2(x.q, 0) con x = {} cuando hay menos de dos títulos válidos: TypeError (Vaciar, Quitar, ＋ Título)' }, () => {
+test('recorridos (NO_TOCAR): el comparador de títulos se dibuja con cualquier lista de títulos, vacía incluida', () => {
   const Escandallo = globalThis.Escandallo;
   const E = { comparador: null };
   const f = correr('app.js', ['esc', 'n2', '$$', 'pasosMano', 'conTus', 'cmpS', 'ay', 'exp', 'cmpResultado', 'cmpPasos'],

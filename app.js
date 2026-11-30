@@ -863,7 +863,7 @@ function hito(texto) {
   if (!juegoOn() || E.juego.hitos.some(x => x[1] === texto)) return;
   E.juego.hitos.push([hoy(), texto.slice(0, 140)]);
   if (E.juego.hitos.length > 60) E.juego.hitos.shift();
-  aviso('📌 ' + texto);
+  aviso(texto);
 }
 // Las materias que pasan a aprobadas se anotan una sola vez; las que ya estaban al empezar (o al importar una copia vieja) no hacen ruido.
 function revisarAprobadas() {
@@ -2771,7 +2771,7 @@ const pasosMano = (intro, L) => `<div class="titulo-sec"><h2>✍️ Cómo se hac
   <p class="u-mt0 chico tenue">${intro}</p><ol>${L.map(x => `<li>${x.replace(/\$ (?=\d)/g, () => '$ ')}</li>`).join('')}</ol></div>`;   // el signo $ no se separa de su número al cortar la línea
 const conTus = (ok, t) => ok ? `<br><span class="tenue">Con tus números:</span> ${t}` : '';
 function cmpPasos() {
-  const c = cmpS(), r = Escandallo.comparar(c.titulos, c), ok = r.titulos.length >= 2 && r.ing > 0, x = r.titulos[0] || {};
+  const c = cmpS(), r = Escandallo.comparar(c.titulos, c), ok = r.titulos.length >= 2 && r.ing > 0, x = r.titulos[0] || { t: '', inu: 0, cdu: 0, mcu: 0, q: 0, int: 0, mct: 0, mctPct: 0 };
   const pc = (v, d) => n2(v * 100, d == null ? 1 : d) + ' %', N = Escandallo.n, ce = N(c.ce), gan = N(c.ganancia), P = r.pe;
   const L = [
     `<b>Juntá tres datos por título:</b> el ingreso neto unitario (INU), el costo directo unitario (CDU) y las ventas estimadas (Q). El INU y el CDU salen del escandallo de cada libro; si el enunciado da el PVP y el descuento, INU = PVP × (1 − descuento ÷ 100).`,
@@ -3215,10 +3215,10 @@ function vCronograma() {
   const pestana = (id, t) => `<button class="btn ${M === id ? '' : 'sec'} ch" aria-pressed="${M === id}" data-clic="setCr" data-clic-a="[&quot;metodo&quot;,${arg(id)},true]">${t}</button>`;
   const usaPert = M === 'pert' || M === 'comparar';
   const fila = (x, i) => `<tr><td class="ctl"><b>${i + 1}</b></td>
-    <td class="cr-nombre"><input class="nota" data-f="cr-t-${i}" aria-label="Nombre de la tarea ${i + 1}" value="${esc(x.t)}" data-entra="setCrT" data-entra-a="[${ja(i)},&quot;t&quot;,{&quot;v&quot;:1}]"></td>
-    <td class="ctl" data-l="Días"><input class="nota" inputmode="decimal" data-f="cr-d-${i}" aria-label="Duración en días de la tarea ${i + 1}" value="${esc(x.d)}" data-entra="setCrT" data-entra-a="[${ja(i)},&quot;d&quot;,{&quot;v&quot;:1}]"></td>
-    ${usaPert ? ['a', 'm', 'b'].map(k => `<td class="ctl" data-l="${{ a: 'Optimista', m: 'Probable', b: 'Pesimista' }[k]}"><input class="nota" inputmode="decimal" data-f="cr-${k}-${i}" aria-label="Estimación ${{ a: 'optimista', m: 'probable', b: 'pesimista' }[k]} de la tarea ${i + 1}" value="${esc(x[k])}" data-entra="setCrT" data-entra-a="[${ja(i)},${arg(k)},{&quot;v&quot;:1}]"></td>`).join('') : ''}
-    <td class="ctl" data-l="Previas"><input class="nota" data-f="cr-p-${i}" aria-label="Tareas previas de la tarea ${i + 1}" value="${esc(x.pre.map(p => crN(p, ts)).join(', '))}" placeholder="—" data-cambio="setCrPre" data-cambio-a="[${ja(i)},{&quot;v&quot;:1}]"></td>
+    <td class="cr-nombre"><input class="nota" maxlength="80" data-f="cr-t-${i}" aria-label="Nombre de la tarea ${i + 1}" value="${esc(x.t)}" data-entra="setCrT" data-entra-a="[${ja(i)},&quot;t&quot;,{&quot;v&quot;:1}]"></td>
+    <td class="ctl" data-l="Días"><input class="nota" maxlength="6" inputmode="decimal" data-f="cr-d-${i}" aria-label="Duración en días de la tarea ${i + 1}" value="${esc(x.d)}" data-entra="setCrT" data-entra-a="[${ja(i)},&quot;d&quot;,{&quot;v&quot;:1}]"></td>
+    ${usaPert ? ['a', 'm', 'b'].map(k => `<td class="ctl" data-l="${{ a: 'Optimista', m: 'Probable', b: 'Pesimista' }[k]}"><input class="nota" maxlength="6" inputmode="decimal" data-f="cr-${k}-${i}" aria-label="Estimación ${{ a: 'optimista', m: 'probable', b: 'pesimista' }[k]} de la tarea ${i + 1}" value="${esc(x[k])}" data-entra="setCrT" data-entra-a="[${ja(i)},${arg(k)},{&quot;v&quot;:1}]"></td>`).join('') : ''}
+    <td class="ctl" data-l="Previas"><input class="nota" maxlength="200" data-f="cr-p-${i}" aria-label="Tareas previas de la tarea ${i + 1}" value="${esc(x.pre.map(p => crN(p, ts)).join(', '))}" placeholder="—" data-cambio="setCrPre" data-cambio-a="[${ja(i)},{&quot;v&quot;:1}]"></td>
     <td class="ctl"><button class="btn lin ch" aria-label="Quitar la tarea ${i + 1}" data-clic="quitarCr" data-clic-a="[${ja(i)}]">✕</button></td></tr>`;
   return `<p class="u-mt0 chico tenue">Cargá las tareas de la producción de un libro, con su duración y de cuáles dependen, y mirala con tres métodos: <b>Gantt</b> (barras), <b>PERT</b> (tres estimaciones y probabilidad de llegar a tiempo) y <b>Roy</b> (red de potenciales con ruta crítica y holguras). Usá uno solo o compará los tres. Las duraciones del ejemplo son orientativas. ${ay('crMetodo')}</p>${exp('crMetodo')}
     <div class="fila u-margin-10px-0"><button class="btn sec ch" data-clic="ejemploCr">Cargar un ejemplo (libro de narrativa)</button><button class="btn sec ch" data-clic="sumarCr">+ Tarea</button><button class="btn lin ch" data-clic="vaciarCr">Vaciar</button></div>
@@ -3226,7 +3226,7 @@ function vCronograma() {
     <div class="esc"><div class="esc-datos">
       <div class="tarjeta"><h3>1. Las tareas</h3>
         <div class="dos"><div class="campo-esc"><label class="c" for="cr-inicio">Fecha de inicio ${ay('crInicio')}</label>${exp('crInicio')}<input id="cr-inicio" type="date" value="${esc(c.inicio)}" data-cambio="setCr" data-cambio-a="[&quot;inicio&quot;,{&quot;v&quot;:1}]"></div>
-          <div class="campo-esc"><label class="c" for="cr-plazo">Plazo (días hábiles) ${ay('crPlazo')}</label>${exp('crPlazo')}<div class="con-unidad"><input id="cr-plazo" inputmode="numeric" value="${esc(c.plazo)}" placeholder="opcional" data-entra="setCr" data-entra-a="[&quot;plazo&quot;,{&quot;v&quot;:1}]"><span>días</span></div></div></div>
+          <div class="campo-esc"><label class="c" for="cr-plazo">Plazo (días hábiles) ${ay('crPlazo')}</label>${exp('crPlazo')}<div class="con-unidad"><input id="cr-plazo" maxlength="6" inputmode="numeric" value="${esc(c.plazo)}" placeholder="opcional" data-entra="setCr" data-entra-a="[&quot;plazo&quot;,{&quot;v&quot;:1}]"><span>días</span></div></div></div>
         <div class="tabla-scroll"><table class="tabla cr-tareas"><thead><tr><th>N.º</th><th>Tarea</th><th>Días</th>${usaPert ? '<th title="Optimista">a</th><th title="Probable">m</th><th title="Pesimista">b</th>' : ''}<th>Previas</th><th><span class="solo-lector">Quitar</span></th></tr></thead>
         <tbody>${ts.length ? ts.map(fila).join('') : '<tr><td colspan="7" class="vacio">Sin tareas: cargá el ejemplo o sumá una.</td></tr>'}</tbody></table></div>
         <p class="chico tenue cr-ley">Qué es cada dato: <span>Días ${ay('crDur')}</span>${usaPert ? `<span>a, m y b ${ay('crPert')}</span>` : ''}<span>Previas ${ay('crPre')}</span></p>${exp('crDur')}${usaPert ? exp('crPert') + '<p class="u-mt6 chico tenue">a, m y b son opcionales: si no las cargás, PERT usa los días fijos.</p>' : ''}${exp('crPre')}</div>

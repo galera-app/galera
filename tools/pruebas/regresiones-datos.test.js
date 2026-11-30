@@ -100,7 +100,7 @@ test('v84: Edición de Publicaciones Periódicas (0922) en Resúmenes: su nombre
   assert.equal(m.examen, 'el final');
 });
 
-test('v84: el nombre de cada materia de Resúmenes coincide con el del plan', { todo: '0916 y 0917 dicen «Informática para la…» y el plan «Informática Aplicada a la…» (puede ser un nombre corto a propósito: confirmar)' }, () => {
+test('v84: el nombre de cada materia de Resúmenes coincide con el del plan', () => {
   const R = json('resumenes', 'indice.json');
   const distintas = R.materias.filter(m => materia(m.id) && !(m.nombre === materia(m.id).nombre || m.nombre.startsWith(materia(m.id).nombre + ' ('))).map(m => `${m.id}: «${m.nombre}» / plan «${materia(m.id).nombre}»`);
   assert.deepEqual(distintas, []);
