@@ -619,6 +619,39 @@ class TestSitio(unittest.TestCase):
             h2 = re.search(r"^const HUELLA = '(\w+)';", (copia / "sw.js").read_text(encoding="utf-8"), re.M).group(1)
             self.assertNotEqual(h2, h1, "la huella no cambia si cambia un archivo del núcleo")
 
+    def test_nucleo_guarda_las_imagenes_que_piden_sus_guiones(self):
+        """5ea4a4b: app.js y compartir.js piden imágenes (/img/folio-*.svg) que no figuran en ningún HTML ni CSS, y el núcleo sin
+        conexión no las guardaba. Propiedad: toda ruta /img/… escrita en un guion del núcleo está en el núcleo."""
+        sw = (DIST / "sw.js").read_text(encoding="utf-8")
+        nuc = json.loads(re.search(r"^const NUCLEO = (\[.*\]);", sw, re.M).group(1))
+        guiones = [x for x in nuc if x.split("?")[0].endswith(".js")]
+        self.assertIn("/app.js", [g.split("?")[0] for g in guiones])
+        faltan, vistas = [], 0
+        for g in guiones:
+            texto = (DIST / g.split("?")[0].lstrip("/")).read_text(encoding="utf-8")
+            for ruta in sorted(set(re.findall(r"""['"`(](/img/[\w./-]+\.(?:svg|png|webp|jpe?g|avif|gif))""", texto))):
+                vistas += 1
+                if ruta not in nuc:
+                    faltan.append(f"{g.split('?')[0]} pide {ruta} y el núcleo no la guarda")
+        self.assertGreater(vistas, 0, "no encontré ninguna imagen en los guiones del núcleo: la prueba no prueba nada")
+        self.assertEqual(faltan, [])
+
+    def test_mi_carrera_abre_la_carrera(self):
+        """v106: «Mi carrera» en el menú y el pie de las páginas estáticas abría el inicio. Propiedad: en toda página armada,
+        cada enlace cuyo texto es «Mi carrera» va a /carrera/."""
+        malos, vistos = [], 0
+        for rel in paginas():
+            if rel.startswith("prueba/") or rel == "libro/planificador-de-libros.html":
+                continue   # prototipo y descargable: no llevan el marco
+            html = (DIST / rel).read_text(encoding="utf-8", errors="replace")
+            for href, texto in re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', html, re.S):
+                if re.sub(r"<[^>]+>|\s+", " ", texto).strip().startswith("Mi carrera"):
+                    vistos += 1
+                    if href.split("#")[0] != "/carrera/":
+                        malos.append(f"{rel}: «Mi carrera» → {href}")
+        self.assertGreater(vistos, 50, "casi ninguna página trae «Mi carrera»: ¿cambió el menú?")
+        self.assertEqual(malos, [])
+
     def test_service_worker_y_manifest(self):
         sw = (DIST / "sw.js").read_text(encoding="utf-8")
         faltan = []
