@@ -28,7 +28,6 @@ const CLAVE = 'cursada.v1';
 const ESTADOS = { pendiente: 'Pendiente', cursando: 'Cursando', regular: 'Regular (falta el final)', aprobada: 'Aprobada' };
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const DIAS_C = ['dom.', 'lun.', 'mar.', 'mié.', 'jue.', 'vie.', 'sáb.']; // con punto: "mar. 3 mar" (martes 3 de marzo) no se confunde
-const COLORES = ['#1a5f78', '#7b4592', '#a8470f', '#276b44', '#a03352', '#4a59b8', '#7a5f12', '#2f6a70']; // todos con contraste de 5:1 o más contra texto blanco
 const D = { busqueda: null, plan: null, calendario: null, ofertas: [], ofertasMeta: [], mesas: [], indice: null, resumenes: null, apuntes: {}, biblioteca: null, glosario: null, directorio: null, novedades: null, pedidos: null, sostener: null };
 const tabsDe = ids => ids.map(id => [id, MARCO.pantallas[id].t]);   // Rótulos, menús y simuladores: marco/sitio.json (tools/armar.py escribe marco.js).
 const TABS = tabsDe(MARCO.tabs.estudiante);
@@ -1335,7 +1334,6 @@ function yaAprobada(id) {
   return D.plan.materias.some(m => (E.materias[m.id] || {}).estado === 'aprobada' && (m.id === id || (m.opciones || []).some(o => o.id === id && E.materias[m.id].opcion === id)));
 }
 function elegidas() { const h = hor(), C = comisiones(); return Object.keys(h.elegidas).filter(k => h.materias.indexOf(k.split('|')[0]) >= 0).map(k => C.find(c => c.id === h.elegidas[k])).filter(Boolean); }
-const colorDe = id => COLORES[Math.max(0, hor().materias.indexOf(id)) % COLORES.length];
 
 function vHorarios() {
   const h = hor(), of = oferta(), C = comisiones();
