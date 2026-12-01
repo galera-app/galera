@@ -469,6 +469,34 @@ function cvPartir(c, texto, maxW, font) {
   if (l) out.push(l);
   return out;
 }
+// Como cvPartir, pero casi justificado: reparte las palabras para que todas las líneas lleguen cerca del ancho. Prueba con el
+// mínimo de líneas y con una más, y se queda con la que deja menos hueco. Devuelve las líneas y el llenado de la más corta (0 a 1).
+function cvPartirParejo(c, texto, maxW, font) {
+  const voraz = cvPartir(c, texto, maxW, font), pal = String(texto).split(/\s+/).filter(Boolean), n = pal.length;
+  const ancho = (i, j) => c.measureText(pal.slice(i, j).join(' ')).width * 0.965;   // cvPartir dejó la fuente puesta; 0.965 por el interletrado
+  const lineas = ls => ({ ls, lleno: Math.min(...ls.map(l => c.measureText(l).width * 0.965 / maxW)) });
+  if (voraz.length < 2 || n > 14) return lineas(voraz);
+  let mejorSol = null;
+  for (let k = voraz.length; k <= Math.min(voraz.length + 1, n); k++) {
+    const memo = new Map();
+    const mejor = (i, l) => {   // costo mínimo de repartir pal[i..] en l líneas
+      const clave = i * 100 + l; if (memo.has(clave)) return memo.get(clave);
+      let r = null;
+      if (l === 1) { const w = ancho(i, n); r = w <= maxW ? { costo: (maxW - w) ** 2, cortes: [n] } : null; }
+      else for (let j = i + 1; j <= n - l + 1; j++) {
+        const w = ancho(i, j); if (w > maxW) break;
+        const resto = mejor(j, l - 1); if (!resto) continue;
+        const costo = (maxW - w) ** 2 + resto.costo;
+        if (!r || costo < r.costo) r = { costo, cortes: [j].concat(resto.cortes) };
+      }
+      memo.set(clave, r); return r;
+    };
+    const sol = mejor(0, k);
+    if (sol && (!mejorSol || sol.costo / k < mejorSol.costo / mejorSol.k)) mejorSol = { costo: sol.costo, k, cortes: sol.cortes };
+  }
+  if (!mejorSol) return lineas(voraz);
+  let i = 0; return lineas(mejorSol.cortes.map(j => { const t = pal.slice(i, j).join(' '); i = j; return t; }));
+}
 function materiasPlan() {
   const e = planParaAmigo();
   return D.plan.materias.filter(m => e.materias[m.id]).map(m => {
@@ -582,9 +610,9 @@ const tintaEjemplar = pig => pig.nivel === 'numerado' ? (k, w, h) => cvDegrade(k
 // Medidas: la historia es la de tiradas.py; el post (1080×1350) la comprime a lo alto.
 const GEO_EJEMPLAR = {
   historia: { H: 1920, gl: -200, gt: 260, gw: 780, gh: 1300, px: -330, py: 1420, ps: 1250, cinta: [[720, 0], [720, 420], [470, 420], [470, 1460], [0, 1460]],
-    x: 600, tt: 560, ts: 118, talto: 520, tmin: 60, k: 24, l: 30, sep: 40 },
+    x: 600, tt: 560, ts: 118, talto: 520, tmin: 50, k: 24, l: 30, sep: 40 },
   post: { H: 1350, gl: -170, gt: 150, gw: 700, gh: 1000, px: -280, py: 1080, ps: 1000, cinta: [[700, 0], [700, 260], [450, 260], [450, 1100], [0, 1100]],
-    x: 580, tt: 330, ts: 104, talto: 430, tmin: 54, k: 22, l: 28, sep: 32 },
+    x: 580, tt: 330, ts: 104, talto: 430, tmin: 46, k: 22, l: 28, sep: 32 },
 };
 const LITERATA = '"Literata", Georgia, serif';
 function cvEjemplar(id) {
@@ -603,12 +631,20 @@ function cvEjemplar(id) {
     g.cinta.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); c.restore();
     const [tx, ty] = g.cinta[1];
     c.fillStyle = pig.hex; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx + 60, ty); c.lineTo(tx, ty + 60); c.closePath(); c.fill();
-    // Título: «Aprobé» y el nombre, del cuerpo más grande en que entran todas las palabras y el alto disponible.
-    const W = 1080 - 60 - g.x;
+    // Título: «Aprobé» y el nombre en un solo bloque casi justificado. Se prueban todos los cuerpos de grande a chico: gana el más
+    // grande cuya línea más corta llena al menos el 72 % del ancho; si ninguno llega, el más grande que no quede a más de 8 puntos
+    // del mejor llenado. Siempre entran todas las palabras y el alto disponible.
+    const W = 1080 - 60 - g.x, TXT = 'Aprobé ' + nombre, cands = [];
     let px = g.ts, ls;
-    for (; ; px -= 4) {
-      ls = ['Aprobé'].concat(cvPartir(c, nombre, W, `600 ${px}px ${CV_FUENTE}`));
-      if (px <= g.tmin || (ls.length * px <= g.talto && ls.every(l => c.measureText(l).width * 0.965 <= W))) break;
+    for (; ; px -= 2) {
+      const p = cvPartirParejo(c, TXT, W, `600 ${px}px ${CV_FUENTE}`);
+      ls = p.ls;
+      if (ls.length * px <= g.talto && ls.every(l => c.measureText(l).width * 0.965 <= W)) cands.push({ px, ls, lleno: p.lleno });
+      if (px <= g.tmin) break;
+    }
+    if (cands.length) {
+      const tope = Math.max(...cands.map(k => k.lleno));
+      ({ px, ls } = cands.find(k => k.lleno >= 0.72) || cands.find(k => k.lleno >= tope - 0.08));
     }
     ls.forEach((l, i) => cvArriba(c, l, g.x, g.tt + i * px, px, 600, T.tinta, { esp: -0.035, max: W }));
     let y = g.tt + ls.length * px + g.sep;
