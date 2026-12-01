@@ -484,7 +484,8 @@ window.addEventListener('click', e => {
   history.pushState(null, '', u.pathname + u.search + u.hash);
   desdeUrl(); abrirVista();
   focoTitulo();
-  if (u.hash && u.hash !== '#donar') requestAnimationFrame(() => { let el = null; try { el = document.getElementById(decodeURIComponent(u.hash.slice(1))); } catch (err) { /* hash mal escapado */ } if (el) el.scrollIntoView(); });   // un link a /pantalla/#seccion baja a la sección (la navegación sin recargar dejaba el scroll arriba)
+  V.ancla = u.hash && u.hash !== '#donar' ? u.hash : '';
+  if (V.ancla) requestAnimationFrame(irAnclaPendiente);   // un link a /pantalla/#seccion baja a la sección (la navegación sin recargar dejaba el scroll arriba)
 });
 // Lo que cada pantalla necesita antes de dibujarse: así la página que ya llegó armada no parpadea con un «Cargando…».
 function precargar() {
@@ -683,6 +684,14 @@ function ponerMain(h) {
   }
   V.mainTocado = true;
   m.innerHTML = h;
+  if (V.ancla) requestAnimationFrame(irAnclaPendiente);
+}
+// Un link a /pantalla/#seccion deja el # pendiente hasta que la sección exista: la pantalla puede dibujarse después del clic
+// (su *-ui.js o sus datos se bajan aparte). Cada vez que se escribe #main se vuelve a probar; la próxima navegación lo reemplaza.
+function irAnclaPendiente() {
+  if (!V.ancla) return;
+  let el = null; try { el = document.getElementById(decodeURIComponent(V.ancla.slice(1))); } catch (err) { V.ancla = ''; return; }   // hash mal escapado
+  if (el) { V.ancla = ''; el.scrollIntoView(); }
 }
 function render() {
   if (V.arrancando) return;
