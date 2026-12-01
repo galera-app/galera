@@ -120,9 +120,10 @@ def cabecera(rel):
 
 # Scripts que la app baja recién cuando una pantalla los necesita (los usa `cargarMods` en app.js; el prerender los suma todos).
 # El orden dentro de cada grupo es el de ejecución. No van en app-cierre.tpl.
-CARGA = {"horarios": ["horarios", "mesas"], "grafo": ["grafo"], "arcade": ["arcade", "arcade-ui"],
-         "sim": ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos"],
-         "imprenta": ["imprenta"], "prensa": ["imprenta", "imprenta-editor"]}   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
+CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "glosario-ui"], "arcade": ["arcade", "arcade-ui"],
+         "sim": ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos", "simuladores-ui"],
+         "imprenta": ["imprenta"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
+         **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
 
 META_COMUN = ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
               '<meta name="author" content="Fidel Chaves">\n'
@@ -291,7 +292,7 @@ def indexar(salida):
     try:
         r = subprocess.run(c + ["--site", str(salida), "--force-language", "es", "--exclude-selectors", EXCLUIR_INDICE, "--quiet"], timeout=600)
         ok = r.returncode == 0 and (salida / "pagefind" / "pagefind.js").is_file()
-        # La interfaz propia está en app.js (vBuscar): los componentes de interfaz de Pagefind no se publican.
+        # La interfaz propia está en buscar-ui.js (vBuscar): los componentes de interfaz de Pagefind no se publican.
         for f in (salida / "pagefind").glob("pagefind-*ui*"):
             f.unlink()
         (salida / "pagefind" / "pagefind-highlight.js").unlink(missing_ok=True)
@@ -473,6 +474,7 @@ def nucleo(salida):
     huellas = json.loads(marco[marco.index("{", marco.index("const MARCO")):marco.rindex("}") + 1])["huellas"]
     lista.append(f"/horarios.js?v={huellas['horarios']}")   # lo baja app.js al abrir Horarios o Calendario (MARCO.carga)
     lista.append(f"/mesas.js?v={huellas['mesas']}")       # ídem (Qué vas a rendir, en Calendario)
+    lista.append(f"/horarios-ui.js?v={huellas['horarios-ui']}")   # ídem (las pantallas de Horarios y Calendario)
     lista += ["/img/folio-hola.svg", "/img/folio-celebra.svg"]   # Folio en la portada de Mi carrera (app.js) y en la barra «¡Aprobaste!» (compartir.js): imágenes que no están en ningún HTML ni CSS
     for css in [x for x in lista if x.split("?")[0].endswith(".css")]:
         for u in URL_CSS.findall((salida / css.split("?")[0].lstrip("/")).read_text(encoding="utf-8")):

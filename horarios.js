@@ -43,9 +43,12 @@ var Horarios = (function () {
     var huecos = 0, salida = 0, entrada = 24 * 60;
     Object.keys(porDia).forEach(function (d) {
       var L = porDia[d].toSorted(function (x, y) { return min(x.desde) - min(y.desde); });
-      for (var i = 1; i < L.length; i++) huecos += Math.max(0, min(L[i].desde) - min(L[i - 1].hasta));
+      // El hueco se mide contra la salida más tardía hasta ahí (no contra el bloque anterior): así una clase larga que cubre
+      // a otra corta no deja huecos falsos, y el resultado no depende del orden de bloques que empiezan a la misma hora.
+      var fin = min(L[0].hasta);
+      for (var i = 1; i < L.length; i++) { huecos += Math.max(0, min(L[i].desde) - fin); fin = Math.max(fin, min(L[i].hasta)); }
       entrada = Math.min(entrada, min(L[0].desde));
-      salida = Math.max(salida, min(L[L.length - 1].hasta));
+      salida = Math.max(salida, fin);
     });
     var dias = Object.keys(porDia).map(Number).sort();
     return { dias: dias, clase: clase, huecos: huecos, enBloqueo: enBloqueo, entrada: dias.length ? hhmm(entrada) : '', salida: dias.length ? hhmm(salida) : '' };

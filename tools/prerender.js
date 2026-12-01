@@ -1,10 +1,15 @@
 // Pre-render de Galera: ejecuta las mismas vistas de app.js, sin navegador, y deja el HTML de cada pantalla.
 // Uso: node tools/prerender.js <carpeta del sitio armado> <salida.json> <ruta ...|@archivo con una ruta por línea>
+//      con --grupo=G antes de las rutas: carga solo los scripts de siempre y los del grupo G de MARCO.carga (--grupo= : ninguno)
+//      y dibuja solo las rutas cuya pantalla pide ese grupo (modsDe() === G). Lo usa probar.py para ver que cada pantalla
+//      se dibuja con lo que de verdad baja el navegador.
 // Salida: { "/biblioteca/": { main, pestanas, inferior, pieNav, tab, titulo }, ... }.
 // Sin dependencias. El DOM es un sustituto mínimo: las vistas son funciones que devuelven texto, así que casi no lo tocan.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const [raiz, salida, ...pedidas] = process.argv.slice(2);
+const argumentos = process.argv.slice(2), opGrupo = argumentos.find(x => x.startsWith('--grupo='));
+const grupo = opGrupo === undefined ? null : opGrupo.slice(8);
+const [raiz, salida, ...pedidas] = argumentos.filter(x => x !== opGrupo);
 if (!raiz || !salida) { console.error('uso: node tools/prerender.js <sitio> <salida.json> [ruta ...]'); process.exit(2); }
 
 class El {
@@ -50,7 +55,8 @@ const espera = async () => { do { await new Promise(r => setImmediate(r)); await
   const corre = s => vm.runInContext(fs.readFileSync(path.join(raiz, s), 'utf8'), ctx, { filename: s });
   for (const s of scripts.filter(s => s !== 'app.js')) corre(s);
   // Un script puede estar en más de un grupo (imprenta.js va con «Antes de imprimir» y con el editor): corre una sola vez.
-  for (const n of new Set([].concat(...Object.values(vm.runInContext('MARCO.carga', ctx))))) corre(n + '.js');
+  const carga = vm.runInContext('MARCO.carga', ctx);
+  for (const n of new Set(grupo === null ? [].concat(...Object.values(carga)) : (carga[grupo] || []))) corre(n + '.js');
   corre('app.js');
   await espera();
   const ev = c => vm.runInContext(c, ctx);
@@ -59,6 +65,7 @@ const espera = async () => { do { await new Promise(r => setImmediate(r)); await
   for (const r of rutas) {
     pon(r);
     await ev('prepararPrerender()'); await espera();
+    if (grupo !== null && ev('modsDe()') !== grupo) continue;
     ev('render()'); await espera(); ev('render()');
     fuera[r] = { main: elemento('main').innerHTML, pestanas: elemento('pestanas').innerHTML, inferior: elemento('inferior').innerHTML, pieNav: elemento('pie-nav').innerHTML, tab: ev('V.tab'), titulo: documento.title };
     if (!fuera[r].main || /class="cargando"|gl-vacio" role="(status|alert)"/.test(fuera[r].main)) { console.error('sin contenido: ' + r); process.exitCode = 1; }

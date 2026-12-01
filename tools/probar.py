@@ -619,6 +619,73 @@ class TestSitio(unittest.TestCase):
             h2 = re.search(r"^const HUELLA = '(\w+)';", (copia / "sw.js").read_text(encoding="utf-8"), re.M).group(1)
             self.assertNotEqual(h2, h1, "la huella no cambia si cambia un archivo del núcleo")
 
+    def test_nucleo_guarda_las_imagenes_que_piden_sus_guiones(self):
+        """5ea4a4b: app.js y compartir.js piden imágenes (/img/folio-*.svg) que no figuran en ningún HTML ni CSS, y el núcleo sin
+        conexión no las guardaba. Propiedad: toda ruta /img/… escrita en un guion del núcleo está en el núcleo."""
+        sw = (DIST / "sw.js").read_text(encoding="utf-8")
+        nuc = json.loads(re.search(r"^const NUCLEO = (\[.*\]);", sw, re.M).group(1))
+        guiones = [x for x in nuc if x.split("?")[0].endswith(".js")]
+        self.assertIn("/app.js", [g.split("?")[0] for g in guiones])
+        faltan, vistas = [], 0
+        for g in guiones:
+            texto = (DIST / g.split("?")[0].lstrip("/")).read_text(encoding="utf-8")
+            for ruta in sorted(set(re.findall(r"""['"`(](/img/[\w./-]+\.(?:svg|png|webp|jpe?g|avif|gif))""", texto))):
+                vistas += 1
+                if ruta not in nuc:
+                    faltan.append(f"{g.split('?')[0]} pide {ruta} y el núcleo no la guarda")
+        self.assertGreater(vistas, 0, "no encontré ninguna imagen en los guiones del núcleo: la prueba no prueba nada")
+        self.assertEqual(faltan, [])
+
+    def test_cada_pantalla_se_dibuja_con_lo_que_baja(self):
+        """v195: las pantallas salieron de app.js a scripts que se bajan recién al abrirlas (MARCO.carga). Propiedad: cada pantalla
+        con vista se dibuja igual con solo los scripts de siempre más los de su grupo (los que de verdad baja el navegador) que con
+        todos juntos, y ninguna queda sin grupo que la dibuje. Atrapa una función que se mudó a un módulo y otra pantalla todavía usa."""
+        import shutil, tempfile
+        if not shutil.which("node"):
+            self.skipTest("sin node")
+        rutas = []
+        for p in sorted(DIST.rglob("*.html")):
+            rel = p.relative_to(DIST).as_posix()
+            if rel.startswith(("pagefind/", "prueba/")) or "<body data-tab=" not in p.read_text(encoding="utf-8"):
+                continue
+            rutas.append("/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel))
+        self.assertGreater(len(rutas), 100, "pocas pantallas con vista")
+        marco = (DIST / "marco.js").read_text(encoding="utf-8")
+        carga = json.loads(marco[marco.index("{", marco.index("const MARCO")):marco.rindex("}") + 1])["carga"]
+        with tempfile.TemporaryDirectory() as tmp:
+            lista = Path(tmp) / "rutas.txt"
+            lista.write_text("\n".join(rutas), encoding="utf-8")
+            def dibujar(*grupo):
+                sal = Path(tmp) / f"pre{len(list(Path(tmp).glob('pre*')))}.json"
+                subprocess.run(["node", str(RAIZ / "tools" / "prerender.js"), str(DIST), str(sal), *grupo, "@" + str(lista)], capture_output=True, timeout=300)
+                return json.loads(sal.read_text(encoding="utf-8")) if sal.is_file() else {}
+            todo = dibujar()
+            self.assertEqual(len(todo), len(rutas), "el prerender con todos los scripts no dibujó todas las pantallas")
+            vistas, malas = {}, []
+            for g in [""] + sorted(carga):
+                for r, d in dibujar("--grupo=" + g).items():
+                    vistas[r] = g
+                    if d != todo[r]:
+                        malas.append(f"{r} (grupo «{g}»): se dibuja distinto que con todos los scripts")
+            malas += [f"{r}: ningún grupo la dibujó (¿tiró un error?)" for r in rutas if r not in vistas]
+        self.assertEqual(malas, [])
+
+    def test_mi_carrera_abre_la_carrera(self):
+        """v106: «Mi carrera» en el menú y el pie de las páginas estáticas abría el inicio. Propiedad: en toda página armada,
+        cada enlace cuyo texto es «Mi carrera» va a /carrera/."""
+        malos, vistos = [], 0
+        for rel in paginas():
+            if rel.startswith("prueba/") or rel == "libro/planificador-de-libros.html":
+                continue   # prototipo y descargable: no llevan el marco
+            html = (DIST / rel).read_text(encoding="utf-8", errors="replace")
+            for href, texto in re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', html, re.S):
+                if re.sub(r"<[^>]+>|\s+", " ", texto).strip().startswith("Mi carrera"):
+                    vistos += 1
+                    if href.split("#")[0] != "/carrera/":
+                        malos.append(f"{rel}: «Mi carrera» → {href}")
+        self.assertGreater(vistos, 50, "casi ninguna página trae «Mi carrera»: ¿cambió el menú?")
+        self.assertEqual(malos, [])
+
     def test_service_worker_y_manifest(self):
         sw = (DIST / "sw.js").read_text(encoding="utf-8")
         faltan = []

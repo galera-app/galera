@@ -52,12 +52,6 @@ NO_TOCAR = {
     "exportarCerrar": "descarga y cierra",
     "exportarIcs": "descarga un archivo",
     "aceptarTraspaso": "reemplaza los datos (lo cubre el recorrido 5)",
-    # Error conocido del sitio que el barrido encontró (se arregla aparte; al arreglarlo, sacar estas tres y correr --actualizar):
-    # en el comparador de escandallo, «Vaciar», «Quitar» y «＋ Título» dejan títulos vacíos y vComparador tira un TypeError
-    # (n2 → cmpPasos con un valor indefinido) que rompe el dibujo de la pantalla.
-    "vaciarCmp": "error conocido: el comparador se rompe con títulos vacíos",
-    "quitarCmp": "error conocido: el comparador se rompe con títulos vacíos",
-    "sumarCmp": "error conocido: el comparador se rompe con títulos vacíos",
 }
 
 TRACKER_JS = """

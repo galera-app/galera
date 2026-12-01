@@ -89,7 +89,8 @@ const Papel = (() => {
       porImpresion = imp.usadas; r.porCara = porImpresion;
     }
     r.porImpresion = porImpresion;
-    if (porImpresion <= 0) { r.noEntra = true; return r; }
+    // «Forzar» fija las páginas por pliego, pero si no entra ninguna doble página no hay nada que imprimir.
+    if (porImpresion <= 0 || imp.encajan === 0) { r.noEntra = true; return r; }
     r.porCompra = porImpresion * o.cortes;
     r.sobra = o.tipo === 'interior' && !(n(d.forzar) > 0) ? imp.encajan - imp.usadas : 0;
     r.desperdicio = 1 - imp.aprovecha;

@@ -686,7 +686,7 @@
   },
   {
    "id": "0916",
-   "nombre": "Informática para la Administración Editorial",
+   "nombre": "Informática Aplicada a la Administración Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -720,7 +720,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro de parcial (Informática para la Administración Editorial, 0916)",
+     "t": "Simulacro de parcial (Informática Aplicada a la Administración Editorial, 0916)",
      "clave": "Z",
      "min": 5,
      "preguntas": 0
@@ -737,7 +737,7 @@
   },
   {
    "id": "0917",
-   "nombre": "Informática para la Producción Editorial",
+   "nombre": "Informática Aplicada a la Producción Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -799,7 +799,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro integrador (Informática para la Producción Editorial, 0917)",
+     "t": "Simulacro integrador (Informática Aplicada a la Producción Editorial, 0917)",
      "clave": "Z",
      "min": 4,
      "preguntas": 0
