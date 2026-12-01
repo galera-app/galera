@@ -20,7 +20,9 @@
   }
   const sing = w => (w.length > 4 && /s$/.test(w)) ? w.slice(0, -1) : w;   // plural tosco: «mesas» ~ «mesa»
   const palabras = s => norm(s).split(' ').filter(Boolean);
-  const significativas = s => palabras(s).filter(w => w.length > 2 && !VACIAS.has(w)).map(sing);
+  // las formas de «rendir» («rendía», «rindo», «rendiste») y «hoy», «mañana», «aula» dicen qué se pregunta, no de qué materia
+  const significativas = s => palabras(s).filter(w => w.length > 2 && !VACIAS.has(w) && !/^(rend|rind|hoy$|manana$|aula)/.test(w)).map(sing);
+  const sumarDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const tiene = (q, re) => re.test(q);
   const fechaCorta = iso => { const [, m, d] = iso.split('-').map(Number); return d + ' de ' + MESES[m - 1]; };
   const diaSemana = iso => { const d = new Date(iso + 'T12:00:00Z'); return DIAS[d.getUTCDay() === 0 ? 7 : d.getUTCDay()]; };
@@ -69,12 +71,18 @@
       if (conPalabra.length) sel = conPalabra; else if (palq.size) sel = [];
     }
     const proximas = sel.filter(x => x.fecha >= hoy).sort((a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || '')));
+    const nq = norm(q), dia = /\bhoy\b/.test(nq) ? hoy : /\bmanana\b/.test(nq) ? sumarDias(hoy, 1) : '';   // «hoy» y «mañana» filtran por fecha
+    const delDia = dia ? proximas.filter(x => x.fecha === dia) : [];
+    const cuando = dia === hoy ? 'hoy' : 'mañana';
     const turno = (datos.mesas && datos.mesas[0]) || {};
     const links = turno.fuente ? [{ t: 'Planilla de la Facultad', url: turno.fuente }] : [];
     links.push({ t: 'Calendario con tus mesas', url: '/calendario/' });
     if (!sel.length) return { intencion: 'mesas', texto: materia ? 'No encuentro mesas cargadas de ' + materia.nombre + ' en este turno.' : 'Decime de qué materia querés ver las mesas.', filas: [], links, confianza: materia ? 0.5 : 0.3 };
     if (!proximas.length) return { intencion: 'mesas', texto: 'Las mesas cargadas de ' + (materia ? materia.nombre : 'esa materia') + ' ya pasaron. Cuando la Facultad publique el próximo turno, aparece solo.', filas: [], links, confianza: 0.6 };
-    const filas = proximas.slice(0, 6).map(x => cap(diaSemana(x.fecha)) + ' ' + fechaCorta(x.fecha) + ', ' + (x.hora || 's/h') + ' · ' + (x.llamado || '') + (x.aula ? ' · aula ' + x.aula : '') + (x.catedra ? ' · cát. ' + x.catedra : '') + (materia ? '' : ' · ' + x.nombre));
+    const lista = delDia.length ? delDia : proximas;
+    const filas = lista.slice(0, 6).map(x => cap(diaSemana(x.fecha)) + ' ' + fechaCorta(x.fecha) + ', ' + (x.hora || 's/h') + ' · ' + (x.llamado || '') + (x.aula ? ' · aula ' + x.aula : '') + (x.catedra ? ' · cát. ' + x.catedra : '') + (materia ? '' : ' · ' + x.nombre));
+    const de = materia ? ' de ' + materia.nombre : '';
+    if (dia) return { intencion: 'mesas', texto: delDia.length ? 'Mesas de ' + cuando + ' (' + fechaCorta(dia) + ')' + de + ':' : 'No encuentro mesas ' + cuando + de + '. Las próximas son:', filas, links, confianza: 0.9, aviso: datos.mesas[0] && datos.mesas[0].nota };
     return { intencion: 'mesas', texto: (materia ? 'Mesas de ' + materia.nombre + ' (' + (turno.nombre || 'próximo turno') + '):' : 'Mesas que encontré (' + (turno.nombre || '') + '):'), filas, links, confianza: 0.9, aviso: datos.mesas[0] && datos.mesas[0].nota };
   }
 
@@ -82,7 +90,13 @@
 
   function respHorarios(q, datos, materia) {
     const links = [{ t: 'Armá tus horarios sin superposiciones', url: '/horarios/' }];
-    if (!materia) return { intencion: 'horarios', texto: 'Decime de qué materia querés los horarios, por ejemplo «horarios de Corrección de Estilo».', filas: [], links, confianza: 0.3 };
+    if (!materia) {
+      // idiomas de Lenguas Modernas («horarios de francés»): se busca por las palabras del nombre del curso
+      const palq = new Set(significativas(q));
+      const com = ((datos.idiomas && datos.idiomas.comisiones) || []).filter(c => significativas(c.nombre).some(w => w.length > 3 && palq.has(w)));
+      if (com.length) return { intencion: 'horarios', texto: 'Cursos de idiomas que encontré (' + ((datos.idiomas && datos.idiomas.nombre) || '') + '):', filas: com.slice(0, 8).map(c => [c.nombre, bloquesTxt(c.bloques), c.docente, c.aula ? 'aula ' + c.aula : c.modalidad].filter(Boolean).join(' · ')), links, confianza: 0.85, aviso: datos.idiomas && datos.idiomas.nota };
+      return { intencion: 'horarios', texto: 'Decime de qué materia querés los horarios, por ejemplo «horarios de Corrección de Estilo».', filas: [], links, confianza: 0.3 };
+    }
     const com = ((datos.oferta && datos.oferta.comisiones) || []).filter(c => c.materia === materia.id)
       .concat(((datos.idiomas && datos.idiomas.comisiones) || []).filter(c => c.materia === materia.id));
     if (!com.length) return { intencion: 'horarios', texto: materia.nombre + ' no figura en la oferta cargada (' + ((datos.oferta && datos.oferta.nombre) || 'cuatrimestre actual') + '). ' + (materia.cuat ? 'Según el plan se dicta en: ' + materia.cuat.join(', ') + '.' : ''), filas: [], links, confianza: 0.6 };
@@ -208,8 +222,8 @@
     else if (A(/\b(instagram|insta|ig|redes|cuenta de|novedades de)\b/)) r = respInstagram(q, datos, materia);
     else if (A(/\b(feriado|feriados|fin de semana largo|puente|no laborable)\b/)) r = respFeriados(q, datos, hoy);
     else if (A(/\b(programa|programas|bibliografia|contenidos|regimen|promocion)\b/) && materia) r = respPrograma(q, datos, materia);
-    else if (A(/\b(mesa|mesas|final|finales|examen|examenes|rendir|rindo|rendis|llamado|llamados)\b/)) r = respMesas(q, datos, hoy, materia);
-    else if (A(/\b(horario|horarios|comision|comisiones|docente|docentes|profe|profesor|aula|aulas|quien da|quienes dan|a que hora|que dias|cursar|cursada|dicta|dictan)\b/) && materia) r = respHorarios(q, datos, materia);
+    else if (A(/\b(mesa|mesas|final|finales|examen|examenes|rend\w*|rind\w*|llamado|llamados)\b/)) r = respMesas(q, datos, hoy, materia);
+    else if (A(/\b(horario|horarios|comision|comisiones|docente|docentes|profe|profesor|aula|aulas|quien da|quienes dan|a que hora|que dias|cursar|cursada|dicta|dictan)\b/)) r = respHorarios(q, datos, materia);
     else if (A(/\b(inscripcion|inscripciones|inscribir|inscribo|suiga|siu|guarani|receso|cuatrimestre|empiezan las clases|comienzo|inicio)\b/)) r = respCalendario(q, datos, hoy);
 
     if (!r && materia) r = respMateria(q, datos, materia, hoy);   // nombró una materia y nada más: ficha corta
@@ -226,5 +240,16 @@
     return r;
   }
 
-  return { responder, buscarMateria, norm, contexto, respMesas, respHorarios, respFeriados, respCalendario };
+  // Baja los datos que el motor necesita, a partir de datos/indice.json. `json(nombre)` devuelve la promesa del archivo (la pone quien llama:
+  // fetch en el navegador, lectura de disco en las pruebas). Un archivo opcional que falla no tira todo: queda vacío.
+  async function cargarDatos(json) {
+    const ind = await json('indice.json');
+    const ultimo = a => (a && a[0]) ? json(a[0].archivo) : Promise.resolve(null);
+    const [edicion, calendario, oferta, mesas, idiomas, preguntas, glosario, cuentas] = await Promise.all([
+      ultimo(ind.carreras), ultimo(ind.calendarios), ultimo(ind.ofertas), ultimo(ind.mesas), ultimo(ind.idiomas),
+      json('preguntas.json'), json('glosario.json'), json('cuentas-ig.json').catch(() => ({ cuentas: [] }))]);
+    return { edicion, calendario, oferta, mesas: mesas ? [mesas] : [], idiomas, preguntas, glosario, cuentas };
+  }
+
+  return { responder, cargarDatos, buscarMateria, norm, contexto, respMesas, respHorarios, respFeriados, respCalendario };
 });

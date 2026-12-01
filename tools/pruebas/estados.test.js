@@ -55,7 +55,7 @@ for (const f of ARCHIVOS) {
     for (const id of validas) {
       assert.ok(Object.prototype.hasOwnProperty.call(n.materias, id), `se perdió la materia ${id}`);
       const nota = raw.materias[id].nota;
-      // Válida: escrita como la guarda la pantalla y entre 4 y 10 (v196: «10,5» o «3» se descartan al importar).
+      // Válida: escrita como la guarda la pantalla y entre 4 y 10 (v198: «10,5» o «3» se descartan al importar).
       if (typeof nota === 'string' && /^\d{1,2}(,\d{1,2})?$/.test(nota) && +nota.replace(',', '.') >= 4 && +nota.replace(',', '.') <= 10) assert.equal(n.materias[id].nota, nota, `nota de ${id}`);
       const e = raw.materias[id].estado;
       if (['pendiente', 'cursando', 'regular', 'aprobada'].includes(e)) assert.equal(n.materias[id].estado, e, `estado de ${id}`);

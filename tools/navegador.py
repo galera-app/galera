@@ -216,7 +216,7 @@ def esperado_de(entrada, extra):
             if m.get("estado") in ESTADOS_VALIDOS:
                 e["estado"] = m["estado"]
             nota = m.get("nota")
-            # Válida: escrita como la guarda la pantalla y entre 4 y 10 (v196: «10,5» se descarta al importar).
+            # Válida: escrita como la guarda la pantalla y entre 4 y 10 (v198: «10,5» se descarta al importar).
             if isinstance(nota, str) and RE_NOTA.match(nota) and 4 <= float(nota.replace(",", ".")) <= 10:
                 e["nota"] = nota
             esp[id_] = e
