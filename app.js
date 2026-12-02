@@ -1571,6 +1571,9 @@ const FORMATO_DESC = {
 const HINT_CUADERNILLO = 'Imprimí doble faz, borde corto; doblá al medio.';
 const URL_DESC = 'https://descargas.galera.com.ar/';
 function cargarDescargas(materia) {
+  // gracias.js (lo de después de descargar) se baja ya, con el bloque de descargas a la vista: si se pidiera recién con el clic, Safari
+  // cancela el pedido al empezar la descarga y la invitación no sale.
+  if (typeof PRERENDER === 'undefined') cargarGrupo('gracias').catch(() => { });
   D.descargas = D.descargas || Object.create(null);
   if (materia in D.descargas) return D.descargas[materia];
   if (!RE_ID.test(materia || '') || cargarDescargas['p' + materia]) return null;
@@ -1591,7 +1594,7 @@ function detalleDesc(fmt, f) {
   return [pesoTxt(f.bytes), p].filter(Boolean).join(' · ');
 }
 function elegirDescarga(fmt) { if (ORDEN_DESC.indexOf(fmt) < 0) return; E.descarga = fmt; guardar(true); }
-function descargo(fmt, item, alcance) { elegirDescarga(fmt); medir('descarga', { formato: fmt, item_id: item, alcance }); cargarGrupo('gracias').then(() => graciasDescarga(item, alcance), () => { }); }  // gracias.js: se baja recién al primer clic
+function descargo(fmt, item, alcance) { elegirDescarga(fmt); medir('descarga', { formato: fmt, item_id: item, alcance }); cargarGrupo('gracias').then(() => graciasDescarga(item, alcance), () => { }); }  // gracias.js ya se pidió en cargarDescargas
 const enlaceDesc = (M, ap, fmt, item, alcance, clases, interior) => `<a class="${clases}" href="${esc(urlDesc(M, ap.archivos[fmt]))}" download rel="noopener" data-clic="descargo" data-clic-a="[${arg(fmt)},${arg(item)},${arg(alcance)}]">${interior}</a>`;
 function descargaApunte(materia, apunte) {
   const M = cargarDescargas(materia), ap = M && M.apuntes.find(x => x.id === apunte);

@@ -372,6 +372,7 @@ def r6b_despues_de_descargar(ses, fallas):
         ir(page, ses, ruta)
         N.esperar_h1(page, fallas)
         page.wait_for_selector("#desc-apunte .gl-btn", timeout=10000)
+        page.wait_for_function("typeof graciasDescarga === 'function'", timeout=10000)   # app.js lo pide con el bloque a la vista
         page.locator("#desc-apunte .gl-btn").first.click()
         page.wait_for_selector(".gl-desc-gracias", timeout=5000)
         page.locator(".gl-desc-gracias [data-clic=mandarDescarga]").click()
