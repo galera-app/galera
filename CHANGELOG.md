@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v200 · 2026-12-02
+- Preguntas frecuentes: 26 pasan de «sin responder» a su tema en `datos/preguntas.json` (Empezar, Inscripción y horarios, Idiomas, Finales, SUIGA, Tesina y título, Resúmenes, Contacto y sedes, Eventos y trabajo), con las respuestas del Departamento de Alumnos de la Facultad; sin firma. Cuatro se completaron con la web: la Cuenta UBA para el wifi (`wifi.uba.ar`), el curso de género de la UBA (Res. CS 1995/2019, Campus Claves Académica), las becas de la Facultad (`seube.filo.uba.ar`) y los enlaces de Cambridge (First) y ETS (TOEFL) para homologar un idioma. Dos se acotaron: «¿Cuánto dura la regularidad de una materia?» (4 años; la prórroga queda aparte) y «¿Hay que hacer algo después de aprobar un final?» (sin el plazo de la nota). Quedan 9 sin responder, dos nuevas: cómo se pide una prórroga de la regularidad y cuándo aparece la nota de un final en SUIGA. Novedad v200 en borrador (voz de Fidel).
+
 ## v199 · 2026-12-01
 - Título del ejemplar en historia, casi justificado. `cvPartirParejo()` en `compartir.js` reparte «Aprobé» y el nombre de la materia en líneas parejas (mismo número de líneas que el corte voraz o una más, la de menor hueco, sin palabras sueltas), y `cvEjemplar()` prueba los cuerpos de grande a chico y toma el mayor cuya línea más corta llena al menos el 72 % del ancho (si ninguno llega, el mayor a menos de 8 puntos del mejor llenado). El piso baja de 60 a 50 px en historia (de 54 a 46 en post), así ninguna materia larga se corta con «…». Revisadas las 23 materias y 13 opciones del plan y los 9 pigmentos. Novedad v199.
 

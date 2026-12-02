@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28",
+ "actualizado": "2026-12-02",
  "temas": [
   {
    "id": "empezar",
@@ -82,6 +82,18 @@
       "no entiendo las siglas del grupo"
      ],
      "respuesta": "Cada materia figura con su sigla en [Mi carrera](/carrera/) y en la [Guía del ingresante](/ingresantes/): por ejemplo, IAE es Introducción a la Actividad Editorial, AEE es Administración de la Empresa Editorial, FPI es Fundamentos de la Producción de Impresos y EE es Edición Editorial (EEM es Edición Electrónica y Multimedia). Si lo que no entendés es un término del oficio, el [Glosario](/glosario/) junta los de cada materia, con buscador."
+    },
+    {
+     "id": "ventanilla-alumnos",
+     "pregunta": "¿Dónde queda la ventanilla de Alumnos (o de Admisión) y en qué horario atiende?",
+     "variantes": [
+      "dónde está Alumnos",
+      "horario de Admisión",
+      "mesa de Alumnos",
+      "mail de Admisión y Alumnos",
+      "a qué hora atiende Alumnos"
+     ],
+     "respuesta": "Según el Departamento de Alumnos, atiende en el primer piso, de 10 a 18 h. También se puede escribir a admisionalumnos@filo.uba.ar. Los trámites en línea y sus enlaces están en [Links útiles](/links/)."
     }
    ]
   },
@@ -250,6 +262,29 @@
       "calendario académico"
      ],
      "respuesta": "En [Calendario](/calendario/): el calendario académico de la Facultad, con los períodos de cursada, las inscripciones, las renuncias a inscripciones y a la regularidad, los turnos de examen y los feriados nacionales, más tus propias fechas. El calendario sale de la Secretaría de Asuntos Académicos y los feriados, de argentina.gob.ar."
+    },
+    {
+     "id": "sin-cupo-practico",
+     "pregunta": "¿Qué opciones hay si me quedo sin cupo en un práctico?",
+     "variantes": [
+      "no hay lugar en el práctico",
+      "me quedé sin comisión",
+      "comisión llena",
+      "cupo agotado en el práctico",
+      "cambiar de comisión"
+     ],
+     "respuesta": "Hay que acercarse a hablar con el docente del práctico para ver si es posible sumarse a la comisión que querés. Qué comisiones y horarios hay lo ves en [Horarios](/horarios/)."
+    },
+    {
+     "id": "constancia-horarios",
+     "pregunta": "¿Cómo pido una constancia de horarios para el trabajo, o la firma de un docente por superposición?",
+     "variantes": [
+      "constancia de horarios para el trabajo",
+      "certificado de horarios de cursada",
+      "firma del docente por superposición",
+      "superposición horaria autorizada"
+     ],
+     "respuesta": "Según Alumnos, hay que hablar con el docente de la cátedra. Los horarios y las aulas de cada comisión están en [Horarios](/horarios/)."
     }
    ]
   },
@@ -319,6 +354,40 @@
       "el laboratorio cuenta como nivel"
      ],
      "respuesta": "No: según Galera, el Laboratorio de Idiomas ofrece cursos y talleres de extensión, que no son los niveles que pide el plan. Los niveles de la carrera son los cursos de lectocomprensión del Departamento de Lenguas Modernas. Los dos están enlazados en [Links útiles](/links/)."
+    },
+    {
+     "id": "idiomas-libres-material",
+     "pregunta": "¿Dónde consigo modelos de examen y material para rendir un idioma libre?",
+     "variantes": [
+      "modelo de examen de idioma libre",
+      "material para rendir inglés libre",
+      "cómo estudio el idioma libre",
+      "bibliografía del examen libre de idiomas"
+     ],
+     "respuesta": "Con el programa del idioma: ahí figura el material para rendir libre. El Departamento de Lenguas Modernas publica los programas y los cursos en su [sitio](https://lenguasmodernas.filo.uba.ar/), y las fechas de los libres están en [Calendario](/calendario/)."
+    },
+    {
+     "id": "idiomas-superior-medio",
+     "pregunta": "¿Aprobar el nivel superior de un idioma da por aprobado el medio?",
+     "variantes": [
+      "nivel superior aprueba el medio",
+      "saltear un nivel de idioma",
+      "rendir el nivel 3 sin el 2",
+      "idioma superior vale por el medio"
+     ],
+     "respuesta": "No. Aprobar el nivel superior de un idioma no da por aprobado el medio, según el Departamento de Alumnos: cada nivel se aprueba por separado. Cuántos niveles pide el plan está en «¿Cuántos idiomas y niveles necesito?»."
+    },
+    {
+     "id": "homologar-idiomas",
+     "pregunta": "¿Se puede homologar un idioma estudiado en otro lugar? ¿Cómo?",
+     "variantes": [
+      "reconocer un idioma estudiado afuera",
+      "certificado First para la facultad",
+      "TOEFL sirve en Filo",
+      "equivalencia de idioma",
+      "certificado de inglés internacional"
+     ],
+     "respuesta": "Sí. Según Alumnos, en general se homologa con un certificado internacional, como el First (Cambridge) o el TOEFL. Para el First, [Cambridge English](https://www.cambridgeenglish.org/find-a-centre/) indica dónde rendirlo; para el TOEFL, [ETS](https://www.ets.org/toefl.html). No es un dato oficial de Lenguas Modernas: antes de pagar un examen, confirmá con el [Departamento](https://lenguasmodernas.filo.uba.ar/) qué certificado y qué puntaje aceptan."
     }
    ]
   },
@@ -388,6 +457,64 @@
       "cuándo hacer el seminario"
      ],
      "respuesta": "Si ingresaste desde 2022, el seminario de grado tiene que ser un seminario PST. Se elige entre los que dicta el Departamento u otros de la Facultad o de la UBA (con autorización), y conviene no hacerlo en el primer cuatrimestre, porque rinde más con algunas materias encima. Los seminarios del cuatrimestre aparecen en [Horarios](/horarios/), en «Seminarios y PST», y sus programas, en la ficha de [Mi carrera](/carrera/)."
+    },
+    {
+     "id": "inscripcion-tres-llamados",
+     "pregunta": "¿Una inscripción a final vale para los tres llamados del turno?",
+     "variantes": [
+      "una inscripción para los tres llamados",
+      "cuántos llamados cubre la inscripción",
+      "me anoto una vez o por cada llamado",
+      "inscripción al turno de examen"
+     ],
+     "respuesta": "No. Según Alumnos, la inscripción a un final vale para un solo llamado del turno, no para los tres. Cómo se anota cada turno está en «¿Cómo me inscribo a un final?», y las fechas, en [Calendario](/calendario/)."
+    },
+    {
+     "id": "vigencia-cursada",
+     "pregunta": "¿Cuánto dura la regularidad de una materia?",
+     "variantes": [
+      "cuánto dura la regularidad",
+      "vence la cursada",
+      "regular por cuántos años",
+      "cuántos años vale la regularidad",
+      "perdí la regularidad"
+     ],
+     "respuesta": "Cuatro años, según el Departamento de Alumnos. Cómo se pide una prórroga está entre las [preguntas que todavía no tienen respuesta](/preguntas/?ver=sin-responder)."
+    },
+    {
+     "id": "programa-remanente",
+     "pregunta": "¿Con qué programa se rinde un final si cursé con un programa anterior?",
+     "variantes": [
+      "rendir con un programa viejo",
+      "programa de la cursada o el actual",
+      "cambió el programa y cursé antes",
+      "qué programa me toman en el final",
+      "programa vigente al cursar"
+     ],
+     "respuesta": "Con el programa que estaba vigente el año en que cursaste, según el Departamento de Alumnos. En [Mi carrera](/carrera/) cada materia enlaza al programa."
+    },
+    {
+     "id": "libre-modalidad-materias",
+     "pregunta": "¿Cómo es el examen libre en cada materia: escrito, oral o con un trabajo previo?",
+     "variantes": [
+      "examen libre escrito u oral",
+      "cómo se rinde libre cada materia",
+      "libre con trabajo previo",
+      "libre en Edición cómo es el examen"
+     ],
+     "respuesta": "Depende de la cátedra. Según Alumnos, en general es un examen escrito y después uno oral. Antes de anotarte, consultá a la cátedra qué pide, y mirá el programa vigente de la materia en [Mi carrera](/carrera/)."
+    },
+    {
+     "id": "despues-de-aprobar",
+     "pregunta": "¿Hay que hacer algo después de aprobar un final?",
+     "variantes": [
+      "qué hago después de rendir",
+      "comprobante de final aprobado",
+      "verificar la nota en SUIGA",
+      "constancia de examen aprobado",
+      "no figura mi final aprobado"
+     ],
+     "respuesta": "Sí: revisá que la nota esté cargada en SUIGA y pedí el comprobante de final aprobado. Cuánto tarda en aparecer la nota está entre las [preguntas sin responder](/preguntas/?ver=sin-responder)."
     }
    ]
   },
@@ -420,6 +547,39 @@
       "certificado de examen"
      ],
      "respuesta": "Galera no explica cada trámite, pero enlaza a donde se hacen. La Guía de trámites de FEI Edición, un paso a paso de los trámites de la Facultad y del CBC armado por estudiantes, hoy no está en línea. La Dirección Técnica de Estudiantes se ocupa de certificados, equivalencias, pases y título; los trámites en línea van por TAD-UBA, y el Portal de pagos sirve para pagar trámites como la legalización del título secundario. Todo está junto en [Links útiles](/links/), y los certificados también se piden en SUIGA."
+    },
+    {
+     "id": "usuario-suiga-demora",
+     "pregunta": "¿Cuánto tarda en activarse el usuario de SUIGA después de mandar la documentación?",
+     "variantes": [
+      "cuánto tarda el usuario de SUIGA",
+      "activar SUIGA",
+      "todavía no me funciona el usuario",
+      "espera para entrar a SUIGA"
+     ],
+     "respuesta": "Entre 24 y 48 horas después de mandar la documentación, según el Departamento de Alumnos. Con qué usuario se entra la primera vez está en «¿Con qué usuario entro a SUIGA y al campus?»."
+    },
+    {
+     "id": "claves-matriculacion",
+     "pregunta": "¿Dónde y cuándo se publican las claves de matriculación del campus de cada materia?",
+     "variantes": [
+      "clave de matriculación del campus",
+      "cuándo me dan la clave del aula",
+      "clave para matricularme en la materia",
+      "grupo de WhatsApp de la materia"
+     ],
+     "respuesta": "Las avisa cada cátedra unos días antes de empezar las clases, según el Departamento de Alumnos, por lo general en los grupos de WhatsApp (en algunas llega por mail)."
+    },
+    {
+     "id": "materias-campus",
+     "pregunta": "¿Cómo encuentro las materias de Edición en el campus?",
+     "variantes": [
+      "dónde está mi materia en el campus",
+      "aula virtual de Edición",
+      "encontrar la materia en el campus",
+      "campus de la carrera de Edición"
+     ],
+     "respuesta": "En el campus, entrá al ítem «Carrera de Edición» y de ahí a «Materias». El acceso está en [Links útiles](/links/)."
     }
    ]
   },
@@ -465,6 +625,40 @@
       "qué necesito para recibirme"
      ],
      "respuesta": "Con todo aprobado (CBC, materias, idiomas y la pasantía o tesina) se pide por TAD-UBA. Primero se paga el arancel y después se adjuntan el DNI, el título secundario legalizado por la UBA, el formulario de organización del plan de Edición y el comprobante de pago. Las equivalencias y los reconocimientos de idioma tienen que figurar antes en tu historia académica. El trámite está en [Links útiles](/links/), en «Para recibirte»."
+    },
+    {
+     "id": "subsanar-pretramite",
+     "pregunta": "¿Qué hago si me piden «subsanar» el pretrámite del título?",
+     "variantes": [
+      "me piden subsanar el trámite",
+      "subsanación del título",
+      "corregir el pretrámite en TAD",
+      "observaciones del pretrámite"
+     ],
+     "respuesta": "La subsanación vuelve con indicaciones de qué corregir. Hay que corregir el documento y volver a subir el archivo; el paso a paso está en el instructivo de TAD, que se enlaza desde [Links útiles](/links/). Cuándo y cómo se inicia el pretrámite está en «¿Cuándo y cómo se inicia el pretrámite del título?»."
+    },
+    {
+     "id": "libre-deuda-demora",
+     "pregunta": "¿Cuánto tarda la respuesta del libre deuda?",
+     "variantes": [
+      "cuánto tarda el libre deuda",
+      "demora del libre deuda de biblioteca",
+      "respuesta del libre deuda",
+      "espera para el libre deuda"
+     ],
+     "respuesta": "Desde algunos días hasta 15 días, según el Departamento de Alumnos."
+    },
+    {
+     "id": "genero-ley-micaela",
+     "pregunta": "¿El curso de género que piden para el título equivale a la capacitación de la ley Micaela?",
+     "variantes": [
+      "curso de género obligatorio",
+      "capacitación Ley Micaela para el título",
+      "curso de género de la UBA",
+      "Campus Claves Académica",
+      "cómo hago el curso de género"
+     ],
+     "respuesta": "No equivale: según Alumnos, el curso que piden es el curso de género de la UBA, que es virtual. Se cursa de forma asincrónica en el Campus Claves Académica, en el marco de la Resolución CS 1995/2019 de la UBA (vinculada a la Ley Micaela); en el campus se encuentra buscando «Res. CS 1995». Las consultas van a cursogenero@uba.ar. Las claves de matriculación cambian: usá la de este año."
     }
    ]
   },
@@ -536,6 +730,42 @@
       "dónde encuentro imprentas"
      ],
      "respuesta": "En el [Directorio](/directorio/) podés filtrar por «imprenta» (también hay editoriales, distribuidoras, librerías y papel) y por provincia o sitio web, con la fuente de cada ficha. Para estimar costos, el [Escandallo](/simuladores/escandallo.html) calcula el costo por ejemplar y tiene un modo de impresión por demanda, donde se presupuesta cada ejemplar."
+    },
+    {
+     "id": "becas-estudiantes",
+     "pregunta": "¿Qué becas hay para estudiantes (de apuntes u otras) y cómo se piden?",
+     "variantes": [
+      "becas de fotocopias",
+      "beca de apuntes del CEFyL",
+      "cómo pedir una beca",
+      "becas de la Facultad",
+      "beca del 50 o el 75"
+     ],
+     "respuesta": "El Centro de Estudiantes (CEFyL) propone becas del 50 % o del 75 % para fotocopias en la Facultad. Las becas de la Facultad, con sus requisitos, se publican en [seube.filo.uba.ar](https://seube.filo.uba.ar/becas-0). Cómo pedir las del CEFyL, consultalo en el Centro de Estudiantes."
+    },
+    {
+     "id": "feria-apuntes",
+     "pregunta": "¿Hay feria de apuntes o algún lugar para dejar apuntes que ya no uso?",
+     "variantes": [
+      "feria del FEI",
+      "dónde vendo mis apuntes",
+      "dejar apuntes usados",
+      "apuntes de segunda mano",
+      "FEI apuntes"
+     ],
+     "respuesta": "Sí: el FEI organiza ferias de apuntes al principio de cada cuatrimestre. Se pueden dejar ahí, o escribirle a alguien de la agrupación."
+    },
+    {
+     "id": "imprenta-en-el-dia",
+     "pregunta": "¿Qué imprenta cerca de la facultad imprime en el día y cuánto cobra?",
+     "variantes": [
+      "dónde fotocopio cerca de Puan",
+      "imprenta cerca de la facultad",
+      "imprimir el mismo día",
+      "fotocopiadora del centro de estudiantes",
+      "SIM Bonifacio"
+     ],
+     "respuesta": "Hay opciones a precios accesibles: la imprenta SIM, sobre Bonifacio, y otra enfrente de la Facultad, por Puan. Según Alumnos, se recomienda la del Centro de Estudiantes, en el primer piso. Los precios cambian: preguntalos en cada lugar. Para tiradas de libros hay otra guía: «¿Dónde imprimo un libro o una tirada corta?»."
     }
    ]
   },
@@ -580,6 +810,42 @@
       "laboratorio de informática"
      ],
      "respuesta": "Sí. En Bonifacio hay un par de computadoras en la sala de descanso, al lado del cafetín. En el edificio viejo hay un laboratorio de computación en el primer piso, pero se usa para dar clases. Esta respuesta la mandó una persona de la comunidad: antes de contar con una compu, confirmalo en la facultad. Gracias a quien la mandó."
+    },
+    {
+     "id": "wifi-facultad",
+     "pregunta": "¿Cómo me conecto al wifi de la facultad?",
+     "variantes": [
+      "wifi en Filo",
+      "red UBA-WIFI",
+      "cuenta UBA",
+      "mail @uba del CBC",
+      "no puedo conectarme a internet en la facultad"
+     ],
+     "respuesta": "Con la Cuenta UBA, vinculada al mail @uba que reciben todos los estudiantes al ingresar al CBC. La cuenta se crea en [wifi.uba.ar](https://wifi.uba.ar/) y, recién creada, tarda cerca de una hora en funcionar en la red UBA-WIFI-PORTAL. Si cambió el procedimiento, vale lo que diga la UBA."
+    },
+    {
+     "id": "servicios-sede",
+     "pregunta": "¿Dónde cargo la SUBE, caliento comida o imprimo cerca de la sede?",
+     "variantes": [
+      "cargar la SUBE cerca de Puan",
+      "dónde almorzar en la facultad",
+      "comedor universitario",
+      "subte cerca de la facultad",
+      "microondas en la facultad"
+     ],
+     "respuesta": "SUBE: en la estación Puan (Línea A) o en Emilio Mitre (Línea E). Comida: el comedor universitario está en el subsuelo de Bonifacio. Para imprimir, mirá «¿Qué imprenta cerca de la facultad imprime en el día?»."
+    },
+    {
+     "id": "objetos-perdidos",
+     "pregunta": "¿Dónde se reclaman los objetos perdidos?",
+     "variantes": [
+      "perdí algo en la facultad",
+      "dónde reclamo un objeto perdido",
+      "mesa de entradas",
+      "olvidé mi mochila en Puan",
+      "objeto encontrado en la facultad"
+     ],
+     "respuesta": "En la Mesa de Entradas, en planta baja."
     }
    ]
   },
@@ -612,6 +878,42 @@
       "freelance en edición"
      ],
      "respuesta": "El [tarifario](/simuladores/tarifario.html) enlaza a los valores de referencia que publican asociaciones y colegios para traducción, corrección, diseño e ilustración. Hay además [contratos modelo](/simuladores/contratos.html), [fichas de leyes del libro y del autor](/simuladores/leyes.html), el [Directorio](/directorio/) de editoriales y [Eventos](/eventos/)."
+    },
+    {
+     "id": "inscripcion-jornadas",
+     "pregunta": "¿Cómo me inscribo como estudiante a las Jornadas Profesionales, la FILBA o la FED?",
+     "variantes": [
+      "inscripción a las Jornadas Profesionales",
+      "FILBA para estudiantes",
+      "inscribirme a la FED",
+      "jornadas de la Fundación El Libro",
+      "entradas para estudiantes a la feria"
+     ],
+     "respuesta": "Por los enlaces que propone cada año la Fundación El Libro; cambian de una edición a otra. Las fechas y los sitios de cada evento están en [Eventos](/eventos/)."
+    },
+    {
+     "id": "grabaciones-charlas",
+     "pregunta": "¿Quedan grabadas las charlas y los teóricos? ¿Dónde se ven?",
+     "variantes": [
+      "quedan grabados los teóricos",
+      "ver un teórico que me perdí",
+      "grabación de charlas",
+      "video de la clase",
+      "dónde veo las clases grabadas"
+     ],
+     "respuesta": "Depende: hay que consultarlo con la cátedra, o en los grupos del FEI."
+    },
+    {
+     "id": "adscripciones-trabajo",
+     "pregunta": "¿Cómo funcionan las adscripciones? ¿Hay bolsa de trabajo de la carrera?",
+     "variantes": [
+      "qué es una adscripción",
+      "adscribir a una cátedra",
+      "bolsa de trabajo de Edición",
+      "búsquedas laborales",
+      "grupo de trabajo de la carrera"
+     ],
+     "respuesta": "Las adscripciones son ad honorem y las convocan las cátedras. Existe un grupo de WhatsApp de la carrera que se llama «Búsquedas Laborales». Para trabajo, mirá también «¿Qué ofrece Galera para quien trabaja o busca trabajo en edición?»."
     }
    ]
   },
@@ -672,11 +974,6 @@
    "pregunta": "¿Cómo se legaliza el título secundario para la inscripción? ¿Qué copia piden y se hace por TAD?"
   },
   {
-   "id": "ventanilla-alumnos",
-   "tema": "empezar",
-   "pregunta": "¿Dónde queda la ventanilla de Alumnos (o de Admisión) y en qué horario atiende?"
-  },
-  {
    "id": "pase-de-carrera",
    "tema": "empezar",
    "pregunta": "¿Cómo es el pase a Edición desde otra carrera y qué pasa si no está listo cuando abre la inscripción?"
@@ -687,29 +984,9 @@
    "pregunta": "¿Cómo se pide cursar Edición y Letras en simultáneo?"
   },
   {
-   "id": "usuario-suiga-demora",
-   "tema": "sistemas",
-   "pregunta": "¿Cuánto tarda en activarse el usuario de SUIGA después de mandar la documentación?"
-  },
-  {
-   "id": "claves-matriculacion",
-   "tema": "sistemas",
-   "pregunta": "¿Dónde y cuándo se publican las claves de matriculación del campus de cada materia?"
-  },
-  {
-   "id": "materias-campus",
-   "tema": "sistemas",
-   "pregunta": "¿Cómo encuentro las materias de Edición en el campus?"
-  },
-  {
    "id": "uba-xxi-problemas",
    "tema": "sistemas",
    "pregunta": "¿Qué hago si tengo problemas con la inscripción a UBA XXI o no me llega el correo del trámite?"
-  },
-  {
-   "id": "sin-cupo-practico",
-   "tema": "inscripcion-horarios",
-   "pregunta": "¿Qué opciones hay si me quedo sin cupo en un práctico?"
   },
   {
    "id": "seminarios-verano",
@@ -717,114 +994,19 @@
    "pregunta": "¿Cómo funcionan los seminarios de verano: cuándo arrancan y cuánto cupo tienen?"
   },
   {
-   "id": "constancia-horarios",
-   "tema": "inscripcion-horarios",
-   "pregunta": "¿Cómo pido una constancia de horarios para el trabajo, o la firma de un docente por superposición?"
-  },
-  {
-   "id": "inscripcion-tres-llamados",
-   "tema": "finales",
-   "pregunta": "¿Una inscripción a final vale para los tres llamados del turno?"
-  },
-  {
-   "id": "vigencia-cursada",
-   "tema": "finales",
-   "pregunta": "¿Cuánto dura la regularidad de una materia y cómo se pide una prórroga?"
-  },
-  {
-   "id": "programa-remanente",
-   "tema": "finales",
-   "pregunta": "¿Con qué programa se rinde un final si cursé con un programa anterior?"
-  },
-  {
-   "id": "libre-modalidad-materias",
-   "tema": "finales",
-   "pregunta": "¿Cómo es el examen libre en cada materia: escrito, oral o con un trabajo previo?"
-  },
-  {
-   "id": "despues-de-aprobar",
-   "tema": "finales",
-   "pregunta": "¿Hay que hacer algo después de aprobar un final? ¿Cuándo aparece la nota?"
-  },
-  {
-   "id": "idiomas-libres-material",
-   "tema": "idiomas",
-   "pregunta": "¿Dónde consigo modelos de examen y material para rendir un idioma libre?"
-  },
-  {
-   "id": "idiomas-superior-medio",
-   "tema": "idiomas",
-   "pregunta": "¿Aprobar el nivel superior de un idioma da por aprobado el medio?"
-  },
-  {
-   "id": "homologar-idiomas",
-   "tema": "idiomas",
-   "pregunta": "¿Se puede homologar un idioma estudiado en otro lugar? ¿Cómo?"
-  },
-  {
-   "id": "subsanar-pretramite",
-   "tema": "titulo",
-   "pregunta": "¿Qué hago si me piden «subsanar» el pretrámite del título?"
-  },
-  {
-   "id": "libre-deuda-demora",
-   "tema": "titulo",
-   "pregunta": "¿Cuánto tarda la respuesta del libre deuda?"
-  },
-  {
-   "id": "genero-ley-micaela",
-   "tema": "titulo",
-   "pregunta": "¿El curso de género que piden para el título equivale a la capacitación de la ley Micaela?"
-  },
-  {
    "id": "encuesta-titulo",
    "tema": "titulo",
    "pregunta": "¿El mail de la encuesta para el título es oficial?"
   },
   {
-   "id": "becas-estudiantes",
-   "tema": "estudiar",
-   "pregunta": "¿Qué becas hay para estudiantes (de apuntes u otras) y cómo se piden?"
+   "id": "prorroga-regularidad",
+   "tema": "finales",
+   "pregunta": "¿Cómo se pide una prórroga de la regularidad de una materia?"
   },
   {
-   "id": "feria-apuntes",
-   "tema": "estudiar",
-   "pregunta": "¿Hay feria de apuntes o algún lugar para dejar apuntes que ya no uso?"
-  },
-  {
-   "id": "imprenta-en-el-dia",
-   "tema": "estudiar",
-   "pregunta": "¿Qué imprenta cerca de la facultad imprime en el día y cuánto cobra?"
-  },
-  {
-   "id": "wifi-facultad",
-   "tema": "contacto-sedes",
-   "pregunta": "¿Cómo me conecto al wifi de la facultad?"
-  },
-  {
-   "id": "servicios-sede",
-   "tema": "contacto-sedes",
-   "pregunta": "¿Dónde cargo la SUBE, caliento comida o imprimo cerca de la sede?"
-  },
-  {
-   "id": "objetos-perdidos",
-   "tema": "contacto-sedes",
-   "pregunta": "¿Dónde se reclaman los objetos perdidos?"
-  },
-  {
-   "id": "inscripcion-jornadas",
-   "tema": "eventos-trabajo",
-   "pregunta": "¿Cómo me inscribo como estudiante a las Jornadas Profesionales, la FILBA o la FED?"
-  },
-  {
-   "id": "grabaciones-charlas",
-   "tema": "eventos-trabajo",
-   "pregunta": "¿Quedan grabadas las charlas y los teóricos? ¿Dónde se ven?"
-  },
-  {
-   "id": "adscripciones-trabajo",
-   "tema": "eventos-trabajo",
-   "pregunta": "¿Cómo funcionan las adscripciones? ¿Hay bolsa de trabajo de la carrera?"
+   "id": "nota-final-demora",
+   "tema": "finales",
+   "pregunta": "¿Cuándo aparece en SUIGA la nota de un final aprobado?"
   }
  ]
 }
