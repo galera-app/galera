@@ -19,12 +19,13 @@ El trinquete se evalúa solo en Chromium (el barrido corre solo ahí); WebKit co
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import navegador as N  # noqa: E402  (se reusa: servir, preparar_contexto, observar, IPHONE, ESTADO_EJEMPLO, comparar_estado…)
@@ -358,6 +359,37 @@ def r6_compartir(ses, fallas):
             ctx.close()
 
 
+def r6b_despues_de_descargar(ses, fallas):
+    """v201: al descargar un apunte aparece la invitación (gracias.js, que se baja con el clic), y sus dos botones andan.
+    La descarga y los sitios de afuera no se piden de verdad: la descarga vuelve como adjunto y WhatsApp y Cafecito se cortan."""
+    ctx = ses.contexto(None, extra_init=("window.__abiertos = []; window.open = u => { window.__abiertos.push(String(u)); return null; };",))
+    ctx.route("https://descargas.galera.com.ar/**", lambda r: r.fulfill(status=200, headers={"content-type": "application/pdf", "content-disposition": "attachment"}, body="%PDF"))
+    ctx.route(re.compile(r"https://(wa\.me|cafecito\.app)/"), lambda r: r.abort())
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ruta = N.apunte_de_r(Path(ses.dist))
+        ir(page, ses, ruta)
+        N.esperar_h1(page, fallas)
+        page.wait_for_selector("#desc-apunte .gl-btn", timeout=10000)
+        page.locator("#desc-apunte .gl-btn").first.click()
+        page.wait_for_selector(".gl-desc-gracias", timeout=5000)
+        page.locator(".gl-desc-gracias [data-clic=mandarDescarga]").click()
+        abiertos = page.evaluate("window.__abiertos")
+        if len(abiertos) != 1 or not abiertos[0].startswith("https://wa.me/?text=") or ruta not in unquote(abiertos[0]):
+            fallas.append(f"«Mandar por WhatsApp» abrió {abiertos!r}; debía abrir una vez wa.me con el link a {ruta}")
+        with ctx.expect_page(timeout=5000) as nueva:
+            page.locator(".gl-desc-gracias [data-clic=aporteDescarga]").click()
+        nueva.value.close()
+        page.locator("#desc-apunte .gl-btn").first.click()
+        page.wait_for_timeout(300)
+        if page.locator(".gl-desc-gracias").count() != 1:
+            fallas.append("la invitación después de descargar debía salir una sola vez por pantalla")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 def pidio_analytics(pedidos):
     return [u for u in pedidos if "googletagmanager.com" in (urlparse(u).hostname or "")]
 
@@ -429,6 +461,7 @@ RECORRIDOS = [
     ("4 · importar la copia", r4_importar),
     ("5 · traspaso por link", r5_traspaso),
     ("6 · compartir un apunte", r6_compartir),
+    ("6b · después de descargar", r6b_despues_de_descargar),
     ("7 · consentimiento de Analytics", r7_consentimiento),
     ("8 · Directorio por páginas", r8_directorio),
 ]
