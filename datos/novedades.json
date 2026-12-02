@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 201,
+   "fecha": "2026-12-02",
+   "tipo": "resumenes",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Pasale el apunte a tu cursada en un toque",
+   "texto": "Cuando bajás un apunte, abajo del botón aparece cómo mandárselo por WhatsApp a alguien de tu cursada, con el link listo. Y, si te sirvió, cómo invitarme un cafecito: Galera sigue gratis y sin publicidad. Además, los apuntes tienen títulos más cortos, para que se lean enteros en Google. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/r/"
+  },
+  {
    "v": 200,
    "fecha": "2026-12-02",
    "tipo": "herramientas",

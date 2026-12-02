@@ -1591,7 +1591,28 @@ function detalleDesc(fmt, f) {
   return [pesoTxt(f.bytes), p].filter(Boolean).join(' · ');
 }
 function elegirDescarga(fmt) { if (ORDEN_DESC.indexOf(fmt) < 0) return; E.descarga = fmt; guardar(true); }
-function descargo(fmt, item, alcance) { elegirDescarga(fmt); medir('descarga', { formato: fmt, item_id: item, alcance }); }
+function descargo(fmt, item, alcance) { elegirDescarga(fmt); medir('descarga', { formato: fmt, item_id: item, alcance }); graciasDescarga(item, alcance); }
+// Después de una descarga (v201): en el mismo lugar, sin ventana ni cartel encima, la invitación a pasarlo a la cursada y a aportar.
+// Sale una vez por pantalla. El contador sale de datos/sostener-aportes.json y solo se muestra si ya hay aportes en el mes.
+function graciasDescarga(item, alcance) {
+  const caja = alcance === 'materia' ? $('.gl-desc--materia') : $('#desc-apunte');
+  if (!caja || caja.querySelector('.gl-desc-gracias')) return;
+  const [materia, apunte] = String(item).split('/'), ap = alcance === 'materia' ? '' : apunte || '';
+  caja.insertAdjacentHTML('beforeend', `<div class="gl-desc-gracias" role="status"><p><b>¿Te sirvió?</b> Pasáselo a alguien de tu cursada: le sirve igual que a vos.</p>
+    <div class="gl-desc-gracias-btns"><button class="gl-btn gl-btn--sec" type="button" data-clic="mandarDescarga" data-clic-a="[${arg(materia)},${arg(ap)}]">Mandar por WhatsApp</button>
+    <a class="gl-btn gl-btn--ter" href="${urlSegura(DONAR.cafecito)}" target="_blank" rel="noopener" data-clic="aporteDescarga">Invitame un cafecito</a></div>
+    <p class="gl-chico">Galera es gratis y sin publicidad, y la sostengo solo. <a href="/sostener/">Cómo ayudar</a><span class="gl-desc-cubre"></span></p></div>`);
+  medir('gracias_ver', { origen: 'descarga', alcance });
+  const poner = A => { const s = caja.querySelector('.gl-desc-cubre'), p = A && A.meta_ars > 0 && A.recibido_ars > 0 ? Math.min(100, Math.round(A.recibido_ars * 100 / A.meta_ars)) : 0; if (s && p) s.textContent = ` · Este mes, los aportes ya cubren el ${p} % de lo que cuesta.`; };
+  if (D.aportesMes !== undefined) poner(D.aportesMes); else json('sostener-aportes.json').then(A => { D.aportesMes = A; poner(A); }, () => { D.aportesMes = null; });
+}
+function mandarDescarga(materia, apunte) {
+  const m = ((D.resumenes && D.resumenes.materias) || []).find(x => x.id === materia), a = apunte && D.apuntes ? D.apuntes[materia + '/' + apunte] : null;
+  const txt = `Te paso ${a ? 'este apunte' : 'los apuntes'}${m ? ' de ' + m.nombre : ''}${a ? ': ' + a.titulo : ''}, para leer o descargar en PDF. Gratis y sin cuenta: ${urlRes(materia, a ? apunte : '')}`;
+  medir('share', { method: 'whatsapp', content_type: a ? 'apunte' : 'materia', item_id: materia + (a ? '/' + apunte : ''), origen: 'descarga' });
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+}
+function aporteDescarga() { medir('aporte_clic', { escalon: 'unico', origen: 'descarga' }); }
 const enlaceDesc = (M, ap, fmt, item, alcance, clases, interior) => `<a class="${clases}" href="${esc(urlDesc(M, ap.archivos[fmt]))}" download rel="noopener" data-clic="descargo" data-clic-a="[${arg(fmt)},${arg(item)},${arg(alcance)}]">${interior}</a>`;
 function descargaApunte(materia, apunte) {
   const M = cargarDescargas(materia), ap = M && M.apuntes.find(x => x.id === apunte);
@@ -2396,7 +2417,7 @@ Object.assign(ACC, {
   cfgIr: (...a) => cfgIr(...a), compartirCursada: (...a) => compartirCursada(...a), compartirPantalla: (...a) => compartirPantalla(...a),
   compartirTraspaso: (...a) => compartirTraspaso(...a), 
   confirmarBaja: (...a) => confirmarBaja(...a), copiar: (...a) => copiar(...a),
-  copiarRecorrido: (...a) => copiarRecorrido(...a), copiarTraspaso: (...a) => copiarTraspaso(...a), descargo: (...a) => descargo(...a),
+  copiarRecorrido: (...a) => copiarRecorrido(...a), copiarTraspaso: (...a) => copiarTraspaso(...a), descargo: (...a) => descargo(...a), mandarDescarga: (...a) => mandarDescarga(...a), aporteDescarga: (...a) => aporteDescarga(...a),
   ecoAjustar: (...a) => ecoAjustar(...a), ecoCat: (...a) => ecoCat(...a), ecoElegir: (...a) => ecoElegir(...a), ecoPaso: (...a) => ecoPaso(...a),
   ecoPractica: (...a) => ecoPractica(...a), ecoSig: (...a) => ecoSig(...a), ecoTecla: (...a) => ecoTecla(...a), ecoZoom: (...a) => ecoZoom(...a),
   editarHorarios: (...a) => editarHorarios(...a), ejemploCmp: (...a) => ejemploCmp(...a), ejemploCr: (...a) => ejemploCr(...a),

@@ -1,0 +1,7 @@
+{
+ "_nota": "Contador de «lo que cubren los aportes este mes», que sale después de cada descarga (v201). recibido_ars: lo que entró en el mes (Mercado Pago, Cafecito y transferencias); meta_ars: lo que cuesta Galera por mes en pesos (Claude Pro más la doceava parte del dominio; ver sostener-costos.json). Si falta alguno de los dos, o recibido_ars es 0, el contador no se muestra.",
+ "actualizado": "2026-12-02",
+ "mes": "2026-12",
+ "recibido_ars": 0,
+ "meta_ars": null
+}

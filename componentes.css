@@ -813,6 +813,10 @@ a.ib{text-decoration:none}
 .gl-desc-mas{flex:1 0 100%}
 .gl-desc-mas>summary{cursor:pointer}
 .gl-desc-hint{margin:0;flex:1 0 100%}
+/* v201: después de descargar, invitación a pasarlo y a aportar (en el lugar, sin ventana) */
+.gl-desc-gracias{flex:1 0 100%;margin-top:12px;padding-top:12px;border-top:1px solid var(--borde)}
+.gl-desc-gracias>p{margin:0 0 8px}
+.gl-desc-gracias-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .gl-desc-lista{margin:8px 0 0;padding:0;list-style:none}
 .gl-desc-lista li{border-top:1px solid var(--borde)}
 .gl-desc-lista li>.gl-desc-hint{padding:0 0 12px}
