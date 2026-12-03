@@ -25,7 +25,7 @@
     "paginas": {
       "/": {
         "bytes": 536589,
-        "gzip": 154298,
+        "gzip": 155934,
         "archivos": 13
       },
       "/r/0905/e2-soportes-y-papel.html": {
@@ -35,17 +35,17 @@
       },
       "/simuladores/escandallo.html": {
         "bytes": 554693,
-        "gzip": 157883,
+        "gzip": 159523,
         "archivos": 13
       },
       "/directorio/": {
         "bytes": 566777,
-        "gzip": 156852,
+        "gzip": 158491,
         "archivos": 13
       },
       "/carrera/": {
         "bytes": 559592,
-        "gzip": 155910,
+        "gzip": 157550,
         "archivos": 13
       }
     },

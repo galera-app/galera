@@ -4,7 +4,7 @@
   "carrera": ["app", "num", "traspaso", "ejemplar", "compartir"],
   "horarios": ["horarios", "horarios-ui"],
   "calendario": ["app", "horarios-ui"],
-  "resumenes": ["app"],
+  "resumenes": ["app", "gracias"],
   "biblioteca": ["app", "biblioteca-ui"],
   "simuladores": ["app"],
   "imprenta": ["imprenta"],
