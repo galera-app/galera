@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-06",
+ "actualizado": "2026-12-05",
  "nota": "Apuntes propios de Fidel Chaves, hechos para estudiar. No reemplazan la bibliografía ni las clases. Pueden tener errores: si encontrás uno, avisame con «Contame qué falta».",
  "materias": [
   {
@@ -110,14 +110,14 @@
      "id": "e12-impersonalidad-y-usos-de-se",
      "t": "Impersonalidad, sujetos arbitrarios y usos de *se*",
      "clave": "T11",
-     "min": 19,
+     "min": 25,
      "preguntas": 14
     },
     {
      "id": "e13a-locutor-ethos-y-generos-editoriales-tosi",
      "t": "Construcción del locutor, destinatario y ethos autoral; géneros editoriales",
      "clave": "T12a",
-     "min": 18,
+     "min": 19,
      "preguntas": 14
     },
     {
@@ -138,21 +138,21 @@
      "id": "g-gerundios-usos-y-tipos",
      "t": "Gerundios: usos correctos e incorrectos, tipos de gerundio",
      "clave": "T12c",
-     "min": 12,
+     "min": 17,
      "preguntas": 15
     },
     {
      "id": "m-tiempo-modo-condicionales-y-estructura-argumental",
      "t": "Tiempo, modo y aspecto: correlación, modalidad, aspectualidad, condicionales y estructura argumental",
      "clave": "T10c",
-     "min": 13,
+     "min": 16,
      "preguntas": 15
     },
     {
      "id": "d-determinativos-subjetivemas-y-convenciones-editoriales",
      "t": "Determinativos, subjetivemas y convenciones editoriales",
      "clave": "T05b",
-     "min": 14,
+     "min": 15,
      "preguntas": 15
     },
     {
@@ -686,7 +686,7 @@
   },
   {
    "id": "0916",
-   "nombre": "Informática Aplicada a la Administración Editorial",
+   "nombre": "Informática para la Administración Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -720,7 +720,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro de parcial (Informática Aplicada a la Administración Editorial, 0916)",
+     "t": "Simulacro de parcial (Informática para la Administración Editorial, 0916)",
      "clave": "Z",
      "min": 5,
      "preguntas": 0
@@ -737,7 +737,7 @@
   },
   {
    "id": "0917",
-   "nombre": "Informática Aplicada a la Producción Editorial",
+   "nombre": "Informática para la Producción Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -799,7 +799,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro integrador (Informática Aplicada a la Producción Editorial, 0917)",
+     "t": "Simulacro integrador (Informática para la Producción Editorial, 0917)",
      "clave": "Z",
      "min": 4,
      "preguntas": 0
@@ -925,24 +925,7 @@
      "archivo": "0922/pdf/Hoja_E5_Edicion-digital.pdf"
     }
    ],
-   "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar.",
-   "faltan": [
-    "Siebert F. y Peterson T. (1967). Tres teorías sobre la prensa en el mundo capitalista. Buenos Aires, De la Flor (págs. 49 a 123).",
-    "Zabaljauregui, Esteban y Dobruskin, Mauro (2006) Historia y crítica de la circulación de publicaciones periódicas. Ficha de cátedra.",
-    "AAVV (2006). “El desafío de la verdad” (Mesa Redonda 1) y “El desafío de la independencia” (Mesa Redonda 7) de Ponencias y Conferencias del Seminario Internacional Desafíos del Periodismo real, en Los Diarios en la Encrucijada del Siglo XXI, Buenos Aires, Clarín (págs. 27 a 45 y 157 a 178).",
-    "Foglia, Marcos. (2015) “El fin de la nostalgia y la gestión exitosa de medios digitales”, en Roitberg, G. Periodismo disruptivo, (págs. 25 a 31), La crujía.",
-    "Pujol, Dolores (2015) “Algoritmos, editores y métricas en el negocio digital”, en Roitberg, G. Periodismo disruptivo, (págs. 64 a 68), La crujía.",
-    "Dobruskin, Mauro (2021). Periodistas en Debate. Aportes al estudio del campo periodístico. Buenos Aires, Ediciones Imago Mundi.",
-    "Belchi, A. (2014) Teaser: La fuerza del primer impacto. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 216-221). Universidad Autónoma de Barcelona",
-    "Camus, J. C. (2009) Tienes cinco segundos. Creative Commons — Atribución NoComercial-CompartirIgual 2.0 Chile — CC BY-NC-SA 2.0 CL \"Tienes 5 segundos\" – en Tienes 5 SegundosLibro PDF | PDF (scribd.com) Capítulos 1 y 2.",
-    "Canavilhas, J. (2007) Investigaciones empíricas sobre webperiodismo: estado de la cuestión. En Webnoticia. Propuesta de modelo periodístico para la WWW. (pp. 79-95). Labcom.",
-    "Martínez, J. (2014) La glocalización: Acercando la información. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp.222-232). Universidad Autónoma de Barcelona.",
-    "Orihuela, J.L.: «Los nuevos paradigmas de la comunicación», en eCuaderno, 2002 (https://www.ecuaderno.com/paradigmas/).",
-    "Ortuño, X. (2014) La portada: No ha muerto, se está reinventando. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 204-210). Universidad Autónoma de Barcelona",
-    "Salaverría, R. (2014) Cinco maneras infalibles de sacar de quicio a tu lector. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 167-176). Universidad Autónoma de Barcelona.",
-    "Salaverría, R. (2019). “Digital journalism: 25 years of research. Review article”. El profesional de la información, v. 28, n. 1, e280101. https://doi.org/10.3145/epi.2019.ene.01",
-    "Tabares Higuita, L.X. (2014) Las pirámides: las viejas y nuevas “construcciones” del ciberperiodismo. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp.197-203). Universidad Autónoma de Barcelona."
-   ]
+   "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar."
   },
   {
    "id": "0913",
@@ -1033,12 +1016,7 @@
      "archivo": "0913/pdf/Hoja_E5_Arte-y-activismo.pdf"
     }
    ],
-   "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar.",
-   "faltan": [
-    "Haraway, Donna, “Tres mochilas en Colombia: bolsas para seguir con el problema”, en La teoría de la bolsa de la ficción, Buenos Aires, Rara Avis, pp. 11-23.",
-    "Adorno, Theodor y Horkheimer, Max. 1988, \"La Industria Cultural. Iluminismo como mistificación de masas\", en: Adorno, Theodor y Horkheimer, Max. Dialéctica del iluminismo. Buenos Aires, Sudamericana.",
-    "Película “Pajarito Gomez”, dir. Rodolfo Kuhn, Argentina, 1965."
-   ]
+   "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar."
   },
   {
    "id": "ingles",
@@ -1073,6 +1051,1600 @@
    ],
    "pdfs": [],
    "aviso": "Sirve para los tres niveles (Elemental, Medio y Superior). La cátedra de Francés no publicó criterios de evaluación, programa ni método: lo que no está confirmado figura como HUECO. Consultalo con la cátedra antes de rendir."
+  }
+ ],
+ "cobertura": [
+  {
+   "id": "0902",
+   "nombre": "Introducción a la Actividad Editorial",
+   "total": 41,
+   "resumidos": 9,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1",
+     "Chartier, Roger, “Introducción a las prácticas de la lectura en la era moderna (siglos XVIXVIII)”, en El mundo como representación, Barcelona, Gedisa, 1992. (1.1)"
+    ],
+    [
+     "Unidad 1",
+     "Rivera, Jorge B., El escritor y la industria cultural. El camino hacia la profesionalización (1800-1900)”, Buenos Aires, Atuel, 1998."
+    ],
+    [
+     "Unidad 1",
+     "Katz, Alejandro, “De la piedra al CD-Rom”, 1er. Congreso de Promoción de la Lectura. Feria Internacional del Libro. Del Autor al Lector. 1997. Reproducido en La Gaceta, México, Fondo de Cultura Económica, 1998, y en LetraInternacional, Barcelona, 1999."
+    ],
+    [
+     "Unidad 1",
+     "Hobsbawn Eric La revolución industrial en La era de la revolución , Cap. II, págs. Editorial Crítica, Buenos Aires, 1998."
+    ],
+    [
+     "Unidad 1",
+     "Cobo Borda, Gustavo (editor), Historia de las empresas editoriales de América Latina, Siglo XX, Colombia CERLALC, 2000."
+    ],
+    [
+     "Unidad 2",
+     "Epstein, Jason, “Decadencia y auge de las editoriales”, en La Gaceta, México, Fondo de Cultura Económica, Nueva Época, Núm. 238, octubre 1990, pp. 44-50."
+    ],
+    [
+     "Unidad 2",
+     "Gèze, François, “¿Adónde van las editoriales francesas?”, La Gaceta, México, Fondo de Cultura Económica, num. 238, octubre de 1990, pp. 29-32."
+    ],
+    [
+     "Unidad 2",
+     "Engelhardt, Tom, “Bottom Line Dreams”, Letra Internacional, núm. 21-22, Barcelona, pp. 3-11."
+    ],
+    [
+     "Unidad 3",
+     "Katz, Alejandro, “El libro y la lectura: un escenario para el 2005”, en El libro y la edición, Bogotá, CERLALC, 2003."
+    ],
+    [
+     "Unidad 3",
+     "Sierra, Jorge Alfonso, Manual de mercadeo para empresas editoriales, Bogotá, CERLAC, 1989. (2.4)."
+    ],
+    [
+     "Unidad 3",
+     "Yánover, Héctor, Memorias de un librero, Barcelona, Muchnik-Anaya, 1994."
+    ],
+    [
+     "Unidad 3",
+     "Rivera, Jorge B., El periodismo cultural, Piados, Buenos Aires, 1996."
+    ],
+    [
+     "Unidad 4",
+     "Giuliani, Alejandra, La Cámara Argentina del Libro, ficha de cátedra."
+    ],
+    [
+     "Unidad 4",
+     "“Ley de defensa de la actividad librera” (ley de precio fijo de los libros), Congreso de la Nación, en www.editores.com/documentos/preciofijo.htm"
+    ],
+    [
+     "Unidad 4",
+     "Arribas, Adriana, Actores institucionales del sector, ficha de cátedra."
+    ],
+    [
+     "Unidad 5",
+     "Thompson, John, Books in digital Age, Polity Press, Cambridge, 2005"
+    ],
+    [
+     "Unidad 5",
+     "Thompson, John, Merchants of Culture. The Publishing Business in the Twenty-First Century, Polity Press, Cambridge, 2010"
+    ],
+    [
+     "Unidad 5",
+     "Harvey, Eric, “The Social History of MP3”, en Pitchfork, 24 de agosto de 2009. Disponible en http://pitchfork.com/features/articles/7689-the-social-history-of-themp3/"
+    ],
+    [
+     "Unidad 5",
+     "Kelly, Kevin, “Scan this book”, en The New York Times, 14 de mayo de 2006. Disponible en http://www.nytimes.com/2006/05/14/magazine/14publishing.html"
+    ],
+    [
+     "Unidad 5",
+     "Marlow, Martin, “E-volution or revolution: some observations on emerging trends in content, technology and service provision”, en Information Services & Use, vol. 26, núm. 2, Special Issue: APE2006 Academic Publishing in Europe. The Role of Information in Science and Society"
+    ],
+    [
+     "Unidad 5",
+     "Worlock, David R., “Changing Business Models in Technical, Medical and Medical Publishing Marketplace”, OECD / WPIE Conference, París, 2004, en http://www.oecd.org/dataoecd/58/32/32145392.pdf"
+    ],
+    [
+     "Unidad 5",
+     "Lloyd, Sara, Manifiesto de una editora para el siglo XXI, publicado originalmente en el blog El Digitalista. Se puede descargar en español en formato pdf desde http://libros.soybits.com/blog/manifiesto-sara-lloyd. Ver también el comentario de Alejandro Katz, “Falsos dilemas”, en revista Libros de México, 2009."
+    ],
+    [
+     "General",
+     "Cavallo, Guglielmo, Libros, editores y público en el Mundo Antiguo, Madrid, Alianza, 1995."
+    ],
+    [
+     "General",
+     "Chartier, Roger, El orden de los libros, Barcelona, Gedisa, 1994."
+    ],
+    [
+     "General",
+     "Chartier, Roger, El mundo como representación, Barcelona, Gedisa, 1995."
+    ],
+    [
+     "General",
+     "Chartier, Roger, Lectura y pandemia. Conversaciones con Alejandro Katz y Nicolás Kwiatkowsky, Katz Editores, Buenos Aires, 2020"
+    ],
+    [
+     "General",
+     "Nunberg, Geoffrey (comp.), El futuro del libro. ¿Esto matará eso?, Barcelona, Paidós, 1998."
+    ],
+    [
+     "General",
+     "Vandendorpe, Christian, Del papiro al hipertexto. Ensayo sobre las mutaciones del texto y de la lectura, México, Buenos Aires, Fondo de Cultura Económica, 2003"
+    ],
+    [
+     "General",
+     "Ferreiro, Emilia, Pasado y presente de los verbos leer y escribir, Buenos Aires, Fondo de Cultura Económica, 2001."
+    ],
+    [
+     "General",
+     "Schiffrin, André, La edición sin editores, Madrid, Destino, 2000."
+    ],
+    [
+     "General",
+     "Zaid, Gabriel, Los demasiados libros, Barcelona, Anagrama, 1996"
+    ],
+    [
+     "General",
+     "Unseld, Siegfried, El autor y su editor, Madrid, Taurus, 1985."
+    ]
+   ]
+  },
+  {
+   "id": "0905",
+   "nombre": "Fundamentos de la Producción de Impresos",
+   "total": 19,
+   "resumidos": 15,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 7: Terminaciones y acabados",
+     "Santarsiero, H.: Producción Gráfica - La Evolución, Producción Gráfica Ediciones, 2014"
+    ],
+    [
+     "Unidad 7: Terminaciones y acabados",
+     "Corderoy, J. Encuadernación. Ed. Kapeluz, Buenos Aires: 1973."
+    ],
+    [
+     "Unidad 8: Encuadernación",
+     "Santarsiero, H.: Producción Gráfica - La Evolución, Producción Gráfica Ediciones, 2014"
+    ],
+    [
+     "Unidad 8: Encuadernación",
+     "Corderoy, J. Encuadernación. Ed. Kapeluz, Buenos Aires: 1973."
+    ]
+   ]
+  },
+  {
+   "id": "0909",
+   "nombre": "Administración de la Empresa Editorial",
+   "total": 19,
+   "resumidos": 7,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1: Los costos",
+     "Faga, Héctor y Ramos Mejía, Mariano (1997) Cómo conocer y manejar sus costos para tomar decisiones rentables. Barcelona: Cuadernos Granica."
+    ],
+    [
+     "Unidad 2: El escandallo, el punto de equilibrio",
+     "Faga, Héctor y Ramos Mejía, Mariano (1997) Cómo conocer y manejar sus costos para tomar decisiones rentables. Barcelona: Cuadernos Granica."
+    ],
+    [
+     "Unidad 4: Escuelas de administración",
+     "Chiavenato, Adalberto (2010), Introducción a la teoría general de la administración, 7º edición. México, McGraw-Hill."
+    ],
+    [
+     "Unidad 4: Escuelas de administración",
+     "Da Silva, Reinaldo O. (2002), Teorías de la Administración, México, Thomson Internacional."
+    ],
+    [
+     "Unidad 5: El libro y el mercado",
+     "Woll, Thomas (2003), Editar para ganar. Estrategias de administración editorial. México: FCE, 2003."
+    ],
+    [
+     "Unidad 5: El libro y el mercado",
+     "Mochón, Francisco, Becker, Víctor, (2008), Economía: principios y aplicaciones. México, McGraw Hill,"
+    ],
+    [
+     "Unidad 5: El libro y el mercado",
+     "García, Eustasio, (2000), “Historia de la empresa editorial de la Argentina. Siglo XX.” en “Historia de las empresas editoriales en América Latina. Siglo XX”. CERLALC"
+    ],
+    [
+     "Unidad 7: Planificación económica, financiera y productiva",
+     "Woll, Thomas (2003), Editar para ganar. Estrategias de administración editorial. México: FCE, 2003."
+    ],
+    [
+     "Unidad 8: La administración de la editorial",
+     "Woll, Thomas (2003), Editar para ganar. Estrategias de administración editorial. México: FCE, 2003."
+    ],
+    [
+     "Unidad 8: La administración de la editorial",
+     "Chiavenato, Adalberto (2010), Introducción a la teoría general de la administración, 7º edición. México, McGraw-Hill."
+    ],
+    [
+     "Unidad 8: La administración de la editorial",
+     "Chiavenato, Idalberto, (2001). Administración, Proceso Administrativo, 3º Edición. México DF. Mc Graw‐Hill."
+    ],
+    [
+     "Unidad 8: La administración de la editorial",
+     "Mintzberg, Henry, (2001), Diseño de las organizaciones eficientes, El Ateneo, Buenos Aires."
+    ]
+   ]
+  },
+  {
+   "id": "0911",
+   "nombre": "Corrección de Estilo",
+   "total": 38,
+   "resumidos": 26,
+   "en_proceso": 2,
+   "faltan": [
+    [
+     "Unidad 1",
+     "Ahern, A., 2020, “Modalidad, modo y actitudes proposicionales”, en Escandell Vidal, M.V., Amenós Pons, J. y Ahern, A. (eds.), Pragmática, Madrid: Akal, pp. 190-211."
+    ],
+    [
+     "Unidad 1",
+     "Real Academia Española, 2010, Nueva gramática de la lengua española, Madrid. Espasa Calpe (§ 24.7 y §24.8 Concordancia de tiempos I y II)."
+    ],
+    [
+     "Unidad 2",
+     "RAE, 2009, NGLE, caps. 10 y 11."
+    ],
+    [
+     "Unidad 3",
+     "García Negroni, M.M. 2018, En busca del español correcto. Respuestas breves para dudas frecuentes. Buenos Aires, Waldhuter Editores."
+    ],
+    [
+     "Unidad 3",
+     "RAE y AALE, 2005, Diccionario panhispánico de dudas, Bogotá, Santillana [Existe versión en línea www.rae.es]"
+    ],
+    [
+     "Unidad 3",
+     "RAE y AALE, 2009, Nueva gramática de la lengua española, Madrid, Espasa."
+    ],
+    [
+     "Unidad 3",
+     "RAE y AALE, 2011, Ortografía de la lengua española, Madrid, Espasa."
+    ],
+    [
+     "Unidad 3",
+     "RAE y AALE, 2014, Diccionario de la lengua española. 23.a edición. Madrid, Espasa [Existe versión en línea www.rae.es]"
+    ],
+    [
+     "Unidad 3",
+     "Seco, M., 1986, Diccionario de dudas y dificultades de la lengua española. Madrid, Espasa Calpe."
+    ],
+    [
+     "Unidad 3",
+     "Seco, M., 1994, Gramática esencial del español. Madrid, Espasa Calpe (Las palabras: el verbo y el adverbio)"
+    ]
+   ]
+  },
+  {
+   "id": "0913",
+   "nombre": "Teoría de los Medios y de la Cultura",
+   "total": 25,
+   "resumidos": 22,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1: ¿Qué es hacer teoría? Interseccionalidad y pensamiento situado",
+     "Haraway, Donna, “Tres mochilas en Colombia: bolsas para seguir con el problema”, en La teoría de la bolsa de la ficción, Buenos Aires, Rara Avis, pp. 11-23."
+    ],
+    [
+     "Unidad 3: La industrialización de la producción cultural: de los medios masivos a la datificación",
+     "Adorno, Theodor y Horkheimer, Max. 1988, \"La Industria Cultural. Iluminismo como mistificación de masas\", en: Adorno, Theodor y Horkheimer, Max. Dialéctica del iluminismo. Buenos Aires, Sudamericana."
+    ],
+    [
+     "Unidad 3: La industrialización de la producción cultural: de los medios masivos a la datificación",
+     "Película “Pajarito Gomez”, dir. Rodolfo Kuhn, Argentina, 1965."
+    ]
+   ]
+  },
+  {
+   "id": "0914",
+   "nombre": "Edición Editorial",
+   "total": 39,
+   "resumidos": 14,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 2: El libro como objeto",
+     "SMITH, Keith A.: “The book as physical object”, en ROTHENBERG, Jerome y Steven Clay: A Book of the Book, Nueva York, Granary Books, 2000. Hay traducción de la cátedra."
+    ],
+    [
+     "Unidad 3: La preedición",
+     "CONTRERAS, Darío: “El diseño editorial: una práctica colectiva compleja”, en ESTEVES, Fernando y Patricia Piccolini: La edición de libros en tiempos de cambio, México, Paidós, 2017."
+    ],
+    [
+     "Unidad 3: La preedición",
+     "PICCOLINI, Patricia: “Diseño y edición: la importancia de hacer equipo”, Contraportada N.° 2, Bogotá, Universidad de los Andes, 2017."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "BAZLEN, Roberto: Informes de lectura. Cartas a Montale, Buenos Aires, La bestia equilátera, 2012, pp. 11-90."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "BRITTON, Gregory M.: “Pensar como editor académico. El cómo y el porqué de las publicaciones académicas”, en GINNA, Peter (coord.). La labor del editor. México, Fondo de Cultura Económica, 2022, en pp. 74-85."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "CASTRO, Marcela: “El informe de lectura editorial”, borrador de trabajo, 2019."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "FERRATER, Gabriel: Noticias de libros, Barcelona, Península, 2000 (selección de informes)."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "NORTON, Scott: “¿Cirugía a corazón abierto o solo un retoque? Edición de desarrollo”, en GINNA, Peter (coord.). La labor del editor. México, Fondo de Cultura Económica, 2022, pp. 134-148."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "PICCOLINI, Patricia: De la idea al libro. Un manual para la gestión de proyectos editoriales. México, Fondo de Cultura Económica, 2019. Capítulo VIII."
+    ],
+    [
+     "Unidad 4: La lectura y la selección de originales",
+     "PICCOLINI, Patricia: “La selección de originales en la edición universitaria”, Páginas de guarda, Número 1, otoño de 2006."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "CALVINO, Italo: Los libros de los otros, Barcelona, Tusquets, 1994."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "CÁTEDRA DE EDICIÓN EDITORIAL, FACULTAD DE FILOSOFÍA Y LETRAS, UBA: “La edición de tablas”."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "DUTTO, María Cristina: “La corrección de estilo”, en ESTEVES, Fernando y Patricia PICCOLINI: La edición de libros en tiempos de cambio, México, Paidós, 2017."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "PÉREZ ALONSO, Paula: “El otro editor”, en ESTEVES, Fernando y Leandro de Sagastizábal (comp.): El mundo de la edición de libros. Un libro de divulgación sobre la actividad editorial para autores, profesionales del sector –actuales y futuros– y lectores en general, Buenos Aires, Paidós, 2002."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "PICCOLINI, Patricia: De la idea al libro. Un manual para la gestión de proyectos editoriales. México, Fondo de Cultura Económica, 2019. Capítulo IX."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "PODETTI, Mariana: \"La función de la hoja de estilo: entre equívocos y certezas\", exposición en Septiembre editorial, actividad organizada por el Comité ejecutivo de las Jornadas de edición universitaria y el Departamento de la Carrera de Edición (Universidad de Buenos Aires), Biblioteca Nacional Mariano Moreno, septiembre de 2016."
+    ],
+    [
+     "Unidad 5: El editing y la corrección de estilo",
+     "SAMSON, Donald C.: “Los públicos de la información técnica” (traducción de la cátedra), en Editing Technical Writing, New York, Oxford University Press, 1993."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "BURKE, Peter: Visto y no visto. El uso de la imagen como documento histórico, Barcelona, Crítica, 2001 (Introducción y capítulos I, VI y VII)."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "CANITROT, Armelle y Stéphane Lütz-Sorg: Publier une illustration, mode d'emploi, París, Centre de formation et perfectionnement des journalistes (CFPJ), 1992 (capítulo 1). Hay traducción de la cátedra."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "GOMBRICH, Ernst: Los usos de las imágenes, México, Fondo de Cultura Económica, 2003, cap. 9 “Instrucciones gráficas”, pp. 226-239"
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "LUTZ, Catherine A. y Jane L. Collins: Reading National Geographic, Chicago, The University of Chicago Press, 1993, capítulo 3: \"Inside the Great Machinery of Desire\". Hay traducción de la cátedra."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "MONMONIER, Mark: Mapping It Out. Expository Cartography for the Humanities and the Social Sciences, Londres, 1993, capítulo 3: “Variables visuales y símbolos cartográficos”. Hay traducción de la cátedra."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "OLSON, David: El mundo sobre el papel. El impacto de la escritura y la lectura en la estructura del conocimiento, Barcelona, Gedisa, 1998, cap. 10 “La representación del mundo en mapas, diagramas, fórmulas, imágenes y textos”, pp. 221-259."
+    ],
+    [
+     "Unidad 6: La documentación gráfica y el editing de imágenes",
+     "PICCOLINI, Patricia: De la idea al libro. Un manual para la gestión de proyectos editoriales. México, Fondo de Cultura Económica, 2019. Capítulo IX."
+    ],
+    [
+     "Unidad 7: De la puesta en página al cierre de la edición",
+     "PICCOLINI, Patricia: De la idea al libro. Un manual para la gestión de proyectos editoriales. México, Fondo de Cultura Económica, 2019. Capítulo X."
+    ]
+   ]
+  },
+  {
+   "id": "0915",
+   "nombre": "Registro y Organización de Materiales Editoriales",
+   "total": 78,
+   "resumidos": 1,
+   "en_proceso": 10,
+   "faltan": [
+    [
+     "Unidad 1",
+     "Cordón García, José A. “Bibliografía general internacional y control bibliográfico universal”. En: Las fuentes de información, coord. por Isabel de Torres Ramírez. Madrid: Síntesis, 1999. (p. 9-38)"
+    ],
+    [
+     "Unidad 1",
+     "Cordón García, José A. et al.\"Libros y e-libros\". En: Las nuevas fuentes de información: información y búsqueda documental en el contexto de la web 2.0. Madrid: Pirámide, 2010. (p. 71-110)"
+    ],
+    [
+     "Unidad 1",
+     "Etorena, Joaquín. “La cuchara y el océano: la red de las redes y el trabajo editorial”. Libros de México, n. 74, (agosto-octubre 2004), p. 19-24"
+    ],
+    [
+     "Unidad 1",
+     "Giordanino, Eduardo P. “El libro hipocondríaco del siglo XXI”. Revista del Hospital Italiano de Buenos Aires, v. 30, n. 1 (junio 2010), p. 21-26. http://eprints.rclis.org/14936/"
+    ],
+    [
+     "Unidad 1",
+     "Martínez Rodríguez, Luis J. Cómo buscar y usar información científica: Guía para estudiantes universitarios 2016. Santander, Universidad de Cantabria, 2016. http://eprints.rclis.org/29934/"
+    ],
+    [
+     "Unidad 1",
+     "Uribe, Richard y Robert Max Steenkist. El depósito legal en los países de Latinoamérica en 2005. Bogotá: Centro Regional para el Fomento del Libro en América Latina y el Caribe (CERLALC), 2005. https://cerlalc.org/wp-content/uploads/publicaciones/olb/PUBLICACIONES_OLB_ %20El-deposito-legal-en-los-paises-de-Latinoamerica-en-2005-Su-vigencia-ynormatividad-Estadisticas-comparativas_v1_011205.pdf"
+    ],
+    [
+     "Unidad 1",
+     "Zaid, Gabriel. Los demasiados libros. Barcelona: Anagrama, 1996. (p. 11-38)"
+    ],
+    [
+     "Unidad 2",
+     "Angelozzi, Silvina M. y Sandra G. Martín. “Metadatos”. En: Metadatos para la descripción de recursos electrónicos en línea. Buenos Aires: Alfagrama, 2010. (p. 23-28)."
+    ],
+    [
+     "Unidad 2",
+     "Cámara Argentina del Libro. Manual para editoriales. Buenos Aires: CAL, 2005."
+    ],
+    [
+     "Unidad 2",
+     "Giordanino, Eduardo P. y Carmen De CuccoAlconada. “Los nombres en Argentina a partir del nuevo Código Civil y Comercial”. VI Encuentro Nacional de Catalogadores, Buenos Aires, 15 al 17 de noviembre 2017."
+    ],
+    [
+     "Unidad 2",
+     "Human Rights Information and Documentation Systems (HURIDOCS). Guías para registrar nombres de personas. Versoix (Suiza): Huridocs, 2002."
+    ],
+    [
+     "Unidad 2",
+     "Martínez Arellano, F. F.; Palma Peña, J. M. “Metadatos para la organización de publicaciones académicas”. En Filiberto Felipe Martínez Arellano, coord. Organización de la información con RDA: su presencia en los catálogos de bibliotecas de América Latina. México: UNAM, 2020. (p. 1-27)"
+    ],
+    [
+     "Unidad 2",
+     "Ríos Hilario, Ana B. “El registro bibliográfico”. En: Nuevos horizontes en el análisis de los registros y la normativa bibliográfica. Gijón: Trea, 2003. (p. 23-33)."
+    ],
+    [
+     "Unidad 2",
+     "Spedalieri, Graciela. “Forma de los nombres (nombres personales)”, En Catalogación de monografías impresas. Buenos Aires: Alfagrama, 2007. (p. 238-255)."
+    ],
+    [
+     "Unidad 2",
+     "Torres, Silvia; Adina González Bonorino; Irina Vavilova. (2017). La cita y referencia bibliográfica: guía basada en las normas APA. 3ª edición, rev. y ampl. Buenos Aires, Universidad de Ciencias Empresariales y Sociales."
+    ],
+    [
+     "Unidad 3",
+     "Calasso, Roberto. “Solapa de solapas”, En Cien cartas a un desconocido. Madrid: Anagrama, 2007. (p. 15-21)."
+    ],
+    [
+     "Unidad 3",
+     "Eco, Umberto. “Elogio del resumen”. Libros y artes, n. 4, abril 2003, p. 24-26."
+    ],
+    [
+     "Unidad 3",
+     "Del Castillo Zayas, Yulennys M. \"El hipertexto: su implicación en resúmenes automáticos\". En: Resúmenes documentales: su evolución. Buenos Aires: Alfagrama, 2009. (p. 53-73)."
+    ],
+    [
+     "Unidad 3",
+     "Pinto, María. “Hacia un modelo de representación documental: la técnica de resumir”. Investigación bibliotecológica, v. 5, n. 10 (1991), p. 17-28."
+    ],
+    [
+     "Unidad 3",
+     "Pinto, María. “La operación de resumir: formulación teórica, procedimientos y perspectiva”. Documentación de las Ciencias de la Información, v. 11 (1987), p. 75-99."
+    ],
+    [
+     "Unidad 4",
+     "Agencia Internacional del ISBN. Manual del usuario del ISBN. 7ª ed. Londres: International ISBN Agency, 2017.https://www.isbn-international.org/es/content/manual-del-usuariodel-isbn."
+    ],
+    [
+     "Unidad 4",
+     "Argentina. Ley 22.399 ISBN, y decreto reglamentario, 1981."
+    ],
+    [
+     "Unidad 4",
+     "Cámara Argentina del Libro. Guía rápida de registro de un libro. Buenos Aires: CAL, 2015. https://www.isbn.org.ar/web/Guia-rapida-de-Registro-de-un-libro.pdf"
+    ],
+    [
+     "Unidad 4",
+     "Cámara Argentina del Libro. Registro de editores en línea. Buenos Aires: CAL, septiembre 2011."
+    ],
+    [
+     "Unidad 4",
+     "Giordanino, Eduardo P. “Tipología documental en las estadísticas del ISBN”. Documentación de las Ciencias de la Información, v. 34 (2011). https://revistas.ucm.es/index.php/DCIN/article/view/36456."
+    ],
+    [
+     "Unidad 5",
+     "Colleu, Gilles. “Construir su catálogo cotidianamente”, En La edición independiente. Buenos Aires: La Marca Editora, 2008. (p. 125-142)."
+    ],
+    [
+     "Unidad 5",
+     "Cordón García, José Antonio; Raquel Gómez Díaz, Julio Alonso Arévalo. “Las plataformas de venta de libros electrónicos: modelos de negocio y estrategias de mercado”. BiD: textos universitaris de biblioteconomia i documentació, n. 26 (juny 2011). http://www.ub.edu/bid/26/cordon2.htm."
+    ],
+    [
+     "Unidad 5",
+     "García Rodríguez, A. “El papel de las plataformas de distribución y venta en la promoción del libro electrónico infantil y juvenil”. Anales de Documentación, v. 16, n. 1 (2013) http://revistas.um.es/analesdoc/article/view/166601."
+    ],
+    [
+     "Unidad 5",
+     "Genette, Gérard. “Introducción” y “El peritexto editorial”, En:Umbrales. México: Siglo XXI, 2001. (p. 7-35)."
+    ],
+    [
+     "Unidad 5",
+     "Pensato, Rino. “La compilación de bibliografías”. En: Curso de bibliografía. Gijón: Trea, 1994. (p. 46-71)."
+    ],
+    [
+     "Unidad 5",
+     "Ramírez, Antonio. “Los años del declive”, En Listos para leer: diseño de libros en España. Madrid: Ministerio de Asuntos Exteriores y de Cooperación, 2005. (p. 2.039-2.043)."
+    ],
+    [
+     "Unidad 5",
+     "Sánchez Vigil, Juan Miguel; Juan Carlos Marcos Recio y Belén Fernández Fuentes. “Catálogos editoriales: características, funciones, tipología y análisis de contenido”. Scire: Representación y organización del conocimiento, v. 14, n. 1 (2008), p. 111-124. http://ibersid.eu/ojs/index.php/scire/issue/view/183."
+    ],
+    [
+     "Unidad 6",
+     "Abadal, Ernest (ed.). Revistas científicas: situación actual y retos de futuro. EdicionsUniversitat de Barcelona, 2017. http://www.publicacions.ub.edu/ficha.aspx? cod=08744"
+    ],
+    [
+     "Unidad 6",
+     "Abadal, E. & Rius Alcaraz, Ll. “Revistas científicas digitales: características e indicadores“. Revista de Universidad y Sociedad del Conocimiento (RUSC, UOC), v. 3, n. 1 (2006). http://dx.doi.org/10.7238/rusc.v3i1.272."
+    ],
+    [
+     "Unidad 6",
+     "Aparicio, Alicia; Banzato, Guillermo; Liberatore, Gustavo. Manual de gestión editorial de revistas científicas de ciencias sociales y humanas: buenas prácticas y criterios de calidad. Buenos Aires: CLACSO: CAICYT-CONICET: PISAC: MINCyT, 2016."
+    ],
+    [
+     "Unidad 6",
+     "Argentina. Ley 26.899. Repositorios Digitales Institucionales de Acceso Abierto.https://www.argentina.gob.ar/normativa/nacional/ley-26899-223459."
+    ],
+    [
+     "Unidad 6",
+     "Argentina. Ministerio de Ciencia, Tecnología e Innovación Productiva. Resolución 753 E/2016. Reglamento Operativo para la aplicación de la Ley Nº 26.899."
+    ],
+    [
+     "Unidad 6",
+     "Camacho Villalobos, M. E.; Rojas Porras, M. E. & Rojas Blanco, L. “El artículo científico para revista académica: Pautas para su planificación y edición de acuerdo con el modelo APA”. e-Ciencias de la Información, v. 4, n. 2 (2014). doi 10.15517/eci.v4i2.15129."
+    ],
+    [
+     "Unidad 6",
+     "Giménez Toledo, Elea; Adelaida Román y Manola Vázquez. “Normalización”, En Adelaida Román, coord., La edición de revistas científicas: guía de buenos usos, 17-33. Madrid: CSIC-CINDOC, 2001."
+    ],
+    [
+     "Unidad 6",
+     "Giménez Toledo, Elea; Juan Felipe Córdoba Restrepo, eds. Edición académica y difusión. Libro abierto en Iberoamérica. Bogotá: Editorial Universidad del Rosario - Editorial Comares, 2018."
+    ],
+    [
+     "Unidad 6",
+     "Giordanino, Eduardo P. \"Revistas electrónicas: vino nuevo en odres nuevos\". Simposio electrónico Las revistas electrónicas: del papel al espacio, Buenos Aires, sep-oct 2000, Sociedad Argentina de Información. http://eprints.rclis.org/14933/."
+    ],
+    [
+     "Unidad 6",
+     "Giordanino, Eduardo P.et al. “Mesa redonda: Escritura y evaluación de trabajos psicoanalíticos”. Revista de Psicoanálisis, v. 58, n. 1 (2001), p. 155-196."
+    ],
+    [
+     "Unidad 6",
+     "Giordanino, Eduardo P. “Sistemas de evaluación de trabajos para publicaciones científicas (peer review)”, Técnica Administrativa, v. 4, n. 20 (ene-mar 2005). http://eprints.rclis.org/14932/."
+    ],
+    [
+     "Unidad 6",
+     "International JournalofPsychoanalisis. “Notas para los colaboradores”. 2009."
+    ],
+    [
+     "Unidad 6",
+     "International JournalofPsychoanalisis. “Notas para los evaluadores”, traducción de Eduardo Giordanino. Buenos Aires, 2001."
+    ],
+    [
+     "Unidad 6",
+     "Juty, Nick, et al. \"Unique, persistent, resolvable: Identifiers as thefoundationof FAIR.\" Data Intelligence, 2.1-2 (2020): 30-39."
+    ],
+    [
+     "Unidad 6",
+     "Martínez Arellano, Filiberto F.; Palma Peña, Juan M. “Metadatos para la organización de publicaciones académicas”, En Filiberto Felipe Martínez Arellano, coord. Organización de la información con RDA : su presencia en los catálogos de bibliotecas de América Latina, p. 1-27. México: IIBI-UNAM, 2020. http://ru.iibi.unam.mx/jspui/handle/IIBI_UNAM/55"
+    ],
+    [
+     "Unidad 6",
+     "Martinovich, Viviana. El rol de la gestión editorial en las revistas científicas. Apunte de Cátedra. Registro y organización de materiales editoriales, lunes 23 de junio de 2014."
+    ],
+    [
+     "Unidad 6",
+     "Martinovich, Viviana. “Revistas científicas argentinas de acceso abierto y circulación internacional. Un análisis desde la teoría de los campos de Pierre Bourdieu.” Información, cultura y sociedad, n. 40 (2019): 93-116. https://doi.org/10.34096/ics.i40.5540."
+    ],
+    [
+     "Unidad 6",
+     "Rio Riande, G. del.; Fiormonte, D. Una vez más sobre los sures de las \"digital humanities\". Acervo: Revista do Arquivo Nacional, v. 35, n. 1, (2022), p. 1–15. https://revista.an.gov.br/index.php/revistaacervo/article/view/1850"
+    ],
+    [
+     "Unidad 6",
+     "Rodríguez López, Joaquín. “Ciencia y comunicación científica”. El profesional de la información, v. 14, n. 4 (2005), p. 246-254."
+    ],
+    [
+     "Unidad 6",
+     "Rodríguez Yunta, L. & Tejada Artigas, C.M. “El editor técnico: un perfil necesario para la profesionalización de la edición de revistas científicas en el entorno digital”. Anales de Documentación, v. 16, n. 2 (2013).https://doi.org/10.6018/analesdoc.16.2.176391."
+    ],
+    [
+     "Unidad 6",
+     "Unesco. Recomendación de la UNESCO sobre la Ciencia Abierta. Paris, 2021.https://unesdoc.unesco.org/ark:/48223/pf0000379949_spa"
+    ],
+    [
+     "Unidad 6",
+     "Vuotto, Andrés; Rojas, M. C.; Fernández, G. V. “Gestión editorial de publicaciones con referato en línea: proceso de construcción, publicación y administración con soluciones en software libre”. Biblios, n. 52 (2013) p. 7482.https://doi.org/10.5195/biblios.2013.135."
+    ],
+    [
+     "General",
+     "American Psychological Association. Publication manual of the American Psychological Association: The official guide to APA style. 7th ed. Washington, DC: APA, 2020."
+    ],
+    [
+     "General",
+     "Borrás Perelló, Lluís. El libro y la edición. Gijón: Trea, 2015."
+    ],
+    [
+     "General",
+     "Briggs, Asa y Peter Burke. De Gutenberg a Internet: una historia social de los medios de comunicación. Madrid: Taurus, 2002."
+    ],
+    [
+     "General",
+     "Gibaldi, Joseph. MLA style manual and guide to scholarly publishing. 3rd ed. New York: Modern Language Association, 2008."
+    ],
+    [
+     "General",
+     "Gil, Manuel y Joaquín Rodríguez. El paradigma digital y sostenible del libro. Madrid: Trama editorial, 2011."
+    ],
+    [
+     "General",
+     "International Council forScience (ICSU). Guía para publicaciones científicas. Paris: ICSU, 2001."
+    ],
+    [
+     "General",
+     "Martínez de Sousa, José. Manual de estilo de la lengua española. 5ª ed. Gijón: Trea, 2012."
+    ],
+    [
+     "General",
+     "Martínez de Sousa, José. Ortografía y ortotipografía del español actual. 3ª ed. Gijón: Trea, 2014."
+    ],
+    [
+     "General",
+     "Pimentel, Manuel. Manual del editor. Córdoba (España): Berenice, 2007."
+    ],
+    [
+     "General",
+     "Sánchez Vigil, Juan M. La edición en España: industria cultural por excelencia: historia, proceso, gestión, documentación. Gijón: Trea, 2009."
+    ],
+    [
+     "General",
+     "Thompson, John B. Merchants of Culture: The Publishing Business in the Twenty-First Century. Cambridge: Polity Press, 2010."
+    ],
+    [
+     "General",
+     "University of Chicago Press. Manual de estilo Chicago-Deusto. Adapt. y ed. de Javier Torres Ripa. Bilbao: Universidad de Deusto, 2013."
+    ],
+    [
+     "General",
+     "University of Chicago Press. The Chicago Manual of Style. 16th ed. Chicago, London: University of Chicago Press, 2010."
+    ]
+   ]
+  },
+  {
+   "id": "0916",
+   "nombre": "Informática Aplicada a la Administración Editorial",
+   "total": 38,
+   "resumidos": 19,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 2: Dimensiones de la empresa editorial y sus requerimientos de información",
+     "Alonso Erausquin, M. (2004). “Las señas del cambio”. El libro en un libro. Madrid, Torre."
+    ],
+    [
+     "Unidad 2: Dimensiones de la empresa editorial y sus requerimientos de información",
+     "Zallo Elguezabal, R. (2017). Desenredando la economía de la cultura. Madrid, Periférica."
+    ],
+    [
+     "Unidad 3: Fundamentos del enfoque sistémico aplicado a la organización editorial",
+     "Alonso Domínguez-Ríos, V. y López-Santillán, M. (2016). “Teoría General de Sistemas, un enfoque práctico”. Tecnociencia, vol. X, núm. 3. México, UAC."
+    ],
+    [
+     "Unidad 3: Fundamentos del enfoque sistémico aplicado a la organización editorial",
+     "Zallo, R. (1988). “La industria editorial: encuentro de modos de producción”. Economía de la comunicación y la cultura. Madrid, Akal."
+    ],
+    [
+     "Unidad 4: Análisis y diseño de sistemas de información para la administración y la gestión",
+     "Gilli, J. (coord.) (2007). Diseño organizativo. Estructura y procesos. Buenos Aires, Granica."
+    ],
+    [
+     "Unidad 5: Sistemas de información administrativa para la actividad editorial",
+     "Casanovas, I. y Tomassino, C. (2015). Sistemas de información: entendiendo la identidad de una nueva disciplina. III Congreso Nacional de Ingeniería Informática / Sistemas de Información. Buenos Aires, Universidad Tecnológica Nacional."
+    ],
+    [
+     "Unidad 5: Sistemas de información administrativa para la actividad editorial",
+     "Pungitore, J. L. (2007). Sistemas de información como herramienta competitiva. Un enfoque integrador. Buenos Aires, Temas."
+    ],
+    [
+     "Unidad 6: Sistemas de gestión, inteligencia de negocios y apoyo gerencial",
+     "Laudon, K. C. y Laudon, J. P. (2012). Sistemas de información gerencial. México, Pearson."
+    ],
+    [
+     "Unidad 6: Sistemas de gestión, inteligencia de negocios y apoyo gerencial",
+     "Gálvez Martínez, A. et al. (2017). Modelo de integración: inteligencia de negocios y gestión del conocimiento. Redes de Ingeniería, pp. 109-118. Universidad F. J. de Caldas."
+    ],
+    [
+     "Unidad 6: Sistemas de gestión, inteligencia de negocios y apoyo gerencial",
+     "León Viera, S. (2010). “La economía de la cultura y las industrias culturales. Gestión económico-financiera en la cultura”. Gutiérrez Menéndez, G. (comp.), Teoría y práctica de la gestión cultural. La Habana, CNSC."
+    ],
+    [
+     "Unidad 7: Infraestructura tecnológica e informacional para la organización",
+     "Gómez Vieites, A. y Suárez Rey, C. (2010). Sistemas de información: herramientas prácticas para la gestión. México, Alfaomega."
+    ],
+    [
+     "Unidad 7: Infraestructura tecnológica e informacional para la organización",
+     "Waldbott de Bassenheim, C. (2018). “Por qué invertir en tecnologías de información”. Revista Consejo, año VIII, núm. 48, junio."
+    ],
+    [
+     "Unidad 8: Estadística y visualización de información para la gestión editorial",
+     "Gómez, M. G. (2014). “Análisis estadístico y uso de gráficos”. Tecnologías de la información y las comunicaciones aplicadas a la administración y gestión editorial. Buenos Aires, Facultad de Filosofía y Letras (UBA)."
+    ],
+    [
+     "Unidad 8: Estadística y visualización de información para la gestión editorial",
+     "Sáez Vacas, F. (2009). Complejidad y tecnologías de la información. Madrid, Fundación para el Desarrollo de las Telecomunicaciones."
+    ],
+    [
+     "Unidad 9: Diseño y gestión de proyectos en la actividad editorial y cultural",
+     "Lledó, P. y Rivarola, G. (2007). Gestión de proyectos. Buenos Aires, Prentice Hall - Pearson."
+    ],
+    [
+     "Unidad 9: Diseño y gestión de proyectos en la actividad editorial y cultural",
+     "Ponjuán Dante, G. (1998). Gestión de información en las organizaciones: principios, conceptos y aplicaciones. Santiago de Chile, CECAPI."
+    ],
+    [
+     "Unidad 9: Diseño y gestión de proyectos en la actividad editorial y cultural",
+     "Project Management Institute (2017). Fundamentos para la dirección de proyectos (6ta. edición)."
+    ],
+    [
+     "Unidad 10: Innovación en inteligencia artificial, economía y comunicación digital",
+     "Hall, F. (2014). El negocio de la edición digital. México, Fondo de Cultura Económica."
+    ],
+    [
+     "Unidad 10: Innovación en inteligencia artificial, economía y comunicación digital",
+     "Rouhiainen, L. (2018). “Introducción a la inteligencia artificial”. En Inteligencia artificial, cap. 1 (pp. 15-32). Barcelona, Alienta."
+    ]
+   ]
+  },
+  {
+   "id": "0917",
+   "nombre": "Informática Aplicada a la Producción Editorial",
+   "total": 14,
+   "resumidos": 13,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 5: La producción de publicaciones digitales",
+     "SAN MARTÍN, P. (2003). Hipertexto. Seis propuestas para este milenio. Buenos Aires: La crujía."
+    ]
+   ]
+  },
+  {
+   "id": "0918",
+   "nombre": "Marketing Editorial",
+   "total": 85,
+   "resumidos": 0,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Canalicchio, P. (2020). Planificación estratégica. Definición de misión y visión en la industria editorial. Buenos Aires."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Canalicchio, P. (2021a). Primeros pasos hacia la reingeniería. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     ". (2021b). CX, marketing de experiencias. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     ". (2021c). El camino de las organizaciones. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Levy, A. (2013a). El mercado. En Mayonesa. Estrategia, cognición y poder competitivo. Granica."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     ". (2013b). Los molinos de la mente. En Mayonesa. Estrategia, cognición y poder competitivo. Granica."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Sosa Escudero, W. (2019a). Perdidos en el océano de datos. Big data, aprendizaje automático, ciencia de datos, estadística y otras yerbas. En Big Data. Breve manual para conocer la ciencia de datos que ya cambió nuestras vidas. Siglo veintiuno editores."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     ". (2019b). Livin´ la vida data. Historias de datos y algoritmos en la sociedad. En Big Data. Breve manual para conocer la ciencia de datos que ya cambió nuestras vidas. Siglo veintiuno editores."
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Valenzuela, M. (2020a). Orientación de las empresas. Evolución del concepto de orientación de las empresas: del producto a la experiencia. Buenos Aires"
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, marzo 23). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=h90V-OeBVLM"
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Valenzuela, M. [Marketing Editorial UBA]. (2021, marzo 23). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=A0jdA97Rn5g&t"
+    ],
+    [
+     "Unidad 1: PRINCIPALES CONCEPTOS",
+     "Cátedra Marketing Editorial [Marketing Editorial UBA]. (2021, marzo 30). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=C_URBkL_XME"
+    ],
+    [
+     "Unidad 2: MERCADOS DE CONSUMO – COMPORTAMIENTO DEL CONSUMIDOR",
+     "Canalicchio, P. (2021). Comportamiento del consumidor. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 2: MERCADOS DE CONSUMO – COMPORTAMIENTO DEL CONSUMIDOR",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, abril 12). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=vHqlo0zZogQ"
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     "Canalicchio, P. (2021). Análisis de entorno competitivo. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     "Canalicchio, P. (2021). Tendencias. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     "Canalicchio, P. (2021). Clasificación e interpretación de la información. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, abril 19). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=Tx93Uy_s8WQ&t"
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     ". [Marketing Editorial UBA]. (2021, abril 24). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=dOcw7wB8Hms"
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     ". [Marketing Editorial UBA]. (2021, mayo 2). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=MYZpiUZ0kZ0&t"
+    ],
+    [
+     "Unidad 3: ANÁLISIS DEL ENTORNO COMPETITIVO - ESCENARIOS",
+     "Beviglia, V., Canalicchio, P., Fazzioli, N., Valenzuela, M. (2 de agosto de 2023). La I.A. en el país de las maravillas [Taller virtual]. Cámara Argentina del Libro. https://youtu.be/2nTwLk3eLPg?si=O9VGfTZ3ddL4MZ7W"
+    ],
+    [
+     "Unidad 4: INVESTIGACIÓN COMERCIAL – INVESTIGACIÓN DE MERCADOS",
+     "Canalicchio, P. (2021). Investigación de mercado. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 4: INVESTIGACIÓN COMERCIAL – INVESTIGACIÓN DE MERCADOS",
+     "Cátedra de Marketing Editorial. (2020). Las editoriales emergentes argentinas. Buenos Aires."
+    ],
+    [
+     "Unidad 4: INVESTIGACIÓN COMERCIAL – INVESTIGACIÓN DE MERCADOS",
+     "Carponi Flores, J.C. [Marketing Editorial UBA]. (2021, mayo 10). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=GxYOAogmPFw"
+    ],
+    [
+     "Unidad 5: PLANIFICACIÓN Y DECISIONES ESTRATÉGICAS",
+     "Canalicchio, P.; et al. (2020). Gestión de catálogo. El portfolio en las organizaciones editoriales. Apunte de cátedra de Marketing Editorial."
+    ],
+    [
+     "Unidad 5: PLANIFICACIÓN Y DECISIONES ESTRATÉGICAS",
+     "Canalicchio, P. (2021). Diagnosticar entornos de alta complejidad. En Smart Marketing. Análisis estratégico en entornos complejos. LID."
+    ],
+    [
+     "Unidad 5: PLANIFICACIÓN Y DECISIONES ESTRATÉGICAS",
+     "Santesmases Mestre, M. (2000). El programa comercial. Planificación, organización y control de la estrategia de marketing. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "Unidad 5: PLANIFICACIÓN Y DECISIONES ESTRATÉGICAS",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, mayo 15). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=ZGC1_-jHVuA"
+    ],
+    [
+     "Unidad 5: PLANIFICACIÓN Y DECISIONES ESTRATÉGICAS",
+     "Valenzuela, M. [Marketing Editorial UBA]. (2021, mayo 6). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=3ucYRu4hhyY"
+    ],
+    [
+     "Unidad 6: DECISIONES SOBRE DESARROLLO DE PRODUCTOS EDITORIALES",
+     "Santesmases Mestre, M. (2000). Decisiones sobre producto I. Concepto de producto y marca. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "Unidad 6: DECISIONES SOBRE DESARROLLO DE PRODUCTOS EDITORIALES",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, mayo 18). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=Iy6aIfZ2nEM&t"
+    ],
+    [
+     "Unidad 7: DECISIONES DE COMUNICACIÓN",
+     "Santesmases Mestre, M. (2000a). Decisiones sobre promoción/comunicación I. Venta personal y marketing directo. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "Unidad 7: DECISIONES DE COMUNICACIÓN",
+     ". (2000b). Decisiones sobre promoción/comunicación II. Publicidad, relaciones públicas y promoción de ventas. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "Unidad 7: DECISIONES DE COMUNICACIÓN",
+     "Canalicchio, P. [Marketing Editorial UBA]. (2021, junio 7). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=xTzAY4pWptY"
+    ],
+    [
+     "Unidad 7: DECISIONES DE COMUNICACIÓN",
+     "Valenzuela, M. [Marketing Editorial UBA]. (2021, junio 2). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=QNRszOYnY0I"
+    ],
+    [
+     "Unidad 7: DECISIONES DE COMUNICACIÓN",
+     "Canalicchio, P. (27 de abril de 2023). Encuentro para libreros. Herramientas de marketing digital para potenciar las ventas en el canal librero. [Conferencia]. Fundación El Libro. https://www.youtube.com/watch?v=4VFpfxjw7MY"
+    ],
+    [
+     "Unidad 8: DECISIONES TÁCTICAS ECONÓMICAS – DECISIONES DE PRECIO",
+     "Santesmases Mestre, M. (2000). Decisiones sobre precios. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "Unidad 9: DECISIONES DE DISTRIBUCIÓN, LOGÍSTICA Y POSVENTA",
+     "Carponi Flores, J. C. (2009). Plan de distribución y logística. En Vicente, M. A. (Coord.), Marketing y competitividad. Nuevos enfoques para nuevas realidades. Pearson."
+    ],
+    [
+     "Unidad 9: DECISIONES DE DISTRIBUCIÓN, LOGÍSTICA Y POSVENTA",
+     "Dato, H. (2019). Las librerías de Buenos Aires. CEEED, FCE, UBA."
+    ],
+    [
+     "Unidad 9: DECISIONES DE DISTRIBUCIÓN, LOGÍSTICA Y POSVENTA",
+     "Dato, H. [Marketing Editorial UBA]. (2021, junio 14). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=8ySqJJc6O5A"
+    ],
+    [
+     "Unidad 9: DECISIONES DE DISTRIBUCIÓN, LOGÍSTICA Y POSVENTA",
+     "Cátedra Marketing Editorial. [Marketing Editorial UBA]. (2021, junio 14). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=RhFD-Q1GpWM (Conociendo librerías del mundo: Shakespeare and Co. - París)"
+    ],
+    [
+     "Unidad 9: DECISIONES DE DISTRIBUCIÓN, LOGÍSTICA Y POSVENTA",
+     "Cátedra Marketing Editorial. [Marketing Editorial UBA]. (2021, junio 14). [Archivo de video]. Recuperado de https://www.youtube.com/watch?v=sGtH_ehQWXI (Conociendo librerías del mundo: Akira - Madrid)"
+    ],
+    [
+     "Unidad 10: MARKETING DIRECTO Y MARKETING DIGITAL",
+     "Asociación Mexicana de Internet. (2015). Elementos del marketing digital. Recuperado de: https://www.asociaciondeinternet.mx/estudios/libro-de-marketing?Itemid="
+    ],
+    [
+     "Unidad 10: MARKETING DIRECTO Y MARKETING DIGITAL",
+     "Filiba, S. y Palmieri, R. (Eds.). Modalidades típicas del marketing directo e interactivo y sus usos más frecuentes. En Manual de marketing directo e interactivo. AMDIA."
+    ],
+    [
+     "Unidad 10: MARKETING DIRECTO Y MARKETING DIGITAL",
+     "Valenzuela, M. (2020). Comunicación Experiencial. Un mundo de sensaciones: cómo la comunicación experiencial y sensorial están conquistando la industria editorial. Buenos Aires."
+    ],
+    [
+     "General",
+     "Barthes, R. (1993). La cocina del sentido. En La aventura semiológica. Paidós."
+    ],
+    [
+     "General",
+     "Canalicchio, P. (2020). Planificación estratégica. Definición de misión y visión en la industria editorial. Buenos Aires."
+    ],
+    [
+     "General",
+     "Canalicchio, P. y Dato, H. et al. (2020). Decisión estratégica. Porfolio para empresas editoriales. Buenos Aires."
+    ],
+    [
+     "General",
+     "Carponi Flores, J. (2002). Breve introducción al marketing para editores. En De Sagastizábal, L. y Esteves Fros, F. (Comps.), El mundo de la edición de libros. Paidós."
+    ],
+    [
+     "General",
+     ". (2009a). Información e investigación comercial. En Vicente, M. A. (Coord.), Marketing y competitividad. Nuevos enfoques para nuevas realidades. Pearson."
+    ],
+    [
+     "General",
+     ". (2009b). Plan de distribución y logística. En Vicente, M. A. (Coord.), Marketing y competitividad. Nuevos enfoques para nuevas realidades. Pearson."
+    ],
+    [
+     "General",
+     "Cátedra de Marketing Editorial. (2020). Las editoriales emergentes argentinas. Buenos Aires."
+    ],
+    [
+     "General",
+     "Dato, H. (2019). Las librerías de Buenos Aires. CEEED, FCE, UBA."
+    ],
+    [
+     "General",
+     "Dujovne, A. (2018). Gutenberg atiende en Buenos Aires. La edición universitaria ante la concentración geográfica del mercado editorial argentino. Cuadernos del Centro de Estudios de Diseño y Comunicación, 21(85), 35-47."
+    ],
+    [
+     "General",
+     "Filiba, S. y Palmieri, R. (Eds.). Modalidades típicas del marketing directo e interactivo y sus usos más frecuentes. En Manual de marketing directo e interactivo. AMDIA."
+    ],
+    [
+     "General",
+     "Hamel, G. y Prahalad, C. (1995a). Salir de la rutina. En Compitiendo por el futuro. Ariel."
+    ],
+    [
+     "General",
+     ". (1995b). En qué se diferencia la competencia por el futuro. En Compitiendo por el futuro. Ariel."
+    ],
+    [
+     "General",
+     ". (1995c). Competir para prever el futuro de la industria. En Compitiendo por el futuro. Ariel."
+    ],
+    [
+     "General",
+     "Kotler, P. y Keller, K. (2012a). Identificación de segmentos de mercado y mercados meta. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     ". (2012b). Establecimiento de la estrategia de productos. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     ". (2012c). Desarrollo de estrategias y programas de precios. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     ". (2012d). Diseño y gestión de comunicaciones integradas de marketing. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     ". (2012e). Gestión de las comunicaciones masivas. Publicidad, promociones de ventas, eventos, experiencias y relaciones públicas. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     ". (2012f). Gestión de las comunicaciones personales. Marketing directo e interactivo, recomendación de boca en boca y ventas personales. En Dirección de marketing. Pearson."
+    ],
+    [
+     "General",
+     "Levy, A. (2013a). El mercado. En Mayonesa. Estrategia, cognición y poder competitivo. Granica."
+    ],
+    [
+     "General",
+     ". (2013b). Segmentación de mercado. En Mayonesa. Estrategia, cognición y poder competitivo. Granica."
+    ],
+    [
+     "General",
+     ". (2013c). Los molinos de la mente. En Mayonesa. Estrategia, cognición y poder competitivo. Granica."
+    ],
+    [
+     "General",
+     "Nanton, M. (2020). Encuestas por medios digitales: algunos consejos y buenas prácticas. Apunte de cátedra de Marketing Editorial."
+    ],
+    [
+     "General",
+     "Porter, M. E. (1992a). Acciones competitivas. En Estrategia competitiva. CECSA."
+    ],
+    [
+     "General",
+     "Santesmases Mestre, M. (2000a). Introducción y conceptos básicos. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000b). La dirección comercial. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000c). Segmentación del mercado. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000d). Comportamiento del consumidor. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000e). Decisiones sobre producto I. Concepto de producto y marca. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000f). Decisiones sobre producto II. Desarrollo y evolución del producto. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000g). Decisiones sobre precios. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000h). Decisiones sobre promoción/comunicación I. Venta personal y marketing directo. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000i). Decisiones sobre promoción/comunicación II. Publicidad, relaciones públicas y promoción de ventas. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     ". (2000j). El programa comercial. Planificación, organización y control de la estrategia de marketing. En Marketing. Conceptos y estrategias. Pirámide."
+    ],
+    [
+     "General",
+     "Sosa Escudero, W. (2019a). Perdidos en el océano de datos. Big Data, aprendizaje automático, ciencia de datos, estadística y otras yerbas. En Big Data. Breve manual para conocer la ciencia de datos que ya cambió nuestras vidas. Siglo veintiuno editores."
+    ],
+    [
+     "General",
+     "(2019b). Livin´ la vida data. Historias de datos y algoritmos en la sociedad. En Big Data. Breve manual para conocer la ciencia de datos que ya cambió nuestras vidas. Siglo veintiuno editores."
+    ],
+    [
+     "General",
+     "Valenzuela, M. (2020a). Orientación de las empresas. Evolución del concepto de orientación de las empresas: del producto a la experiencia. Buenos Aires."
+    ],
+    [
+     "General",
+     ". (2020b). Comunicación Experiencial. Un mundo de sensaciones: cómo la comunicación experiencial y sensorial están conquistando la industria editorial. Buenos Aires."
+    ],
+    [
+     "General",
+     ". (2020c). Creación y diseño de identidad de marca. Dos casos editoriales. Apunte de cátedra de Marketing Editorial."
+    ],
+    [
+     "General",
+     "Watzlawick, P. (1995). Algunos axiomas de la comunicación. En Teoría de la comunicación humana. Herder"
+    ]
+   ]
+  },
+  {
+   "id": "0919",
+   "nombre": "Derechos Editoriales y del Autor",
+   "total": 18,
+   "resumidos": 4,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "General",
+     "BORETTO, Mónica, “Los derechos de autor en la sociedad de la información” en Esteves F. y P. Piccolini (comp.) La edición de libros en tiempos de cambio, México, Paidós, 2017, págs. 243- 286."
+    ],
+    [
+     "General",
+     "EMERY, M.A. Propiedad Intelectual: Ley 11,723: Comentada, anotada y concordada con los Tratados Internacionales. Ed. Astrea, Bs.As., 1999."
+    ],
+    [
+     "General",
+     "LIPSZYC, Delia. Derecho de autor y derecho conexos. Buenos Aires, UNESCO‐CERLALC‐Zavalía, 1993."
+    ],
+    [
+     "General",
+     "LIPSZYC, Delia. Nuevos temas de derecho de autor y derechos conexos. Buenos Aires, Ed.UNESCO‐ CERLALC‐Zavalía, 2004. ."
+    ],
+    [
+     "General",
+     "Ley 22.195 (Convenio de Estocolmo)"
+    ],
+    [
+     "General",
+     "Ley 24.425 (Acuerdo sobre los ADPIC)"
+    ],
+    [
+     "General",
+     "Ley 25.140 [Convenio de Berna (Acta de París de 1971) y Tratados Internet de la OMPI‐ WCT y WPPT] Fuente: http://www.infoleg.gov.ar/"
+    ],
+    [
+     "General",
+     "Digital Millennium Copyright Act Of 1998 (Estados Unidos) Fuente: http://www.copyright.gov/legislation/dmca.pdf"
+    ],
+    [
+     "General",
+     "Directiva 2000/31/CE del Parlamento Europeo y del Consejo, de 8 de junio de 2000, relativa a determinados aspectos jurídicos de los servicios de la sociedad de la información, en particular el comercio electrónico en el mercado interior (Directiva sobre el comercio electrónico) (DO 2000, L 178, p . 1); Fuente: http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32000L0031:Es:HTML"
+    ],
+    [
+     "General",
+     "Directiva 2001/29/CE del Parlamento Europeo y del Consejo, de 22 de mayo de 2001 sobre la armonización de determinados aspectos de los derechos de autor y derechos afines en la sociedad de la información (DO 2001, L 167, p 10.); Fuente: http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2001:167:0010:0019:ES:PDF"
+    ],
+    [
+     "General",
+     "Directiva 2004/48/CE del Parlamento Europeo y del Consejo, de 29 de abril de 2004 sobre la observancia de los derechos de propiedad intelectual (DO 2004, L 157, p 45, y corrección de errores en DO 2004, L 195, p 16, y DO 2007.L 204, p 27).; Fuente: http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2004:157:0045:0086:ES:PDF"
+    ],
+    [
+     "General",
+     "Directiva 2002/58/CE del Parlamento Europeo y del Consejo, de 12 de julio de 2002, relativa al tratamiento de datos personales ya la protección de la intimidad en el sector de las comunicaciones (Directiva sobre la privacidad y las comunicaciones electrónicas) (DO 2002, L 201, p . 37); Fuente: http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2002:201:0037:0047:ES:PDF"
+    ],
+    [
+     "General",
+     "Directiva 2012/28/UE del Parlamento Europeo y del Consejo, de 25 de octubre de 2012, sobre ciertos usos autorizados de las obras huérfanas (2011) Fuente: http://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=COM:2011:0289:FIN:ES:PDF"
+    ],
+    [
+     "General",
+     "Directiva 2014/26/UE del Parlamento Europeo y del Consejo del 26 de febrero de 2014, relativa a la gestión colectiva y a la concesión de licencias multiterritoriales para su utilización en línea. Fuente: http://ec.europa.eu/internal_market/copyright/docs/management/com-2012-3722_en.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "0920",
+   "nombre": "Fundamentos de Diseño Gráfico para Editores",
+   "total": 25,
+   "resumidos": 1,
+   "en_proceso": 23,
+   "faltan": [
+    [
+     "Unidad 3",
+     "PELTA, Raquel, (2012). “El pensamiento tipográfico moderno”. Monográfica.com. Revista temática de diseño."
+    ]
+   ]
+  },
+  {
+   "id": "0921",
+   "nombre": "Edición Electrónica y Multimedia",
+   "total": 42,
+   "resumidos": 2,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1",
+     "Ambrosini, A. (2008). La cultura del entretenimiento: fenómeno mundial: el caso argentino (pp. 53–62). Nabuko."
+    ],
+    [
+     "Unidad 1",
+     "Borsuk A. (2018). El libro expandido. Variaciones, materialidad y experimentos (pp. 205-264). Ed. Ampersand."
+    ],
+    [
+     "Unidad 1",
+     "Chartier, R. (2021). Lectura y pandemia (1ª ed., pp. 11–27, 38–41). Katz Editores."
+    ],
+    [
+     "Unidad 1",
+     "Eco, U. (1968). Cahier de doléances y Defensa de la cultura de masas. En Apocalípticos e integrados (pp. 46–57). Lumen."
+    ],
+    [
+     "Unidad 1",
+     "Gil, M., & Rodríguez, J. (2011). El paradigma digital y sostenible del libro (pp. 29–44). Trama Editorial."
+    ],
+    [
+     "Unidad 1",
+     "Landow, G. (1995). El hipertexto y la teoría crítica. En Hipertexto: la convergencia de la teoría crítica contemporánea y la tecnología (pp. 13–49). Paidós."
+    ],
+    [
+     "Unidad 1",
+     "Murduchowicz, R. (2021). Competencias digitales. En Adolescentes, participación y ciudadanía digital (pp. 34–38). Fondo de Cultura Económica."
+    ],
+    [
+     "Unidad 1",
+     "Neri, C. (2002). Textos, tramas y dígitos. En Bytes y papel (pp. 12–40). Editando Lo Digital."
+    ],
+    [
+     "Unidad 1",
+     "Neri, C. (2012). Leer con los dedos. En Leer, escribir y compartir: Más allá de los temores de las industrias culturales (pp. 11–27). Biblos."
+    ],
+    [
+     "Unidad 1",
+     "Orihuela, J. L. (2002). Los nuevos paradigmas de la comunicación. En eCuaderno. https://www.ecuaderno.com/paradigmas/"
+    ],
+    [
+     "Unidad 1",
+     "Pellegrino, M. (2025). Nuevas competencias lectoras [Ficha de cátedra, material inédito]. Universidad de Buenos Aires / Cátedra Edición Electrónica y Multimedia."
+    ],
+    [
+     "Unidad 1",
+     "Pellegrino, M. (2020). El ejercicio en tiempo presente: Lectorcentrismo y autorcentrismo. En Del clic al tap (1ª ed.). LID Editorial. https://ar.bajalibros.com/library/publication/del-clic-al-tap"
+    ],
+    [
+     "Unidad 1",
+     "Pellegrino, M. (2020). Entretenimiento, cultura y doble clic. En Del clic al tap (1ª ed.). LID Editorial. https://ar.bajalibros.com/library/publication/del-clic-al-tap"
+    ],
+    [
+     "Unidad 1",
+     "Scolari, C. A. (2009). Media evolution: Sobre el origen de las especies mediáticas (pp. 32–53). La Marca Editora."
+    ],
+    [
+     "Unidad 2",
+     "Garrett, J. J. (2000). Los elementos de la experiencia del usuario. http://www.jjg.net/elements/translations/elements_es.pdf"
+    ],
+    [
+     "Unidad 2",
+     "Karpicius, A. (2016). Accesibilidad y diseño universal. En Del entretenimiento al conocimiento (pp. 32–45). Engranajes de la Cultura."
+    ],
+    [
+     "Unidad 2",
+     "Neri, C. (2005). El concepto de usabilidad y sus avatares. En No todo es click (pp. 17–45). Libros y Bytes."
+    ],
+    [
+     "Unidad 2",
+     "Pellegrino, M. (2020). El eTiempo: Una perspectiva de consumo. En Del clic al tap (1ª ed.). LID Editorial. https://ar.bajalibros.com/library/publication/del-clic-al-tap"
+    ],
+    [
+     "Unidad 2",
+     "Scolari, C. A. (2004). La ilusoria transparencia de las interfaces. En Hacer clic: Hacia una sociosemiótica de las interacciones digitales (pp. 21–38). Gedisa."
+    ],
+    [
+     "Unidad 3",
+     "Jenkins, H. (2003). Transmedia storytelling. MIT Technology Review. The MIT Press. https://www.technologyreview.com/2003/01/15/234540/transmedia-storytelling/"
+    ],
+    [
+     "Unidad 3",
+     "Jenkins, H. (2009). La guerra entre efectos y significados. En Fans, blogueros y videojuegos: La cultura de la colaboración (pp. 251–266). Paidós."
+    ],
+    [
+     "Unidad 3",
+     "Lecinski, J. (2011). El nuevo modelo mental. En Ganar en el momento cero de la verdad (pp. 15–22). Google."
+    ],
+    [
+     "Unidad 3",
+     "Lerner, H. (2015). La adolescencia en la contemporaneidad: Las tribus, los Ni-Ni, las generaciones X y Z. En Adolescentes jóvenes: Nuevos horizontes. Escuchar, interrogar, pensar (pp. 90–106). Buenos Aires, Argentina."
+    ],
+    [
+     "Unidad 3",
+     "Murduchowicz, R. (2018). Prólogo. En Cómo se informan los adolescentes en la era digital (pp. 9–19). Penguin Random House Grupo Editorial."
+    ],
+    [
+     "Unidad 3",
+     "Pardo Kuklinski, H. (2010). Bienvenidos al postdigitalismo. En Geekonomía: Un radar para producir en el postdigitalismo (pp. 19–36). Laboratori de Mitjans Interactius / Publicacions i Edicions de la Universitat de Barcelona."
+    ],
+    [
+     "Unidad 3",
+     "Prensky, M. (2001). Nativos digitales, inmigrantes digitales. On the Horizon, 9(5), 1–7."
+    ],
+    [
+     "Unidad 3",
+     "Scolari, C. A. (2013). ¿Qué son las narrativas transmedia? En Narrativas transmedia: Cuando todos los medios cuentan (pp. 21–58). Deusto."
+    ],
+    [
+     "Unidad 3",
+     "Scolari, C. A. (2008). This is the end: Las interminables discusiones sobre el fin de la televisión. La Trama de la Comunicación, pp. 289–308."
+    ],
+    [
+     "Unidad 3",
+     "Soto, R. (2016). Realidad virtual y gamificación: Lugar de empalme entre el entretenimiento y la educación. En Del entretenimiento al conocimiento (pp. 46–62). Engranajes de la Cultura."
+    ],
+    [
+     "Unidad 3",
+     "Toffler, A. (1980). El resurgimiento del prosumidor. En La tercera ola (pp. 171–185). Plaza & Janés."
+    ],
+    [
+     "Unidad 4",
+     "De Ugarte, D. (2006). El poder de las redes: Manual digital (pp. 89–95). Editorial De las Indias."
+    ],
+    [
+     "Unidad 4",
+     "Han, B. (2014). Sin mediación. En En el enjambre (pp. 22–27). Herder Editorial."
+    ],
+    [
+     "Unidad 4",
+     "Mallimaci, A. (2020). La pregunta por el medio. En Del clic al tap (1ª ed.). LID Editorial. https://ar.bajalibros.com/library/publication/del-clic-al-tap"
+    ],
+    [
+     "Unidad 4",
+     "Neri, C., & Pellegrino, M. (2006). Internet y la construcción del nuevo rol del periodista. En No todo es click. Libros y Bytes."
+    ],
+    [
+     "Unidad 4",
+     "Rodríguez, J. (2019). “El incierto surgimiento del Homo sapiens digital” en Primitivos de una nueva era (pp. 447–471). Tusquets."
+    ],
+    [
+     "Unidad 4",
+     "Van Dijck, J. (2016). El ecosistema de los medios conectivos: ¿Atrapados, cercados, sin salida? En La cultura de la conectividad: Una historia crítica de las redes sociales (pp. 251–283). Siglo Veintiuno Editores."
+    ],
+    [
+     "Unidad 5",
+     "Mouchon, E. El concepto “persona” y el concepto “escenario”. Orihuela, J. y Santos, M. (1999). Capítulos 2,3 y 4 en Introducción al diseño digital. Madrid, España: Anaya."
+    ],
+    [
+     "Unidad 5",
+     "Orihuela, J. y Santos. M. (2005). Guía para el diseño y evaluación de proyectos de comunicación digital. Guía para el desarrollo de un proyecto digital. Ficha de Cátedra."
+    ],
+    [
+     "Unidad 5",
+     "Encuesta Nacional de Consumos Culturales 2013/2023. Sistema de información cultural de Argentina. Dirección de Planificación y seguimiento de gestión. Ministerio de Cultura Argentina."
+    ],
+    [
+     "Unidad 5",
+     "Szpilbarg, D., & Mihal, I. (2024). Participación de las mujeres en el sector editorial latinoamericano. Centro Regional para el Fomento del Libro en América Latina y el Caribe (CERLALC). https://cerlalc.org/publicaciones/participacion-mujeres-sector-editorial/"
+    ]
+   ]
+  },
+  {
+   "id": "0922",
+   "nombre": "Edición de Publicaciones Periódicas",
+   "total": 33,
+   "resumidos": 19,
+   "en_proceso": 0,
+   "faltan": [
+    [
+     "Unidad 1: Introducción a la historia de la prensa y su regulación en la Argentina",
+     "Zabaljauregui, Esteban y Dobruskin, Mauro (2006) Historia y crítica de la circulación de publicaciones periódicas. Ficha de cátedra."
+    ],
+    [
+     "Unidad 3: El campo periodístico",
+     "AAVV (2006). “El desafío de la verdad” (Mesa Redonda 1) y “El desafío de la independencia” (Mesa Redonda 7) de Ponencias y Conferencias del Seminario Internacional Desafíos del Periodismo real, en Los Diarios en la Encrucijada del Siglo XXI, Buenos Aires, Clarín (págs. 27 a 45 y 157 a 178)."
+    ],
+    [
+     "Unidad 3: El campo periodístico",
+     "Foglia, Marcos. (2015) “El fin de la nostalgia y la gestión exitosa de medios digitales”, en Roitberg, G. Periodismo disruptivo, (págs. 25 a 31), La crujía."
+    ],
+    [
+     "Unidad 3: El campo periodístico",
+     "Pujol, Dolores (2015) “Algoritmos, editores y métricas en el negocio digital”, en Roitberg, G. Periodismo disruptivo, (págs. 64 a 68), La crujía."
+    ],
+    [
+     "Unidad 3: El campo periodístico",
+     "Dobruskin, Mauro (2021). Periodistas en Debate. Aportes al estudio del campo periodístico. Buenos Aires, Ediciones Imago Mundi."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Belchi, A. (2014) Teaser: La fuerza del primer impacto. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 216-221). Universidad Autónoma de Barcelona"
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Camus, J. C. (2009) Tienes cinco segundos. Creative Commons — Atribución NoComercial-CompartirIgual 2.0 Chile — CC BY-NC-SA 2.0 CL \"Tienes 5 segundos\" – en Tienes 5 SegundosLibro PDF | PDF (scribd.com) Capítulos 1 y 2."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Canavilhas, J. (2007) Investigaciones empíricas sobre webperiodismo: estado de la cuestión. En Webnoticia. Propuesta de modelo periodístico para la WWW. (pp. 79-95). Labcom."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Martínez, J. (2014) La glocalización: Acercando la información. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp.222-232). Universidad Autónoma de Barcelona."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Orihuela, J.L.: «Los nuevos paradigmas de la comunicación», en eCuaderno, 2002 (https://www.ecuaderno.com/paradigmas/)."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Ortuño, X. (2014) La portada: No ha muerto, se está reinventando. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 204-210). Universidad Autónoma de Barcelona"
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Salaverría, R. (2014) Cinco maneras infalibles de sacar de quicio a tu lector. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp. 167-176). Universidad Autónoma de Barcelona."
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Salaverría, R. (2019). “Digital journalism: 25 years of research. Review article”. El profesional de la información, v. 28, n. 1, e280101. https://doi.org/10.3145/epi.2019.ene.01"
+    ],
+    [
+     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
+     "Tabares Higuita, L.X. (2014) Las pirámides: las viejas y nuevas “construcciones” del ciberperiodismo. En J.M. Pérez Tornero & S. Tejedor (Eds.), Escribir para red (pp.197-203). Universidad Autónoma de Barcelona."
+    ]
+   ]
+  },
+  {
+   "id": "tal",
+   "nombre": "Teoría y Análisis Literario (Letras)",
+   "total": 40,
+   "resumidos": 0,
+   "en_proceso": 31,
+   "faltan": [
+    [
+     "Unidad I",
+     "Ludmer, J. Clases 1985. Algunos problemas de teoría literaria. (selección)"
+    ],
+    [
+     "Unidad I",
+     "Piglia, R. “Teoría del complot”"
+    ],
+    [
+     "Unidad I",
+     "Piglia, R. Formas breves (selección)"
+    ],
+    [
+     "Unidad I",
+     "Piglia, R. “El último lector”"
+    ],
+    [
+     "Unidad I",
+     "Panesi, J. (2014). La caja de herramientas o qué no hacer con la teoría literaria. El Taco En La Brea, 1(1), 322-333. https://doi.org/10.14409/tb.v1i1.4218"
+    ],
+    [
+     "Unidad I",
+     "Premat, J. Érase esta vez. Relatos de comienzo (selección)"
+    ],
+    [
+     "Unidad VI",
+     "Domínguez, N. “Teoría y crítica literaria feministas”"
+    ],
+    [
+     "Unidad VI",
+     "Richard, N. “Género”, Términos críticos de la sociología de la cultura"
+    ],
+    [
+     "Unidad VI",
+     "Richard, N. Feminismo, género y diferencias (selección)"
+    ]
+   ]
+  },
+  {
+   "id": "antropo",
+   "nombre": "Epistemología y Metodología (Antropología)",
+   "total": 40,
+   "resumidos": 3,
+   "en_proceso": 11,
+   "faltan": [
+    [
+     "Unidad III",
+     "BACON, F., Novum Organum, Buenos Aires, Ediciones Orbis, 1984, Libro Primero, (pp. 27–44)."
+    ],
+    [
+     "Unidad III",
+     "CHÂTELET, F. Una historia de la razón. Conversaciones con Émile Noël, Valencia, Pre-textos, 1998, caps. 1, 2 y 5."
+    ],
+    [
+     "Unidad III",
+     "KANT, I., Crítica de la razón pura [Trad. Pedro Ribas], Barcelona, RBA, 2004, Prefacio a la 2º edición."
+    ],
+    [
+     "Unidad III",
+     "NIETZSCHE, F., Sobre verdad y mentira en sentido extramoral, Madrid, Tecnos, 2005."
+    ],
+    [
+     "Unidad III",
+     "NIETZSCHE, F., “Cómo el ‘mundo verdadero’ acabó convirtiéndose en una fábula”. En: Crepúsculo de los ídolos, Madrid, Alianza, 2006, p. 57-58."
+    ],
+    [
+     "Unidad III",
+     "PLATÓN, Fedón, Madrid, Gredos, 1988, 64a-67d."
+    ],
+    [
+     "Unidad III",
+     "PLATÓN, República, Madrid, Gredos, 1988, VII, 514a - 519d."
+    ],
+    [
+     "Unidad IV",
+     "FOUCAULT, M., La verdad y las formas jurídicas, Barcelona, Gedisa, 1989, Primera conferencia, (pp. 13–33)."
+    ],
+    [
+     "Unidad IV",
+     "FOUCAULT, M., “Ciencia y saber”. En: La arqueología del saber, México, Siglo XXI, 1999."
+    ],
+    [
+     "Unidad IV",
+     "IBÁÑEZ, T., “Variaciones sobre el relativismo”, en: Municiones para disidentes, Barcelona, Gedisa, 2002."
+    ],
+    [
+     "Unidad IV",
+     "SCAVINO, D., “El giro lingüístico” En: La filosofía actual (Pensar sin certezas), Buenos Aires, Paidós, 2000."
+    ],
+    [
+     "Unidad V",
+     "FEDERICI, S. El patriarcado del salario: Críticas feministas al marxismo. Traficante de Sueños, 2018. (Selección)"
+    ],
+    [
+     "Unidad V",
+     "FEYERABEND, P., Contra el método, Buenos Aires, Ediciones Orbis, 1984, “Prefacio” (pp. 11–17), “Capítulo XI” (pp. 90–93) y “Capítulo XII” (pp. 94–105)."
+    ],
+    [
+     "Unidad V",
+     "GLAVICH, E., “Las ciencias sociales, entre la armonía y el conflicto”, en: compilación de Guiber, N. T. (editora), Ciencia: un camino entre continuidades y rupturas, Bs. As., Editorial Biblos, 2000."
+    ],
+    [
+     "Unidad V",
+     "KUHN, T. S., La estructura de las revoluciones científicas, México, F.C.E., 1995, “Introducción: un papel para la historia”, (pp. 20–32) y “Capítulo 12: La resolución de las revoluciones”, (pp. 224–246)."
+    ],
+    [
+     "Unidad V",
+     "OSORIO, J. “Crítica de la ciencia vulgar” y “Sobre epistemología y método en Marx” (cap. 1), en: Revista Herramienta, nº 26."
+    ],
+    [
+     "Unidad V",
+     "POPPER, K., “La lógica de las Ciencias Sociales” En: ADORNO, T. y otros, La disputa del positivismo en la sociología alemana, Barcelona, Grijalbo, 1973."
+    ],
+    [
+     "Unidad VI",
+     "ARANGO, G; PÉREZ, C. Atrapar lo invisible. Etnografía audiovisual y ficción. Anagramas Rumbos y Sentidos de la Comunicación, 2008, vol. 6, no 12."
+    ],
+    [
+     "Unidad VI",
+     "BOAS, F. La mentalidad del hombre primitivo y el progreso de la cultura. En: Cuestiones Fundamentales de Antropología Cultural. Solar/Hachette, (1964) [1911]. (Cap. XI: pp. 201‐227)"
+    ],
+    [
+     "Unidad VI",
+     "BOURGOIS, P. “Introducción”. En: En busca de respeto: vendiendo crack en Harlem. Siglo veintiuno editores, 2010."
+    ],
+    [
+     "Unidad VI",
+     "CLIFFORD, J. “Identidad en Mashpee”. Dilemas de la cultura Antropología. Literatura y arte en la perspectiva posmoderna. Gedisa, 1995."
+    ],
+    [
+     "Unidad VI",
+     "FASSIN, D. “Posfacio. La vida pública de los libros” En: Las fuerzas del orden. Buenos Aires: Siglo XXI, 2016."
+    ],
+    [
+     "Unidad VI",
+     "LÉVI-STRAUSS, C. “La ciencia de lo concreto” En: El pensamiento salvaje, México, FCE, 1999."
+    ],
+    [
+     "Unidad VI",
+     "TRINCHERO, H., Aromas de lo exótico (Retornos del objeto): para una crítica del objeto antropológico y sus modos de reproducción, Buenos Aires, Ed. SB, 2007. Parte I. Colonialidad: 1. De la colonialidad y el conocimiento antropológico 2. Del viaje y la reflexividad en la producción etnográfica 3. Sujeto, identidad, compromiso y distanciamiento."
+    ],
+    [
+     "Unidad VI",
+     "TURNER, V. “Símbolos en el ritual ndembu”. En: La selva de los símbolos. Siglo XXI, Madrid, 1999. (Cap. I)"
+    ],
+    [
+     "Unidad VI",
+     "WACQUANT, L. Entre las cuerdas: cuadernos de un aprendiz de boxeador. Buenos Aires: Siglo XXI, 2006."
+    ]
+   ]
   }
  ]
 }
