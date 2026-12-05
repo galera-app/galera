@@ -4,6 +4,9 @@
 const BRAND = { nombre: 'Galera', sitio: 'galera.com.ar', url: 'https://galera.com.ar/' };
 // Sistema de Galera: fondo blanco, tinta #212121, azul #0671E0, cinta de puntos arriba, «galera» en gótica con la g azul.
 const CV = { fondo: '#fff', tinta: '#212121', t2: '#4D4D4D', t3: '#717171', linea: '#E3E8EE', punto: '#ABBED1', acento: '#0671E0', mal: '#C33025' };
+// Lo mismo en el oscuro de la app (diseno/tokens.json, oscuro: bg, texto, texto2, tenue, borde, borde-campo, marca, mal), para
+// las tarjetas de Logros y Avance (bloque 10 de PLAN-COMPARTIR): misma pieza, otros tokens.
+const CV_OSCURO = { fondo: '#14171A', tinta: '#ECEFF1', t2: '#B7BDC4', t3: '#9AA1A9', linea: '#2E3338', punto: '#6B747D', acento: '#5AA9F5', mal: '#f08179' };
 const CV_FUENTE = '"Instrument Sans", system-ui, sans-serif', CV_GOTICA = '"UnifrakturMaguntia", "Times New Roman", serif';
 const CV_ARCADE = '"Jacquard 24", monospace'; // gótica pixelada de la imagen del desafío (recorte de 5 KB)
 // Las fuentes ya están en la página; esto solo pide que estén listas antes de dibujar.
@@ -15,14 +18,17 @@ function cvPuntos(c, x, y, w, h, color, p, r) {
   c.fillStyle = color;
   for (let j = 0; j + p <= h + 0.5; j += p) for (let i = 0; i + p <= w + 0.5; i += p) { c.beginPath(); c.arc(x + i + p / 2, y + j + p / 2, r, 0, 7); c.fill(); }
 }
-function cvBase(w, h) {
+function cvBase(w, h, K) {
+  K = K || CV;
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const c = cv.getContext('2d'); c.fillStyle = CV.fondo; c.fillRect(0, 0, w, h);
-  // Cinta de puntos que se apaga hacia la derecha, como en las imágenes del sitio.
+  const c = cv.getContext('2d'); c.fillStyle = K.fondo; c.fillRect(0, 0, w, h);
+  // Cinta de puntos en la tinta, que se apaga hacia la derecha, como en las imágenes del sitio.
+  c.fillStyle = K.tinta;
   for (let j = 0; j < 4; j++) for (let i = 0; i < w / 12; i++) {
     const a = Math.max(0, 1 - (i * 12) / (w * 0.6)) * 0.45;
-    if (a > 0.02) { c.fillStyle = `rgba(33,33,33,${a.toFixed(2)})`; c.beginPath(); c.arc(i * 12 + 6, j * 12 + 8, 3, 0, 7); c.fill(); }
+    if (a > 0.02) { c.globalAlpha = a; c.beginPath(); c.arc(i * 12 + 6, j * 12 + 8, 3, 0, 7); c.fill(); }
   }
+  c.globalAlpha = 1;
   return [cv, c];
 }
 function cvTexto(c, t, x, y, px, peso, color, align) {
@@ -36,31 +42,36 @@ function cvLineas(c, texto, maxW, px, peso) {
   return out;
 }
 // «galera» en gótica con la g azul; devuelve el ancho para poner algo al lado.
-function cvMarca(c, x, y, px, align) {
+function cvMarca(c, x, y, px, align, K) {
+  K = K || CV;
   c.font = `400 ${px}px ${CV_GOTICA}`; c.textBaseline = 'alphabetic';
   const g = c.measureText('g').width, r = c.measureText('alera').width;
   const x0 = align === 'right' ? x - g - r : x;
-  c.textAlign = 'left'; c.fillStyle = CV.acento; c.fillText('g', x0, y); c.fillStyle = CV.tinta; c.fillText('alera', x0 + g, y);
+  c.textAlign = 'left'; c.fillStyle = K.acento; c.fillText('g', x0, y); c.fillStyle = K.tinta; c.fillText('alera', x0 + g, y);
 }
-function cvPie(c, w, h) {
-  c.fillStyle = CV.linea; c.fillRect(80, h - 140, w - 160, 2);
-  cvMarca(c, 80, h - 52, 76);
-  cvTexto(c, BRAND.sitio, w - 80, h - 56, 30, 400, CV.t2, 'right');
+function cvPie(c, w, h, K) {
+  K = K || CV;
+  c.fillStyle = K.linea; c.fillRect(80, h - 140, w - 160, 2);
+  cvMarca(c, 80, h - 52, 76, 'left', K);
+  cvTexto(c, BRAND.sitio, w - 80, h - 56, 30, 400, K.t2, 'right');
 }
-// Tarjeta cuadrada con un dato grande al centro.
-function cvDato({ kicker, grande, lineas, barra }) {
-  const [cv, c] = cvBase(1080, 1080);
-  cvTexto(c, kicker.toUpperCase(), 80, 170, 30, 600, CV.t2);
-  cvTexto(c, grande, 80, 480, grande.length > 5 ? 180 : 240, 600, CV.tinta);
+// Tarjeta cuadrada con un dato grande al centro. K: CV (claro, el de siempre) o CV_OSCURO.
+function cvDato({ kicker, grande, lineas, barra }, K) {
+  K = K || CV;
+  const [cv, c] = cvBase(1080, 1080, K);
+  cvTexto(c, kicker.toUpperCase(), 80, 170, 30, 600, K.t2);
+  cvTexto(c, grande, 80, 480, grande.length > 5 ? 180 : 240, 600, K.tinta);
   if (barra != null) {
-    cvPuntos(c, 80, 530, 920, 27, CV.punto, 9, 3.4);
-    cvPuntos(c, 80, 530, Math.max(18, Math.round(920 * barra / 100 / 9) * 9), 27, CV.acento, 9, 3.4);
+    cvPuntos(c, 80, 530, 920, 27, K.punto, 9, 3.4);
+    cvPuntos(c, 80, 530, Math.max(18, Math.round(920 * barra / 100 / 9) * 9), 27, K.acento, 9, 3.4);
   }
   let y = barra != null ? 660 : 590;
-  lineas.forEach(([t, px, peso]) => { cvLineas(c, t, 920, px, peso).slice(0, 4).forEach(l => { cvTexto(c, l, 80, y, px, peso, peso < 600 ? CV.t2 : CV.tinta); y += px * 1.3; }); y += 10; });
-  cvPie(c, 1080, 1080);
+  lineas.forEach(([t, px, peso]) => { cvLineas(c, t, 920, px, peso).slice(0, 4).forEach(l => { cvTexto(c, l, 80, y, px, peso, peso < 600 ? K.t2 : K.tinta); y += px * 1.3; }); y += 10; });
+  cvPie(c, 1080, 1080, K);
   return cv;
 }
+// Para las piezas con selector de fondo que siguen en la tarjeta de siempre (Logros y Avance): el tema elegido en el diálogo.
+const cvDatoTema = d => (T, f, p) => cvDato(d, p && p.tema === 'oscuro' ? CV_OSCURO : CV);
 
 // ---------- línea de afiche (CP1 a CP5, 15/11/2026) ----------
 // Plan a un amigo y «Mi semana»: papel crudo o el oscuro de la app, lo elige quien comparte (CP4). Valores de los prototipos
@@ -296,8 +307,8 @@ function bloqueFinAuto(materia, apunte, bien, hechas, total) {
 // ---------- mi avance ----------
 function compartirAvance() {
   const p = progreso(), av = Math.round(p.total[0] * 100 / p.total[1]);
-  const cv = cvDato({ kicker: 'Mi carrera de Edición', grande: av + ' %', barra: av, lineas: [['Llevo el ' + av + ' % de la carrera.', 54, 700], [p.total[0] + ' de ' + p.total[1] + ' requisitos aprobados.', 38, 400]] });
-  abrirImagen(cv, { archivo: 'galera-avance.png', titulo: 'Mi avance', tipo: 'avance', id: String(av),
+  const d = { kicker: 'Mi carrera de Edición', grande: av + ' %', barra: av, lineas: [['Llevo el ' + av + ' % de la carrera.', 54, 700], [p.total[0] + ' de ' + p.total[1] + ' requisitos aprobados.', 38, 400]] };
+  abrirImagen(null, { archivo: 'galera-avance.png', titulo: 'Mi avance', tipo: 'avance', id: String(av), dibujar: cvDatoTema(d), formatos: false,
     intro: 'Solo el porcentaje: sin materias, notas ni nombre. Vos decidís si la compartís.', texto: `Llevo el ${av} % de la carrera de Edición. ${BRAND.url}`,
     alt: `Tarjeta: llevo el ${av} % de la carrera de Edición, ${p.total[0]} de ${p.total[1]} requisitos aprobados. Galera.` });
 }
@@ -902,8 +913,8 @@ function compartirLogro(id) {
   const g = logros().find(x => x.id === id);
   if (!g) return aviso('Ese logro todavía no está');
   if (id === 'mecenas') return compartirMecenas(g);
-  const cv = cvDato({ kicker: g.kicker, grande: g.grande, barra: g.barra == null ? null : g.barra, lineas: [[g.frase, 54, 700], [g.detalle || '', 36, 400]].filter(l => l[0]) });
-  abrirImagen(cv, { archivo: 'galera-logro-' + id + '.png', titulo: 'Mi logro', tipo: 'logro', id,
+  const d = { kicker: g.kicker, grande: g.grande, barra: g.barra == null ? null : g.barra, lineas: [[g.frase, 54, 700], [g.detalle || '', 36, 400]].filter(l => l[0]) };
+  abrirImagen(null, { archivo: 'galera-logro-' + id + '.png', titulo: 'Mi logro', tipo: 'logro', id, dibujar: cvDatoTema(d), formatos: false,
     intro: 'Solo el logro: sin materias, notas ni nombre. Vos decidís si lo compartís.', texto: g.texto,
     alt: `Tarjeta con el logro: ${g.frase} ${g.detalle || ''} Galera.` });
 }
