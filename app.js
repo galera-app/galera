@@ -1489,7 +1489,7 @@ const coberturaDe = id => (((D.resumenes || {}).cobertura) || []).find(c => c.id
 const pctCob = c => c.total ? Math.round(c.resumidos / c.total * 100) : 0;
 function listaFaltan(c) {
   return `<ul class="gl-faltan">${c.faltan.map(([u, t], i) => `<li>${u ? `<span class="gl-num">${esc(u)}</span> · ` : ''}${esc(t)}
-    <button class="gl-enlace" type="button" data-clic="mandarTexto" data-clic-a="[${arg(c.id)},${i}]">Tengo este texto</button></li>`).join('')}</ul>`;
+    <button class="gl-enlace" type="button" data-clic="mandarTexto" data-clic-a="[${arg(c.id)},${ja(i)}]">Tengo este texto</button></li>`).join('')}</ul>`;
 }
 function vCobertura() {
   const C = (D.resumenes || {}).cobertura || [];
