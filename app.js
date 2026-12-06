@@ -1459,7 +1459,7 @@ function vResumenes() {
     <div id="res-tarjetas" ${V.busq.trim().length >= 3 ? 'hidden' : ''}>
     <p class="gl-cuenta gl-m16">${solo ? `${R.materias.length} de ${total} materias` : `${total} materias`}</p>
     <ul class="gl-rejilla">${con}${sin}</ul>
-    <details class="gl-todos"><summary class="gl-enlace">Ver todos los apuntes</summary>${todos}</details></div></div>`;
+    <details class="gl-todos"><summary class="gl-enlace">Ver todos los apuntes</summary>${todos}</details>${vCobertura()}</div></div>`;
 }
 function vMateriaRes(m) {
   const preg = m.apuntes.reduce((t, a) => t + (a.preguntas || 0), 0), tit = 'Resúmenes de ' + m.nombre;
@@ -1469,8 +1469,7 @@ function vMateriaRes(m) {
       <button class="gl-btn gl-btn--sec" type="button" data-clic="qrRes" data-clic-a="[${arg(m.id)},${arg(tit)},${arg(m.id)}]" aria-label="Código QR de los resúmenes de ${esc(m.nombre)}">QR</button></div>
     <p class="gl-baja">Para ${esc(m.examen)} · ${m.anio} · ${m.apuntes.length} apunte${m.apuntes.length === 1 ? '' : 's'}${preg ? ` y ${preg} preguntas para autoevaluarte` : ''}${leidosDe(m) ? ` · ${leidosDe(m)} de ${m.apuntes.length} leídos` : ''}.</p>
     ${m.aviso ? `<div class="gl-aviso gl-m16" role="note"><div><b>Por verificar</b><span class="gl-chico">${esc(m.aviso)}</span></div></div>` : ''}
-    ${(m.faltan || []).length ? `<div class="gl-tarjeta gl-m16" role="note"><b>Textos que todavía no tengo</b><span class="gl-chico">Faltan en estos apuntes:</span>
-      <ul class="gl-faltan">${m.faltan.map(r => `<li>${esc(r)} <button class="gl-enlace" type="button" data-clic="tengoTexto" data-clic-a="[${arg(r)}]">¿Tenés este texto? Mandámelo</button></li>`).join('')}</ul></div>` : ''}
+    ${faltanMateria(m.id)}
     ${preg ? `<div class="gl-tarjeta gl-accion gl-m16"><div><b>Practicar</b><span class="gl-chico">${preg} preguntas de todos los apuntes, de a ${RONDA}: primero las que nunca te salieron o te salieron mal.</span></div>
       <button class="gl-btn" type="button" data-clic="empezarPractica" data-clic-a="[${arg(m.id)}]">Empezar</button></div>` : ''}
     ${m.id === '0911' ? `<div class="gl-tarjeta gl-accion gl-m16"><div><b>Arcade</b><span class="gl-chico">Una sala aparte y opcional, con puntos y récords: preguntas con tres vidas y racha, o tocar el error en un texto.</span></div>
@@ -1483,6 +1482,46 @@ function vMateriaRes(m) {
       <ul class="gl-libros">${m.pdfs.map(p => `<li><a href="/resumenes/${esc(encodeURI(p.archivo))}" target="_blank" rel="noopener">${esc(p.t)} (se abre aparte)</a></li>`).join('')}</ul></details>` : ''}
     <div class="gl-tarjeta gl-accion gl-m32"><div><b>¿Tenés tu propio resumen de esta materia?</b><span class="gl-chico">Sumalo para quien viene detrás. Lo reviso antes de publicarlo y te acredito si querés.</span></div>
       <button class="gl-btn gl-btn--sec" type="button" data-clic="sumarApunte" data-clic-a="[${arg(m.id)}]">Sumá tu resumen</button></div></div>`;
+}
+// ¿QUÉ TEXTOS FALTAN?: la bibliografía obligatoria de cada materia, con lo que ya está resumido y los PDF que me faltan
+// (resumenes/indice.json → cobertura; lo arma resumenes.py de 104 con fuentes/bibliografia/cobertura.json). «Tengo este texto» abre un mail a CONTACTO.
+const coberturaDe = id => (((D.resumenes || {}).cobertura) || []).find(c => c.id === id);
+const pctCob = c => c.total ? Math.round(c.resumidos / c.total * 100) : 0;
+function listaFaltan(c) {
+  return `<ul class="gl-faltan">${c.faltan.map(([u, t], i) => `<li>${u ? `<span class="gl-num">${esc(u)}</span> · ` : ''}${esc(t)}
+    <button class="gl-enlace" type="button" data-clic="mandarTexto" data-clic-a="[${arg(c.id)},${ja(i)}]">Tengo este texto</button></li>`).join('')}</ul>`;
+}
+function vCobertura() {
+  const C = (D.resumenes || {}).cobertura || [];
+  if (!C.length) return '';
+  const tot = C.reduce((a, c) => a + c.total, 0), res = C.reduce((a, c) => a + c.resumidos, 0), falt = C.reduce((a, c) => a + c.faltan.length, 0);
+  return `<section class="gl-cob gl-m32" id="faltan" aria-labelledby="cob-t"><h2 class="gl-t2" id="cob-t">¿Qué textos faltan?</h2>
+    <p class="gl-baja">De los ${tot} textos obligatorios de la carrera, ${res} ya están resumidos (${Math.round(res / tot * 100)} %). Para resumir el resto me faltan ${falt} PDF.
+      Si tenés alguno (el PDF, fotos o el link de dónde bajarlo), tocá «Tengo este texto» o escribime a <a class="gl-enlace" href="mailto:${CONTACTO}">${CONTACTO}</a>.
+      Lo uso solo para armar los resúmenes: la bibliografía no se publica.</p>
+    <ul class="gl-cob-lista">${C.map(c => `<li><details><summary><span class="gl-cob-nom">${esc(c.nombre)}</span>
+      <span class="meta gl-num">${pctCob(c)} % resumido${c.en_proceso ? ` · ${c.en_proceso} en proceso` : ''} · ${c.faltan.length ? `faltan ${c.faltan.length}` : 'no falta ninguno'}</span>
+      <span class="gl-barra-p" aria-hidden="true"><i data-est="width:${pctCob(c)}%"></i></span></summary>
+      ${c.faltan.length ? listaFaltan(c) : '<p class="gl-chico">Tengo todos los PDF de esta materia.</p>'}</details></li>`).join('')}</ul></section>`;
+}
+function faltanMateria(id) {
+  const c = coberturaDe(id);
+  if (!c || !c.faltan.length) return '';
+  return `<details class="gl-tarjeta gl-cob-mat gl-m16"><summary><b>Faltan ${c.faltan.length} textos de la bibliografía</b>
+    <span class="gl-chico">Está resumido el ${pctCob(c)} % de los textos obligatorios. ¿Tenés alguno de los que faltan? Mandámelo.</span></summary>${listaFaltan(c)}</details>`;
+}
+function mandarTexto(id, i) {
+  const c = coberturaDe(id), f = c && c.faltan[i];
+  if (!f) return;
+  medir('tengo_texto', { item_id: id });
+  const asunto = 'Tengo un texto para los resúmenes de ' + c.nombre;
+  const cuerpo = `Hola, tengo este texto de ${c.nombre}${f[0] ? ' (' + f[0] + ')' : ''}:
+
+${f[1]}
+
+Te lo adjunto (o te paso el link):
+`;
+  location.href = 'mailto:' + CONTACTO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
 }
 const leidosDe = m => m.apuntes.filter(a => E.leidos[m.id + '/' + a.id]).length;
 function avanceLectura(m) {
@@ -2417,7 +2456,7 @@ Object.assign(ACC, {
   marcaRapida: (...a) => marcaRapida(...a), marcarLectura: (...a) => marcarLectura(...a), marcarLeido: (...a) => marcarLeido(...a),
   marcarRapido: (...a) => marcarRapido(...a), mesaAMisFechas: (...a) => mesaAMisFechas(...a), notaComoAplazo: (...a) => notaComoAplazo(...a),
   notaExamen: (...a) => notaExamen(...a), nuevaRonda: (...a) => nuevaRonda(...a), pedirBaja: (...a) => pedirBaja(...a),
-  pedirResumen: (...a) => pedirResumen(...a), ponerBib: (...a) => ponerBib(...a), ponerPerfil: (...a) => ponerPerfil(...a),
+  pedirResumen: (...a) => pedirResumen(...a), mandarTexto: (...a) => mandarTexto(...a), ponerBib: (...a) => ponerBib(...a), ponerPerfil: (...a) => ponerPerfil(...a),
   ponerTema: (...a) => ponerTema(...a), prepararReto: (...a) => prepararReto(...a), quieroCursar: (...a) => quieroCursar(...a),
   quitarCanal: (...a) => quitarCanal(...a), quitarCmp: (...a) => quitarCmp(...a), quitarCr: (...a) => quitarCr(...a), render: (...a) => render(...a),
   responder: (...a) => responder(...a), responderPrac: (...a) => responderPrac(...a), salirEjemplo: (...a) => salirEjemplo(...a),

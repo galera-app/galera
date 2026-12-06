@@ -575,6 +575,14 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-accion .gl-chico{display:block}
 .gl-faltan{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .gl-faltan li{font:400 var(--t-sm)/20px var(--gl-sans);color:var(--texto2)}
+/* ¿Qué textos faltan? (Resúmenes): una fila plegable por materia con su avance, y la lista con «Tengo este texto» */
+.gl-cob-lista{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--borde)}
+.gl-cob-lista>li{border-bottom:1px solid var(--borde)}
+.gl-cob-lista summary{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:12px 0;cursor:pointer}
+.gl-cob-lista summary .gl-barra-p{grid-column:1/-1;margin-top:4px}
+.gl-cob-nom{font:600 var(--t-base)/24px var(--gl-sans);color:var(--texto)}
+.gl-cob-lista .gl-faltan{margin:0 0 16px;gap:8px}
+.gl-cob-mat>summary{cursor:pointer;display:grid;gap:4px}
 .gl-res .gl-aviso{align-items:flex-start}
 .gl-todos{margin:32px 0 0}
 .gl-todos>summary{cursor:pointer;list-style:revert}
