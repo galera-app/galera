@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v204 · 2026-12-06
+- Logros y Avance: la tarjeta también en oscuro (bloque 10 de compartir); el selector Clara / Oscura del diálogo vale para Mis logros y Compartir mi avance. Solo formato cuadrado. Novedad v204 en borrador (voz de Fidel).
+
 ## v203 · 2026-12-06
 - Contratos: respuestas C1 a C4 (arts. 1252, 1743 y 1768 en la responsabilidad del corrector; sale el 1614 de la retribución; Ley 22.399 cotejada en argentina.gob.ar). Novedad v203 en borrador (voz de Fidel).
 
