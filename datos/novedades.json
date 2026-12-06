@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 203,
+   "fecha": "2026-12-06",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Contratos: normas citadas al día",
+   "texto": "Ajustamos las normas citadas en los contratos. La responsabilidad del corrector remite a los arts. 1743 y 1768 del Código, la retribución deja de citar el art. 1614 y la Ley del ISBN ya trae su texto oficial. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/"
+  },
+  {
    "v": 202,
    "fecha": "2026-12-06",
    "tipo": "resumenes",

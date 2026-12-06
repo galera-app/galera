@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v203 · 2026-12-06
+- Contratos: respuestas C1 a C4 (arts. 1252, 1743 y 1768 en la responsabilidad del corrector; sale el 1614 de la retribución; Ley 22.399 cotejada en argentina.gob.ar). Novedad v203 en borrador (voz de Fidel).
+
 ## v202 · 2026-12-06
 - Resúmenes: sección «¿Qué textos faltan?» al final de `/r/` (`vCobertura()` en `app.js`, ancla `#faltan`). Por materia, una fila plegable con el porcentaje de la bibliografía obligatoria que ya está resumido, los textos con PDF en proceso y la lista de los que faltan, por unidad. Cada texto lleva «Tengo este texto» (`mandarTexto()`, acción nueva), que abre un mail a `hola@galera.com.ar` con el asunto y la cita completos (evento `tengo_texto`). En la página de cada materia, el recuadro «Textos que todavía no tengo» (campo `faltan`, que salía de las listas cortas `falta` de la bibliografía) pasa a `faltanMateria()`, con la misma lista, plegada. Los datos van en `resumenes/indice.json` → `cobertura` (16 materias, 594 textos obligatorios, 155 resumidos): los arma `resumenes.py` de 104 con `fuentes/bibliografia/cobertura.json`, que sale del inventario de la bibliografía. Estilos `.gl-cob-*` en `componentes.css`. Novedad v202 en borrador (voz de Fidel).
 
