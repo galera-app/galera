@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v205 · 2026-12-06
+- Vistas previas: 32 og:image (1200x630) pasan al diseño del 15/11 (capitular pegada, título en dos renglones, dibujo por sección y galera.com.ar); Inicio lleva la bajada nueva y los lomos; alt_og_home actualizado. Novedad v205 en borrador (voz de Fidel).
+
 ## v204 · 2026-12-06
 - Logros y Avance: la tarjeta también en oscuro (bloque 10 de compartir); el selector Clara / Oscura del diálogo vale para Mis logros y Compartir mi avance. Solo formato cuadrado. Novedad v204 en borrador (voz de Fidel).
 
