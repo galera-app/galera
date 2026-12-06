@@ -110,14 +110,14 @@
      "id": "e12-impersonalidad-y-usos-de-se",
      "t": "Impersonalidad, sujetos arbitrarios y usos de *se*",
      "clave": "T11",
-     "min": 25,
+     "min": 19,
      "preguntas": 14
     },
     {
      "id": "e13a-locutor-ethos-y-generos-editoriales-tosi",
      "t": "Construcción del locutor, destinatario y ethos autoral; géneros editoriales",
      "clave": "T12a",
-     "min": 19,
+     "min": 18,
      "preguntas": 14
     },
     {
@@ -138,21 +138,21 @@
      "id": "g-gerundios-usos-y-tipos",
      "t": "Gerundios: usos correctos e incorrectos, tipos de gerundio",
      "clave": "T12c",
-     "min": 17,
+     "min": 12,
      "preguntas": 15
     },
     {
      "id": "m-tiempo-modo-condicionales-y-estructura-argumental",
      "t": "Tiempo, modo y aspecto: correlación, modalidad, aspectualidad, condicionales y estructura argumental",
      "clave": "T10c",
-     "min": 16,
+     "min": 13,
      "preguntas": 15
     },
     {
      "id": "d-determinativos-subjetivemas-y-convenciones-editoriales",
      "t": "Determinativos, subjetivemas y convenciones editoriales",
      "clave": "T05b",
-     "min": 15,
+     "min": 14,
      "preguntas": 15
     },
     {
@@ -686,7 +686,7 @@
   },
   {
    "id": "0916",
-   "nombre": "Informática para la Administración Editorial",
+   "nombre": "Informática Aplicada a la Administración Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -720,7 +720,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro de parcial (Informática para la Administración Editorial, 0916)",
+     "t": "Simulacro de parcial (Informática Aplicada a la Administración Editorial, 0916)",
      "clave": "Z",
      "min": 5,
      "preguntas": 0
@@ -737,7 +737,7 @@
   },
   {
    "id": "0917",
-   "nombre": "Informática para la Producción Editorial",
+   "nombre": "Informática Aplicada a la Producción Editorial",
    "anio": 2026,
    "examen": "los parciales",
    "apuntes": [
@@ -799,7 +799,7 @@
     },
     {
      "id": "z-simulacro",
-     "t": "Simulacro integrador (Informática para la Producción Editorial, 0917)",
+     "t": "Simulacro integrador (Informática Aplicada a la Producción Editorial, 0917)",
      "clave": "Z",
      "min": 4,
      "preguntas": 0
