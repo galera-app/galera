@@ -1,6 +1,6 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
-## v209 · 2026-12-06
+## v209 · 2026-12-07
 - Página /suscribirse/ (sin enlazar y con noindex hasta decidir desde dónde se llega): formulario de novedades con perfil y temas, portada con marco de hiedra animado dibujado en canvas y libro hojeable en three.js (servido desde el sitio, ya no desde un CDN). Perfil de CSP propio en marco/sitio.json (connect-src al buzón de Apps Script) y mapeado en tools/armar.py. Novedad v209 en borrador (voz de Fidel).
 
 ## v208 · 2026-12-07
