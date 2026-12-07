@@ -623,6 +623,11 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-donar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
 .gl-donar code{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font:500 var(--t-sm)/20px var(--gl-sans)}
 .gl-sost .gl-doc{margin-top:32px}
+/* Retrato de letras (fijados.py de 104): máscara pintada con el texto */
+.gl-retrato{--m:url(/img/retrato-fidel.webp);float:right;width:min(50%,360px);aspect-ratio:1;margin:0 0 16px 24px;background:var(--texto);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+:root[data-theme="dark"] .gl-retrato{--m:url(/img/retrato-fidel-oscuro.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gl-retrato{--m:url(/img/retrato-fidel-oscuro.webp)}}
+@media (max-width:600px){.gl-retrato{float:none;display:block;width:100%;margin:0 0 16px}}
 .gl-bib .gl-barra--b{margin-top:16px}
 /* Glosario */
 .gl-glo-pag,.gl-dir-pag{display:flex;flex-wrap:wrap;gap:32px 24px;align-items:flex-start;margin-top:40px}

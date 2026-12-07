@@ -74,14 +74,14 @@ function cvDato({ kicker, grande, lineas, barra }, K) {
 const cvDatoTema = d => (T, f, p) => cvDato(d, p && p.tema === 'oscuro' ? CV_OSCURO : CV);
 
 // ---------- línea de afiche (CP1 a CP5, 15/11/2026) ----------
-// Plan a un amigo y «Mi semana»: papel crudo o el oscuro de la app, lo elige quien comparte (CP4). Valores de los prototipos
+// Plan a un amigo y «Mi semana»: el blanco del sitio (antes papel crudo; 7/12/2026) o el oscuro de la app, lo elige quien comparte (CP4). Valores de los prototipos
 // de propuestas/2026-11-12-materia-aprobada/lienzo/ (plan_amigo.py, mi_semana.py, compartir_oscuro.py).
 // grab: el grabado de fondo; t3: texto tenue; mezcla: cuánto del pigmento va en el fondo de un bloque; modo: cómo se apoya la
 // capitular azul sobre el grabado; grano: opacidad del ruido de papel; kicker: la línea en versalitas; sub: el horario dentro de
 // un bloque; bloqueTinta: la sigla del bloque va en tinta (oscuro) o en su pigmento (claro).
 const CV_TEMA = {
-  claro: { papel: '#EEE6D3', tinta: '#1E1B18', azul: '#0671E0', azulTexto: '#0560C8', grab: '#9A8F7C', t3: '#6B6458', gris: '#C9C2B4',
-    linea: 'rgba(30,27,24,.12)', regular: '#B9860A', mezcla: 0.28, modo: 'multiply', grano: 0.25, kicker: '#E0412C', sub: '#4A443B', bloqueTinta: false },
+  claro: { papel: '#FFFFFF', tinta: '#212121', azul: '#0671E0', azulTexto: '#0560C8', grab: '#9AA1A9', t3: '#666666', gris: '#C8CDD2',
+    linea: 'rgba(33,33,33,.12)', regular: '#B9860A', mezcla: 0.28, modo: 'multiply', grano: 0, kicker: '#E0412C', sub: '#4D4D4D', bloqueTinta: false },
   oscuro: { papel: '#14171A', tinta: '#ECEFF1', azul: '#5AA9F5', azulTexto: '#5AA9F5', grab: '#59626A', t3: '#A3ABB1', gris: '#A3ABB1',
     linea: 'rgba(236,239,241,.14)', regular: '#D9B04E', mezcla: 0.42, modo: 'screen', grano: 0.08, kicker: '#F07A63', sub: '#A3ABB1', bloqueTinta: true },
 };
@@ -141,8 +141,8 @@ function cvPie2(c, w, h, T, chico) {
 // Diseño B de propuestas/2026-11-15-mecenas/mecenas2.py (comp_b). Sin monto ni nombre de quien aporta.
 const CV_ORO = [[0, '#7A5A16'], [0.28, '#D9B04E'], [0.45, '#F3DC8C'], [0.62, '#B88A2A'], [0.8, '#E8C66A'], [1, '#7A5A16']];
 const CV_MECENAS = {
-  1: { papel: '#EEE6D3', tinta: '#1E1B18', grab: '#E0412C', acento: '#E0412C', azul: '#0671E0', pigmento: 'bermellón' },
-  2: { papel: '#F2ECE6', tinta: '#231A20', grab: '#7B2D5E', acento: '#7B2D5E', azul: '#0671E0', pigmento: 'púrpura de múrice' },
+  1: { papel: '#FFFFFF', tinta: '#212121', grab: '#E0412C', acento: '#E0412C', azul: '#0671E0', pigmento: 'bermellón' },
+  2: { papel: '#FFFFFF', tinta: '#231A20', grab: '#7B2D5E', acento: '#7B2D5E', azul: '#0671E0', pigmento: 'púrpura de múrice' },
   3: { papel: '#14213D', tinta: '#F4EBD6', grab: CV_ORO, acento: '#D9B04E', azul: '#5AA9F5', pigmento: 'oro sobre ultramar' },
 };
 // Degradé a 135° como el linear-gradient de CSS: la línea pasa por el centro y llega a las esquinas.
@@ -601,7 +601,7 @@ async function imagenPlan() {
 // ---------- materia aprobada: el ejemplar (paso 19) ----------
 // Sorteo y reglas en ejemplar.js (NIVELES.md). La pieza porta tiradas.py y pigmentos.py de propuestas/2026-11-12-materia-aprobada/lienzo/:
 // el grabado sorteado en el pigmento (en oro, con degradé, si es numerado), la inicial gótica en azul, la cinta punteada,
-// «Aprobé {materia}», «Materia aprobada» y la etiqueta «{Nivel} · {pigmento}». El numerado suma filete doble y «Ejemplar N.º N».
+// «Aprobé {materia}» y «Materia aprobada» (la etiqueta «{Nivel} · {pigmento}» salió de la imagen el 7/12: no se entendía; queda en el diálogo). El numerado suma filete doble y «Ejemplar N.º N».
 const datosEjemplar = () => Promise.all([cargarPigmentos(), cargarGrabados()]);
 const aprobadaSin = id => (E.materias[id] || {}).estado === 'aprobada' && !E.materias[id].ejemplar;
 // Sortea y guarda el ejemplar de las aprobadas que no lo tienen: al aprobar, o la primera vez que se mira una de antes de v180.
@@ -616,14 +616,15 @@ const nombreAprobada = id => { const m = datosMateria(id); return m ? nombreDe(m
 const inicial = s => (String(s).match(/\p{L}/u) || ['G'])[0].toUpperCase();
 const esOscuro = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 < 128; };
 // Tema de la pieza: lo pone el pigmento (papel, inicial y tinta), no la elección clara u oscura.
-const temaEjemplar = pig => { const os = esOscuro(pig.papel); return { papel: pig.papel, tinta: os ? '#F4EBD6' : '#1E1B18', azul: pig.azul, grano: os ? 0.08 : 0.3 }; };
+const temaEjemplar = pig => { const os = esOscuro(pig.papel); return { papel: pig.papel, tinta: os ? '#F4EBD6' : '#212121', azul: pig.azul, grano: os ? 0.08 : pig.papel === '#FFFFFF' ? 0 : 0.3 }; };
 const tintaEjemplar = pig => pig.nivel === 'numerado' ? (k, w, h) => cvDegrade(k, w, h, CV_ORO) : pig.hex;
 // Medidas: la historia es la de tiradas.py; el post (1080×1350) la comprime a lo alto.
+// k y l («Materia aprobada» y «Ejemplar N.º»): 40 px, el paso de bajada de la escala de las piezas (base 30, razón 4:3); con 22 a 30 no se leían en el celular.
 const GEO_EJEMPLAR = {
   historia: { H: 1920, gl: -200, gt: 260, gw: 780, gh: 1300, px: -330, py: 1420, ps: 1250, cinta: [[720, 0], [720, 420], [470, 420], [470, 1460], [0, 1460]],
-    x: 600, tt: 560, ts: 118, talto: 520, tmin: 50, k: 24, l: 30, sep: 40 },
+    x: 600, tt: 560, ts: 118, talto: 520, tmin: 50, k: 40, l: 40, sep: 40 },
   post: { H: 1350, gl: -170, gt: 150, gw: 700, gh: 1000, px: -280, py: 1080, ps: 1000, cinta: [[700, 0], [700, 260], [450, 260], [450, 1100], [0, 1100]],
-    x: 580, tt: 330, ts: 104, talto: 430, tmin: 46, k: 22, l: 28, sep: 32 },
+    x: 580, tt: 330, ts: 104, talto: 430, tmin: 46, k: 40, l: 40, sep: 32 },
 };
 const LITERATA = '"Literata", Georgia, serif';
 function cvEjemplar(id) {
@@ -659,9 +660,8 @@ function cvEjemplar(id) {
     }
     ls.forEach((l, i) => cvArriba(c, l, g.x, g.tt + i * px, px, 600, T.tinta, { esp: -0.035, max: W }));
     let y = g.tt + ls.length * px + g.sep;
-    cvArriba(c, 'Materia aprobada', g.x + 4, y, g.k, 600, pig.hex, { esp: 0.12, max: W });
-    y += g.k * 1.7;
-    cvPartir(c, Ejemplar.etiqueta(pig), W, `italic 400 ${g.l}px ${LITERATA}`).forEach(l => { cvArriba(c, l, g.x + 4, y, g.l, 'italic 400', T.tinta, { fam: LITERATA }); y += g.l * 1.35; });
+    cvArriba(c, 'Materia aprobada', g.x + 4, y, g.k, 600, pig.hex, { esp: 0.02, max: W });
+    y += g.k * 1.3;
     if (num) {
       cvArriba(c, 'Ejemplar N.º ' + r.n, g.x + 4, y + g.l * 0.9, g.l, 400, pig.hex, { fam: LITERATA });
       c.save(); c.globalAlpha = 0.8; c.strokeStyle = pig.hex;
@@ -684,8 +684,8 @@ async function abrirEjemplar(id) {
   abrirImagen(null, { archivo: 'galera-aprobe-' + id + '.png', titulo: 'Tu ejemplar', tipo: 'ejemplar', id, dibujar: cvEjemplar(id), temas: false,
     formatos: [['post', 'Post'], ['historia', 'Historia']],
     // TEXTOS PROVISORIOS (paso 19): esperan la voz de Fidel.
-    intro: etiqueta + '. Se sorteó al aprobar y queda con la materia.', texto: 'Aprobé ' + nombre + '. Mi ejemplar: ' + etiqueta + '. ' + BRAND.url,
-    alt: 'Aprobé ' + nombre + '. Ejemplar: ' + etiqueta + '.',
+    intro: etiqueta + '. Se sorteó al aprobar y queda con la materia.', texto: 'Aprobé ' + nombre + '. ' + BRAND.url,
+    alt: 'Aprobé ' + nombre + '.' + (r.n ? ' Ejemplar N.º ' + r.n + '.' : ''),
     botones: (r.retiro ? `<button class="btn lin" type="button" ${dAcc('retirarEjemplar', id)}>Volver a tirar (una sola vez)</button>` : '')
       + `<button class="btn lin" type="button" ${dAcc('abrirAlbum')}>Ver el álbum</button>` });
 }
