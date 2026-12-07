@@ -619,11 +619,12 @@ const esOscuro = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slic
 const temaEjemplar = pig => { const os = esOscuro(pig.papel); return { papel: pig.papel, tinta: os ? '#F4EBD6' : '#212121', azul: pig.azul, grano: os ? 0.08 : pig.papel === '#FFFFFF' ? 0 : 0.3 }; };
 const tintaEjemplar = pig => pig.nivel === 'numerado' ? (k, w, h) => cvDegrade(k, w, h, CV_ORO) : pig.hex;
 // Medidas: la historia es la de tiradas.py; el post (1080×1350) la comprime a lo alto.
+// k y l («Materia aprobada» y «Ejemplar N.º»): 40 px, el paso de bajada de la escala de las piezas (base 30, razón 4:3); con 22 a 30 no se leían en el celular.
 const GEO_EJEMPLAR = {
   historia: { H: 1920, gl: -200, gt: 260, gw: 780, gh: 1300, px: -330, py: 1420, ps: 1250, cinta: [[720, 0], [720, 420], [470, 420], [470, 1460], [0, 1460]],
-    x: 600, tt: 560, ts: 118, talto: 520, tmin: 50, k: 24, l: 30, sep: 40 },
+    x: 600, tt: 560, ts: 118, talto: 520, tmin: 50, k: 40, l: 40, sep: 40 },
   post: { H: 1350, gl: -170, gt: 150, gw: 700, gh: 1000, px: -280, py: 1080, ps: 1000, cinta: [[700, 0], [700, 260], [450, 260], [450, 1100], [0, 1100]],
-    x: 580, tt: 330, ts: 104, talto: 430, tmin: 46, k: 22, l: 28, sep: 32 },
+    x: 580, tt: 330, ts: 104, talto: 430, tmin: 46, k: 40, l: 40, sep: 32 },
 };
 const LITERATA = '"Literata", Georgia, serif';
 function cvEjemplar(id) {
@@ -659,8 +660,8 @@ function cvEjemplar(id) {
     }
     ls.forEach((l, i) => cvArriba(c, l, g.x, g.tt + i * px, px, 600, T.tinta, { esp: -0.035, max: W }));
     let y = g.tt + ls.length * px + g.sep;
-    cvArriba(c, 'Materia aprobada', g.x + 4, y, g.k, 600, pig.hex, { esp: 0.12, max: W });
-    y += g.k * 1.7;
+    cvArriba(c, 'Materia aprobada', g.x + 4, y, g.k, 600, pig.hex, { esp: 0.02, max: W });
+    y += g.k * 1.3;
     if (num) {
       cvArriba(c, 'Ejemplar N.º ' + r.n, g.x + 4, y + g.l * 0.9, g.l, 400, pig.hex, { fam: LITERATA });
       c.save(); c.globalAlpha = 0.8; c.strokeStyle = pig.hex;
