@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 207,
+   "fecha": "2026-12-07",
+   "tipo": "resumenes",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Gracias, Sofía: llegaron 23 textos de Edición Electrónica y Multimedia",
+   "texto": "Sofía nos pasó la carpeta con casi todos los textos de Edición Electrónica y Multimedia, y ya los estamos convirtiendo en resúmenes. Gracias, Sofía. En «¿Qué textos faltan?» (Resúmenes) esos textos pasaron a «en proceso». Si vos tenés alguno de los que siguen faltando, tocá «Tengo este texto». (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/r/#faltan"
+  },
+  {
    "v": 206,
    "fecha": "2026-12-07",
    "tipo": "resumenes",

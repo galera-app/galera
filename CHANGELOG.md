@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v207 · 2026-12-07
+- Resúmenes: `resumenes/indice.json` (`cobertura`) al día con `fuentes/bibliografia/cobertura.json`: 15 textos de Edición Electrónica y Multimedia que pasó Sofía pasan a «en proceso» en «¿Qué textos faltan?» (siguen faltando Landow, Scolari 2009 y 2013 y Chartier 2021, porque los PDF vienen incompletos o son otro texto). Sin apuntes publicados todavía. Novedad v207 en borrador (voz de Fidel).
+
 ## v206 · 2026-12-07
 - Resúmenes: `resumenes/indice.json` (`cobertura`) al día con `fuentes/bibliografia/cobertura.json`: 41 PDF nuevos que pasó Irina (Marketing Editorial y Epistemología) y los de la tanda anterior pasan a «en proceso» en «¿Qué textos faltan?». Sin apuntes publicados todavía. Novedad v206 en borrador (voz de Fidel) con el agradecimiento a Irina.
 
