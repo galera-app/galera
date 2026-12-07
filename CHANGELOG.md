@@ -1,7 +1,7 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
-## v208 · 2026-12-06
-- Página /suscribirse/ (sin enlazar y con noindex hasta decidir desde dónde se llega): formulario de novedades con perfil y temas, portada con marco de hiedra animado dibujado en canvas y libro hojeable en three.js (servido desde el sitio, ya no desde un CDN). Perfil de CSP propio en marco/sitio.json (connect-src al buzón de Apps Script) y mapeado en tools/armar.py. Novedad v208 en borrador (voz de Fidel).
+## v209 · 2026-12-06
+- Página /suscribirse/ (sin enlazar y con noindex hasta decidir desde dónde se llega): formulario de novedades con perfil y temas, portada con marco de hiedra animado dibujado en canvas y libro hojeable en three.js (servido desde el sitio, ya no desde un CDN). Perfil de CSP propio en marco/sitio.json (connect-src al buzón de Apps Script) y mapeado en tools/armar.py. Novedad v209 en borrador (voz de Fidel).
 
 ## v207 · 2026-12-07
 - Resúmenes: `resumenes/indice.json` (`cobertura`) al día con `fuentes/bibliografia/cobertura.json`: 15 textos de Edición Electrónica y Multimedia que pasó Sofía pasan a «en proceso» en «¿Qué textos faltan?» (siguen faltando Landow, Scolari 2009 y 2013 y Chartier 2021, porque los PDF vienen incompletos o son otro texto). Sin apuntes publicados todavía. Novedad v207 en borrador (voz de Fidel).
