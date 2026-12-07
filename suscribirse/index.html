@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--marco:csp-->
+<!--marco:meta-->
+<title>Suscribirse · Galera</title>
+<meta name="description" content="Novedades de Galera cada lunes a las 8 en tu mail: herramientas abiertas para estudiantes de Edición (UBA) y para quienes hacen libros. Gratis, sin cuenta y con baja en un toque.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://galera.com.ar/suscribirse/">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/componentes.css">
+<link rel="stylesheet" href="/suscribirse/suscribirse.css">
+<script type="module" src="/suscribirse/suscribirse.js"></script>
+</head>
+<body class="gl">
+<a class="saltar" href="#suma">Ir al formulario</a>
+
+<header class="barra">
+  <a class="logo" href="https://galera.com.ar/" aria-label="Galera, inicio">galera</a>
+  <div role="group" aria-label="Mostrar la página para" class="gl-seg">
+    <button type="button" data-perfil="estudiante" aria-pressed="true">Estudio</button>
+    <button type="button" data-perfil="profesional" aria-pressed="false">Hago libros</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Portada: el título va en la caja de un folio iluminado (three.js) -->
+  <section class="portada" aria-labelledby="titulo">
+    <div class="portada-fija">
+      <canvas id="marco" aria-hidden="true"></canvas>
+      <div class="portada-texto">
+        <p class="gl-rotulo">Novedades de Galera · gratis</p>
+        <h1 id="titulo" class="gl-display">Novedades cada lunes en tu mail</h1>
+        <div class="bajadas">
+          <p class="gl-sub" data-vista="estudiante">Mesas, fechas, resúmenes y herramientas de la carrera de Edición (UBA): te aviso solo lo que cambia en tus materias.</p>
+          <p class="gl-sub" data-vista="profesional">Simuladores, ferias, convocatorias y herramientas para quienes hacen libros: te aviso solo lo que se suma al oficio.</p>
+        </div>
+        <a class="gl-btn" href="#suma">Recibir las novedades</a>
+      </div>
+      <div class="marco-ctl">
+        <p class="gl-chico" id="marco-credito"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Quién sos: cambia todo lo de abajo -->
+  <section class="quien" aria-labelledby="quien-t">
+    <h2 id="quien-t" class="gl-rotulo">¿Para qué la usás?</h2>
+    <div class="gl-perfiles" role="radiogroup" aria-labelledby="quien-t">
+      <button type="button" role="radio" class="gl-perfil on" data-perfil="estudiante" aria-checked="true">
+        <span class="pn">Estudio Edición</span>
+        <span class="ps">Mi carrera, horarios, mesas y resúmenes, todo en un lugar.</span>
+      </button>
+      <button type="button" role="radio" class="gl-perfil" data-perfil="profesional" aria-checked="false">
+        <span class="pn">Hago libros</span>
+        <span class="ps">Papel, paginación, costos, PDF para imprenta y el mapa del sector.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. Propuestas de valor por perfil -->
+  <section class="valor" aria-labelledby="valor-t">
+    <h2 id="valor-t" class="gl-t2"><span data-solo="estudiante">Tu carrera, en orden</span><span data-solo="profesional">El oficio, a mano</span></h2>
+    <ol class="valores" data-solo="estudiante">
+      <li><b>Sabés dónde estás.</b> Cargás tus notas y ves el promedio con y sin CBC, lo que falta y lo que ya podés cursar.</li>
+      <li><b>El cuatrimestre no se pisa.</b> Armás los horarios con la oferta de comisiones y Galera avisa si dos materias chocan.</li>
+      <li><b>No se te pasa una fecha.</b> Inscripciones, cursada, mesas y feriados se actualizan solos todos los días.</li>
+      <li><b>Estudiás con lo de la cursada.</b> Resúmenes y preguntas de 10 materias, con buscador.</li>
+    </ol>
+    <ol class="valores" data-solo="profesional">
+      <li><b>Calculás antes de imprimir.</b> Papel e imposición, formatos, paginación, escandallo y tarifario, sin planillas.</li>
+      <li><b>El PDF llega sano a la imprenta.</b> Revisás sangrado, fuentes, resolución y color, e imponés tu fanzine o acaballado.</li>
+      <li><b>Sabés quién es quién.</b> Directorio de editoriales, imprentas, distribuidoras y librerías, con la fuente de cada ficha.</li>
+      <li><b>No te perdés una convocatoria.</b> Ferias, subsidios y fechas del libro en Argentina y el mundo, con la fuente oficial.</li>
+    </ol>
+  </section>
+
+  <!-- 4. Formulario -->
+  <section class="suma" id="suma" aria-labelledby="suma-t">
+    <div class="gl-tarjeta suma-papel">
+      <h2 id="suma-t" class="gl-t2">Dejame tu mail</h2>
+      <p>Los <b>lunes a las 8:00</b> te llega solo lo nuevo que te importa. Si un lunes no hay nada para vos, no te escribo.</p>
+      <form id="form" novalidate>
+        <div class="gl-campo">
+          <label for="mail">Tu mail</label>
+          <div class="campo">
+            <input id="mail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="nombre@ejemplo.com" required aria-describedby="nota">
+            <button class="gl-btn" id="enviar" type="submit">Suscribirme</button>
+          </div>
+        </div>
+        <fieldset class="temas">
+          <legend>¿Qué querés recibir?</legend>
+          <label class="gl-elige-m"><input type="checkbox" name="tema" value="herramientas"> Funciones y herramientas nuevas</label>
+          <label class="gl-elige-m"><input type="checkbox" name="tema" value="resumenes"> Resúmenes y apuntes nuevos</label>
+          <label class="gl-elige-m"><input type="checkbox" name="tema" value="fechas"> Cambios en fechas, mesas y horarios</label>
+          <label class="gl-elige-m"><input type="checkbox" name="tema" value="lecturas"> Mapas de lectura nuevos</label>
+          <label class="gl-elige-m"><input type="checkbox" name="tema" value="profesional"> Novedades para profesionales del libro</label>
+        </fieldset>
+        <div class="oculto" aria-hidden="true"><label>No completar<input id="web" tabindex="-1" autocomplete="off"></label></div>
+        <p class="gl-chico" id="nota" role="status">Uso tu mail solo para esto y no lo comparto. Primero te llega un mail para confirmar (si no confirmás, se borra) y cada novedad trae el link para cambiar lo que recibís o darte de baja.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. El libro: arranca cerrado (la tapa es Galera); cada sección es una página. Abajo, la misma lista en texto -->
+  <section class="libro" aria-labelledby="libro-t">
+    <p class="gl-rotulo">Todo lo que hay</p>
+    <h2 id="libro-t" class="gl-t2">Hojeá Galera</h2>
+    <p class="gl-chico" id="libro-ayuda">Abrí el libro y pasá las hojas con las flechas o arrastrando; tocá una página para abrir esa sección.</p>
+    <div class="libro-escena">
+      <canvas id="libro" aria-hidden="true"></canvas>
+    </div>
+    <div class="libro-ctl">
+      <button type="button" class="gl-btn gl-btn--sec" id="hoja-ant" aria-label="Hoja anterior">←</button>
+      <p id="hoja-n" class="gl-chico" aria-live="polite">Tapa</p>
+      <button type="button" class="gl-btn gl-btn--sec" id="hoja-sig" aria-label="Abrir el libro">→</button>
+    </div>
+    <h3 class="sr">Todas las secciones</h3>
+    <div class="grupos" id="grupos"></div>
+  </section>
+
+  <!-- 6. Lo que no cambia -->
+  <section class="promesas" aria-labelledby="prom-t">
+    <h2 id="prom-t" class="gl-rotulo">Lo que no cambia</h2>
+    <ul>
+      <li><b>Gratis y sin publicidad.</b> Se sostiene con aportes voluntarios.</li>
+      <li><b>Sin cuenta.</b> Tus notas y horarios quedan en tu navegador; ni yo los veo.</li>
+      <li><b>Un mail por semana, como mucho.</b> Y solo si hay algo para vos.</li>
+      <li><b>Baja en un toque.</b> Cada mail trae el link; tu dirección se borra.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="logo">galera</p>
+  <p class="gl-chico">Herramientas abiertas para quienes hacen libros. No es un sitio oficial.</p>
+  <p class="gl-chico">Marco: dibujo propio de Galera. Grabados del libro: Jost Amman (<i>Ständebuch</i>, 1568), Johannes Stradanus (<i>Nova Reperta</i>), la <i>Encyclopédie</i>, el Bestiario de Aberdeen, Jean Miélot y Paul Lacroix, de dominio público o CC0. <a href="https://galera.com.ar/legal/">Privacidad y créditos</a> · <a href="mailto:hola@galera.com.ar">hola@galera.com.ar</a></p>
+</footer>
+</body>
+</html>
