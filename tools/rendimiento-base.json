@@ -6,8 +6,8 @@
         "gzip": 76106
       },
       "componentes.css": {
-        "bytes": 88415,
-        "gzip": 16230
+        "bytes": 88927,
+        "gzip": 16375
       },
       "estilos.css": {
         "bytes": 59754,
@@ -24,28 +24,28 @@
     },
     "paginas": {
       "/": {
-        "bytes": 545631,
-        "gzip": 155934,
+        "bytes": 546243,
+        "gzip": 156132,
         "archivos": 13
       },
       "/r/0905/e2-soportes-y-papel.html": {
-        "bytes": 617557,
-        "gzip": 178290,
+        "bytes": 618168,
+        "gzip": 178488,
         "archivos": 13
       },
       "/simuladores/escandallo.html": {
-        "bytes": 563739,
-        "gzip": 159523,
+        "bytes": 564350,
+        "gzip": 159721,
         "archivos": 13
       },
       "/directorio/": {
-        "bytes": 575823,
-        "gzip": 158491,
+        "bytes": 576434,
+        "gzip": 158689,
         "archivos": 13
       },
       "/carrera/": {
-        "bytes": 568637,
-        "gzip": 157550,
+        "bytes": 569248,
+        "gzip": 157747,
         "archivos": 13
       }
     },

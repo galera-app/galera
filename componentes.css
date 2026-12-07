@@ -623,10 +623,10 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-donar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
 .gl-donar code{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font:500 var(--t-sm)/20px var(--gl-sans)}
 .gl-sost .gl-doc{margin-top:32px}
-/* Retrato de Fidel hecho de letras (img/retrato-fidel.webp y -oscuro.webp, máscaras que arma obra/difusion/piezas/fijados/fijados.py de 104): toma el color del texto, así sirve en claro y en oscuro. */
-.gl-retrato{float:right;width:min(42%,240px);aspect-ratio:1;margin:0 0 16px 24px;background:var(--texto);-webkit-mask:url(/img/retrato-fidel.webp) center/contain no-repeat;mask:url(/img/retrato-fidel.webp) center/contain no-repeat}
-:root[data-theme="dark"] .gl-retrato{-webkit-mask-image:url(/img/retrato-fidel-oscuro.webp);mask-image:url(/img/retrato-fidel-oscuro.webp)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gl-retrato{-webkit-mask-image:url(/img/retrato-fidel-oscuro.webp);mask-image:url(/img/retrato-fidel-oscuro.webp)}}
+/* Retrato de letras (fijados.py de 104): máscara pintada con el texto */
+.gl-retrato{--m:url(/img/retrato-fidel.webp);float:right;width:min(42%,240px);aspect-ratio:1;margin:0 0 16px 24px;background:var(--texto);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+:root[data-theme="dark"] .gl-retrato{--m:url(/img/retrato-fidel-oscuro.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gl-retrato{--m:url(/img/retrato-fidel-oscuro.webp)}}
 @media (max-width:600px){.gl-retrato{float:none;display:block;width:200px;margin:0 0 16px}}
 .gl-bib .gl-barra--b{margin-top:16px}
 /* Glosario */
