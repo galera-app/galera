@@ -1,0 +1,109 @@
+/* Suscribirse · Galera. Toma todo de tokens.css y componentes.css (copias de main: diseno/README.md dice cuál es la fuente).
+   Acá va solo la puesta de esta página: ningún color suelto, un solo radio (--radio), sin sombras, foco de 2 px en tinta. */
+html { scroll-behavior: smooth; }
+/* lo mismo que body.gl, por si la página se sirve envuelta (el borrador en claude.ai pierde la clase del body) */
+body { margin: 0; background: var(--bg); color: var(--texto); font: 400 var(--t-base)/24px var(--fuente); }
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: var(--tinta); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oculto { position: absolute; left: -9999px; }
+.saltar { position: absolute; left: -999px; top: 0; z-index: 30; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--tinta); color: var(--sup); border-radius: 0 0 var(--radio) 0; }
+.saltar:focus { left: 0; }
+:where(a, button, input):focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+
+/* Perfil: lo que no corresponde se esconde. Las bajadas de la portada se superponen (data-vista) para que la caja del
+   texto mida lo mismo con los dos perfiles y el marco no cambie de tamaño. */
+body:not([data-perfil="profesional"]) [data-solo="profesional"],
+body[data-perfil="profesional"] [data-solo="estudiante"] { display: none !important; }
+.bajadas { display: grid; }
+.bajadas > p { grid-area: 1 / 1; }
+body:not([data-perfil="profesional"]) [data-vista="profesional"],
+body[data-perfil="profesional"] [data-vista="estudiante"] { visibility: hidden; }
+
+/* Logo: «galera» entero en gótica, en tinta, con la g en --marca (diseno/marca.md) */
+.logo { font: 400 32px/28px var(--gotica); color: var(--texto); text-decoration: none; display: inline-block; }
+.logo::first-letter { color: var(--marca); }
+
+/* Barra */
+.barra { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 8px clamp(16px, 4vw, 40px); background: var(--bg); border-bottom: 1px solid var(--borde); }
+.barra .logo { padding: 8px 0; }
+@media (max-width: 420px) { .barra .gl-seg button { padding: 0 10px; } }
+
+/* 1. Portada. --f: ancho del marco; --pad: aire entre el marco y el texto. El JS los lee de acá (un dato, un lugar). */
+.portada-fija { --f: 128px; --pad: 32px; position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  padding: calc(64px + 24px + var(--f) + var(--pad)) calc(24px + var(--f) + var(--pad)) calc(64px + var(--f) + var(--pad)); }
+#marco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portada-texto { position: relative; text-align: center; max-width: 640px; }
+.portada-texto .gl-rotulo { margin-bottom: 16px; }
+.portada-texto h1 { margin: 0; text-wrap: balance; }
+.portada-texto .gl-sub { margin: 16px auto 24px; max-width: 34em; }
+.marco-ctl { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; gap: 4px 16px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 0 16px; text-align: center; }
+.marco-ctl .gl-chico { margin: 0; }
+@media (max-width: 640px) {
+  .portada-fija { --f: 48px; --pad: 20px; min-height: 0; padding: calc(64px + 16px + var(--f) + var(--pad)) calc(4px + var(--f) + var(--pad)) calc(88px + var(--f) + var(--pad)); }
+  .portada-texto .gl-sub { margin: 12px auto 20px; }
+}
+
+/* Secciones */
+section:not(.portada) { padding: clamp(56px, 9vw, 104px) 16px; max-width: calc(1224px + 32px); margin: 0 auto; }
+.quien { text-align: center; padding-bottom: 24px !important; }
+.quien .gl-perfiles { max-width: 760px; margin: 24px auto 0; }
+
+.valor h2 { text-align: center; margin-bottom: 40px; }
+.valores { list-style: none; counter-reset: v; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 24px; }
+.valores li { counter-increment: v; border-top: 1px solid var(--texto); padding-top: 12px; color: var(--texto2); font: 400 var(--t-base)/24px var(--fuente); }
+.valores li::before { content: counter(v, decimal-leading-zero); display: block; margin-bottom: 12px; font: 600 13px/16px var(--fuente); letter-spacing: .1em; color: var(--tenue-2); }
+.valores b { display: block; margin-bottom: 4px; font: 600 var(--t-lg)/28px var(--fuente); color: var(--texto); letter-spacing: -.01em; }
+
+/* 4. Formulario: una tarjeta (Plata, sin borde ni sombra) */
+.suma-papel { max-width: 720px; margin: 0 auto; padding: clamp(24px, 5vw, 48px); gap: 0; }
+.suma-papel > p { margin: 8px 0 24px; color: var(--texto2); }
+.campo { display: flex; gap: 8px; flex-wrap: wrap; }
+.campo input { flex: 1 1 240px; width: auto; min-width: 0; background: var(--bg); }
+.campo .gl-btn { height: 48px; }
+.gl-campo input[aria-invalid="true"] { border-color: var(--estado-error); }
+.temas { border: 0; margin: 8px 0 0; padding: 0; }
+.temas legend { padding: 0; margin-bottom: 4px; font: 500 var(--t-sm)/20px var(--fuente); color: var(--texto); }
+.temas .gl-elige-m { padding: 0 4px 0 12px; }
+.temas .gl-elige-m input { appearance: none; -webkit-appearance: none; width: 44px; height: 44px; margin: 0 -12px; flex: none; border: 12px solid transparent; border-radius: var(--radio); background: var(--bg) padding-box; box-shadow: inset 0 0 0 1px var(--borde-campo); cursor: pointer; }
+.temas .gl-elige-m input:checked { background: var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/20px no-repeat padding-box; box-shadow: inset 0 0 0 1px var(--marca); }
+.temas .gl-elige-m input:focus-visible { outline: 2px solid var(--texto); outline-offset: -10px; }
+#nota { margin: 16px 0 0; }
+#nota .alerta { color: var(--estado-error); font-weight: 600; }
+.listo h3 { margin: 0 0 8px; font: 600 28px/36px var(--fuente); letter-spacing: -.02em; }
+.listo .gl-rotulo { margin-bottom: 8px; }
+.gl-btn:disabled { cursor: wait; }
+
+/* 5. El libro */
+.libro { text-align: center; }
+.libro .gl-t2 { margin: 4px 0 8px; }
+.libro-escena { position: relative; margin: 8px auto 0; }
+#libro { width: 100%; height: min(72vh, 640px); display: block; cursor: grab; touch-action: pan-y; }
+#libro.arrastrando { cursor: grabbing; }
+.libro-ctl { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 8px 0 56px; }
+.libro-ctl .gl-btn { min-width: 56px; font-size: var(--t-lg); }
+#hoja-n { margin: 0; min-width: 16em; }
+.grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 24px; text-align: left; }
+.grupo h4 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--texto); font: 600 var(--t-xs)/16px var(--fuente); letter-spacing: .06em; text-transform: uppercase; color: var(--texto2); }
+.grupo ul { list-style: none; margin: 0; padding: 0; }
+.grupo li { border-bottom: 1px solid var(--borde); }
+.grupo a { display: block; padding: 10px 0; text-decoration: none; color: var(--texto); }
+.grupo a b { display: block; font: 600 var(--t-base)/24px var(--fuente); }
+.grupo a:hover b { color: var(--tinta); }
+.grupo a span { display: block; font: italic 400 15px/22px var(--serif); color: var(--texto2); }
+
+/* 6. Promesas y pie */
+.promesas { text-align: center; }
+.promesas ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; text-align: left; }
+.promesas li { color: var(--texto2); border-top: 1px solid var(--borde); padding-top: 12px; }
+.promesas b { display: block; font: 600 var(--t-base)/24px var(--fuente); color: var(--texto); }
+.pie { border-top: 1px solid var(--borde); text-align: center; padding: 40px 16px 56px; }
+.pie .logo { margin: 0 0 12px; }
+.pie .gl-chico { max-width: 70ch; margin: 0 auto 8px; }
+
+@media (max-width: 640px) {
+  .campo .gl-btn { width: 100%; }
+  #libro { height: 440px; }
+  #hoja-n { min-width: 0; flex: 1; }
+}

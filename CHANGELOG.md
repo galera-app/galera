@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v209 · 2026-12-07
+- Página /suscribirse/ (sin enlazar y con noindex hasta decidir desde dónde se llega): formulario de novedades con perfil y temas, portada con marco de hiedra animado dibujado en canvas y libro hojeable en three.js (servido desde el sitio, ya no desde un CDN). Perfil de CSP propio en marco/sitio.json (connect-src al buzón de Apps Script) y mapeado en tools/armar.py. Novedad v209 en borrador (voz de Fidel).
+
 ## v208 · 2026-12-07
 - Cómo ayudar: retrato de Fidel hecho de letras junto a «Galera la hago yo» (`.gl-retrato` en `componentes.css`, un `role="img"` en `sostener-ui.js`). Son dos máscaras webp de 960 px, con las letras tenues de fondo y el desvanecido del post, (`img/retrato-fidel.webp` para claro, `-oscuro.webp` para oscuro, así no queda en negativo) pintadas con `--texto`; en el celular va arriba del párrafo. Las arma `obra/difusion/piezas/fijados/fijados.py web` de 104.
 - Ejemplar de «Aprobé»: la imagen ya no lleva «{Nivel} · {pigmento}» (no se entendía); el texto para compartir y el alt tampoco. Queda en el diálogo, y el numerado sigue con «Ejemplar N.º». en borrador (voz de Fidel).
