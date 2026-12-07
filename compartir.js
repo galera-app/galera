@@ -601,7 +601,7 @@ async function imagenPlan() {
 // ---------- materia aprobada: el ejemplar (paso 19) ----------
 // Sorteo y reglas en ejemplar.js (NIVELES.md). La pieza porta tiradas.py y pigmentos.py de propuestas/2026-11-12-materia-aprobada/lienzo/:
 // el grabado sorteado en el pigmento (en oro, con degradé, si es numerado), la inicial gótica en azul, la cinta punteada,
-// «Aprobé {materia}», «Materia aprobada» y la etiqueta «{Nivel} · {pigmento}». El numerado suma filete doble y «Ejemplar N.º N».
+// «Aprobé {materia}» y «Materia aprobada» (la etiqueta «{Nivel} · {pigmento}» salió de la imagen el 7/12: no se entendía; queda en el diálogo). El numerado suma filete doble y «Ejemplar N.º N».
 const datosEjemplar = () => Promise.all([cargarPigmentos(), cargarGrabados()]);
 const aprobadaSin = id => (E.materias[id] || {}).estado === 'aprobada' && !E.materias[id].ejemplar;
 // Sortea y guarda el ejemplar de las aprobadas que no lo tienen: al aprobar, o la primera vez que se mira una de antes de v180.
@@ -661,7 +661,6 @@ function cvEjemplar(id) {
     let y = g.tt + ls.length * px + g.sep;
     cvArriba(c, 'Materia aprobada', g.x + 4, y, g.k, 600, pig.hex, { esp: 0.12, max: W });
     y += g.k * 1.7;
-    cvPartir(c, Ejemplar.etiqueta(pig), W, `italic 400 ${g.l}px ${LITERATA}`).forEach(l => { cvArriba(c, l, g.x + 4, y, g.l, 'italic 400', T.tinta, { fam: LITERATA }); y += g.l * 1.35; });
     if (num) {
       cvArriba(c, 'Ejemplar N.º ' + r.n, g.x + 4, y + g.l * 0.9, g.l, 400, pig.hex, { fam: LITERATA });
       c.save(); c.globalAlpha = 0.8; c.strokeStyle = pig.hex;
@@ -684,8 +683,8 @@ async function abrirEjemplar(id) {
   abrirImagen(null, { archivo: 'galera-aprobe-' + id + '.png', titulo: 'Tu ejemplar', tipo: 'ejemplar', id, dibujar: cvEjemplar(id), temas: false,
     formatos: [['post', 'Post'], ['historia', 'Historia']],
     // TEXTOS PROVISORIOS (paso 19): esperan la voz de Fidel.
-    intro: etiqueta + '. Se sorteó al aprobar y queda con la materia.', texto: 'Aprobé ' + nombre + '. Mi ejemplar: ' + etiqueta + '. ' + BRAND.url,
-    alt: 'Aprobé ' + nombre + '. Ejemplar: ' + etiqueta + '.',
+    intro: etiqueta + '. Se sorteó al aprobar y queda con la materia.', texto: 'Aprobé ' + nombre + '. ' + BRAND.url,
+    alt: 'Aprobé ' + nombre + '.' + (r.n ? ' Ejemplar N.º ' + r.n + '.' : ''),
     botones: (r.retiro ? `<button class="btn lin" type="button" ${dAcc('retirarEjemplar', id)}>Volver a tirar (una sola vez)</button>` : '')
       + `<button class="btn lin" type="button" ${dAcc('abrirAlbum')}>Ver el álbum</button>` });
 }

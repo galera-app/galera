@@ -54,6 +54,7 @@ function vSostener() {
   return `<div class="gl-v gl-sost"><div class="gl-cab"><h1 class="gl-display">Cómo ayudar</h1></div>
     <p class="gl-baja">Galera es gratis, no pide cuenta y no tiene publicidad. Acá está cuánto trabajo lleva, qué cuesta y cómo ayudar.</p>
     <div class="gl-doc gl-doc--izq"><div class="gl-principal">
+      <span class="gl-retrato" role="img" aria-label="Retrato de Fidel Chaves hecho de letras: el texto que cuenta de dónde sale el nombre de Galera."></span>
       <p class="gl-lead">Galera la hago yo, ${esc(MARCO.marca.firma)}, en mi tiempo libre. No pide registro ni vende datos: lo que cargás queda en tu dispositivo.</p>
       <h2 id="horas">Horas de trabajo</h2>${sostenerHoras(S.horas)}
       <h2 id="costos">Qué cuesta</h2>${sostenerCostos(S.costos)}

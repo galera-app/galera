@@ -1,5 +1,9 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v208 · 2026-12-07
+- Cómo ayudar: retrato de Fidel hecho de letras junto a «Galera la hago yo» (`.gl-retrato` en `componentes.css`, un `role="img"` en `sostener-ui.js`). Son dos máscaras webp de 960 px (`img/retrato-fidel.webp` para claro, `-oscuro.webp` para oscuro, así no queda en negativo) pintadas con `--texto`; en el celular va arriba del párrafo. Las arma `obra/difusion/piezas/fijados/fijados.py web` de 104.
+- Ejemplar de «Aprobé»: la imagen ya no lleva «{Nivel} · {pigmento}» (no se entendía); el texto para compartir y el alt tampoco. Queda en el diálogo, y el numerado sigue con «Ejemplar N.º». Novedad v208 en borrador (voz de Fidel).
+
 ## v207 · 2026-12-07
 - Resúmenes: `resumenes/indice.json` (`cobertura`) al día con `fuentes/bibliografia/cobertura.json`: 15 textos de Edición Electrónica y Multimedia que pasó Sofía pasan a «en proceso» en «¿Qué textos faltan?» (siguen faltando Landow, Scolari 2009 y 2013 y Chartier 2021, porque los PDF vienen incompletos o son otro texto). Sin apuntes publicados todavía. Novedad v207 en borrador (voz de Fidel).
 
