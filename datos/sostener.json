@@ -1,13 +1,13 @@
 {
-  "horas_totales": 158.8,
+  "horas_totales": 161.4,
   "horas_por_mes": {
     "2026-09": 1.8,
     "2026-10": 75.4,
     "2026-11": 70.0,
-    "2026-12": 11.6
+    "2026-12": 14.2
   },
   "sesiones": 93,
-  "commits": 679,
+  "commits": 682,
   "primer_commit": "2026-09-30",
   "metodo": {
     "hueco_horas": 2,
