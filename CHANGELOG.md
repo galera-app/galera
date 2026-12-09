@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v210 · 2026-12-09
+- Cómo ayudar: el retrato de letras va sobre blanco también en modo oscuro (pedido de Fidel): una sola imagen, `img/retrato-fidel.webp` (960 px, 16 grises, sin pérdida, 78 KB), con fondo #fff y bordes de 8 px en `.gl-retrato`. Sale `img/retrato-fidel-oscuro.webp` y la máscara pintada con `--texto`. Este cambio quedó afuera del merge de #157. Novedad v210 en borrador (voz de Fidel).
+
 ## v209 · 2026-12-07
 - Página /suscribirse/ (sin enlazar y con noindex hasta decidir desde dónde se llega): formulario de novedades con perfil y temas, portada con marco de hiedra animado dibujado en canvas y libro hojeable en three.js (servido desde el sitio, ya no desde un CDN). Perfil de CSP propio en marco/sitio.json (connect-src al buzón de Apps Script) y mapeado en tools/armar.py.
 
