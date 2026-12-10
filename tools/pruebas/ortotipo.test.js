@@ -125,8 +125,10 @@ test('diálogos: guion o semirraya por raya, y espacios junto a la raya', () => 
   assert.equal(cor('— Vamos — dijo ella — . Ya es tarde.'), '—Vamos —dijo ella—. Ya es tarde.');
   assert.equal(cor('—Vamos—dijo ella—y se fue.'), '—Vamos —dijo ella— y se fue.');
   assert.equal(cor('- Hola - dijo.'), '—Hola —dijo.');
-  assert.equal(cor('Para él la fidelidad - cualidad que valoraba - era sagrada.'), 'Para él la fidelidad —cualidad que valoraba— era sagrada.');
-  assert.equal(cor('Para él la fidelidad – cualidad que valoraba – era sagrada.'), 'Para él la fidelidad —cualidad que valoraba— era sagrada.');
+  assert.equal(cor('Para él la fidelidad - cualidad que valoraba - era sagrada.'), 'Para él la fidelidad - cualidad que valoraba - era sagrada.');   // fuera de diálogo puede ser un separador: solo «revisar»
+  assert.ok(O.revisar('Para él la fidelidad - cualidad que valoraba - era sagrada.').marcas.some(m => m.regla === 'raya-guion' && m.nivel === 'revisar'));
+  assert.equal(cor('Para él la fidelidad – cualidad que valoraba – era sagrada.'), 'Para él la fidelidad – cualidad que valoraba – era sagrada.');   // fuera de diálogo puede ser un separador: solo «revisar»
+  assert.ok(O.revisar('Para él la fidelidad – cualidad que valoraba – era sagrada.').marcas.some(m => m.regla === 'raya-guion' && m.nivel === 'revisar'));
   assert.equal(cor('Para él la fidelidad — cualidad que valoraba — era sagrada.'), 'Para él la fidelidad —cualidad que valoraba— era sagrada.');
   assert.deepEqual(reglas('-Hola'), ['raya-guion']);
 });
@@ -400,4 +402,16 @@ test('un texto largo se revisa rápido', () => {
   const r = O.revisar(t);
   assert.ok(Date.now() - t0 < 2000);
   assert.equal(r.cuenta.error + r.cuenta.hoja, 60 * 5);
+});
+
+test("guiones dobles, separadores de Markdown, emoticones y ¿? abiertos a mitad de oración", () => {
+  assert.equal(cor('--Hola --dijo--. Ya.'), '—Hola —dijo—. Ya.');
+  assert.equal(cor('--Hola --dijo.'), '—Hola —dijo.');
+  limpio('---\n\nTexto.');
+  assert.deepEqual(seguras('Buenos Aires - Córdoba - Rosario'), []);
+  assert.equal(cor('Esto es :-) jeje'), 'Esto es :-) jeje');
+  assert.equal(cor('Lo siento :( de verdad'), 'Lo siento :( de verdad');
+  assert.equal(cor('Gritó ¡ay! y se cayó.'), 'Gritó ¡ay! y se cayó.');
+  assert.ok(O.revisar('Es así ¿no? bueno.').marcas.some(m => m.regla === 'mayus-cierre' && m.nivel === 'revisar'));
+  assert.equal(cor('¿Venís? dale.'), '¿Venís? Dale.');
 });

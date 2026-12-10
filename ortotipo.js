@@ -16,6 +16,7 @@ const Ortotipo = (() => {
 
   // Las reglas, en orden de prioridad: si dos marcas se pisan, queda la de la regla que va primero.
   const REGLAS = {
+    'raya-doble': { t: 'Dos o tres guiones en lugar de raya', fuente: `${OLE}, cap. III, § 3.4.7 (la raya). ${MDS}: los guiones dobles son un sustituto de máquina de escribir.` },
     'raya-guion': { t: 'Guion o semirraya en lugar de raya', fuente: `${OLE}, cap. III, § 3.4.7 (la raya; el guion es otro signo, § 4.1.1). ${MDS}: la semirraya (–) es para intervalos, no para incisos ni diálogos.` },
     'raya-cierre-final': { t: 'Raya de cierre al final del párrafo', fuente: `${OLE}, cap. III, § 3.4.7.1.3 a: no se escribe raya de cierre si tras el comentario del narrador no sigue hablando el personaje.` },
     'raya-punto': { t: 'Puntuación y raya del narrador', fuente: `${OLE}, cap. III, § 3.4.7.1.3 b y c: el punto, la coma, el punto y coma y los dos puntos van detrás de la raya que cierra el inciso; ante un inciso con verbo de lengua, el parlamento no se cierra con punto.` },
@@ -94,7 +95,7 @@ const Ortotipo = (() => {
   // Zonas que no se tocan: direcciones web, correos, dominios y código entre acentos graves.
   function protegidas(t) {
     const z = [];
-    for (const re of [/\b(?:https?:\/\/|www\.)[^\s<>«»"“”]+/gi, /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, /`[^`\n]*`/g,
+    for (const re of [/(?<=^|\s)(?:[:;]-?[()DPp]|<3)(?=$|[\s.,!?])/gm, /\b(?:https?:\/\/|www\.)[^\s<>«»"“”]+/gi,/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, /`[^`\n]*`/g,
       /\b[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.(?:com|org|net|ar|es|edu|gob|gov|io|app|dev|info|uy|cl|mx)\b(?:\/\S*)?/giu]) {
       for (const m of t.matchAll(re)) z.push([m.index, m.index + m[0].length]);
     }
@@ -112,6 +113,7 @@ const Ortotipo = (() => {
   // ------------------------------------------------------------------ rayas
   function rayas(t, add) {
     for (const { o, p } of parrafos(t)) {
+      if (/^[\s—–-]*$/.test(p)) continue;   // una línea hecha solo de guiones (el separador de Markdown)
       const m0 = /^([ \t]*)([—–-])([ \t]*)(?=\S)/.exec(p);
       let dialogo = false, desde = 0;
       if (m0) {
@@ -175,7 +177,9 @@ const Ortotipo = (() => {
           const pega = j === 0 || /[([«“‘¿¡]/.test(antes);
           const esperado = (pega ? '' : ' ') + '—';
           const orig = p.slice(j, e);
-          if (c !== '—') add('raya-guion', o + j, o + e, esperado, 'error', 'Para un inciso se usa la raya (—), no el guion ni la semirraya; la de apertura va pegada a lo que sigue.');
+          if (c !== '—') add('raya-guion', o + j, o + e, esperado, dialogo ? 'error' : 'revisar', dialogo
+            ? 'Para un inciso se usa la raya (—), no el guion ni la semirraya; la de apertura va pegada a lo que sigue.'
+            : 'Si es un inciso, va con raya (—), pegada a lo que sigue; si el guion separa (Buenos Aires - Córdoba), dejalo.');
           else if (orig !== esperado) add('raya-espacio', o + j, o + e, esperado, 'error', 'La raya de apertura va separada de lo anterior y pegada a lo que sigue.');
         } else {
           const resto = p.slice(i + 1);
@@ -192,7 +196,7 @@ const Ortotipo = (() => {
           const nx = p[e];
           const esperado = '—' + (nx && !/[.,;:)\]»”’?!…—]/.test(nx) ? ' ' : '');
           const orig = p.slice(j, e);
-          if (c !== '—') add('raya-guion', o + j, o + e, esperado, 'error', 'Para cerrar un inciso se usa la raya (—), pegada a lo que encierra.');
+          if (c !== '—') add('raya-guion', o + j, o + e, esperado, dialogo ? 'error' : 'revisar', 'Para cerrar un inciso se usa la raya (—), pegada a lo que encierra.');
           else if (orig !== esperado) add('raya-espacio', o + j, o + e, esperado, 'error', 'La raya de cierre va pegada a lo anterior y separada de lo que sigue (salvo un signo de puntuación).');
         }
       }
@@ -351,10 +355,11 @@ const Ortotipo = (() => {
       if ('—–-([¿¡«“'.includes(m[1])) continue;
       if ('.,:'.includes(sig) && esDigito(d)) continue;      // ,5  .5  :30
       if (sig === '.' && /^\.?\//.test(t.slice(b + 1))) continue;   // ../carpeta
-      if (':;'.includes(sig) && d && ')(DPp'.includes(d)) continue;   // emoticones
+      if (':;'.includes(sig) && d && ')(DPp-'.includes(d)) continue;   // emoticones
       add('espacio-antes', a, b, '', 'error', `El signo «${sig}» va pegado a la palabra anterior (cap. III, ${SEC[sig]}).`);
     }
     for (const m of t.matchAll(/([¿¡(\[«])([  \t]+)(?=\S)/g)) {
+      if (m[1] === '(' && /[:;]-?$/.test(t.slice(0, m.index))) continue;   // emoticón :( o :-(
       add('espacio-apertura', m.index + 1, m.index + 1 + m[2].length, '', 'error', `El signo «${m[1]}» va pegado a lo que sigue.`);
     }
     // Falta el espacio después del signo.
@@ -463,7 +468,13 @@ const Ortotipo = (() => {
     for (const m of t.matchAll(/([?!]+)([  ]+)([«“(]*)(\p{Ll})/gu)) {
       if (t[m.index - 1] === '(') continue;
       const i = m.index + m[0].length - 1;
-      add('mayus-cierre', i, i + 1, m[4].toUpperCase(), 'error', 'El ? o el ! cierran el enunciado: lo que sigue va con mayúscula. Si la oración sigue, va una coma después del signo.');
+      // Si el ¿ o el ¡ se abrió a mitad de la oración (Gritó ¡ay! y se cayó), lo que sigue puede ir en minúscula: solo se avisa.
+      const ab = Math.max(t.lastIndexOf('¿', m.index), t.lastIndexOf('¡', m.index));
+      const previo = ab > 0 ? t.slice(0, ab).replace(/[«“(\s]+$/, '').slice(-1) : '';
+      const medio = previo && /[\p{L}\d,;]/u.test(previo);
+      add('mayus-cierre', i, i + 1, m[4].toUpperCase(), medio ? 'revisar' : 'error', medio
+        ? 'Si la pregunta o la exclamación cierran el enunciado, lo que sigue va con mayúscula; como se abrieron a mitad de la oración, puede seguir en minúscula (Gritó ¡ay! y se cayó).'
+        : 'El ? o el ! cierran el enunciado: lo que sigue va con mayúscula. Si la oración sigue, va una coma después del signo.');
     }
     for (const { o, p } of parrafos(t)) {
       for (const m of p.matchAll(/(\p{L}+):([  ]+)(\p{Lu}\p{Ll}*)/gu)) {
@@ -494,6 +505,13 @@ const Ortotipo = (() => {
       if (zonas.some(([a, b]) => ini < b && fin > a)) return;
       todas.push({ regla, nivel, ini, fin, orig: t.slice(ini, fin), prop, msg });
     };
+    // «--» o «---» como raya (no las líneas hechas solo de guiones, como el separador de Markdown): va primero, así el resto de las
+    // reglas de rayas lo ve como una sola raya en la pasada siguiente.
+    for (const m of t.matchAll(/(?<!-)-{2,3}(?!-)/g)) {
+      const ini = t.lastIndexOf('\n', m.index) + 1, nl = t.indexOf('\n', m.index), fin = nl < 0 ? t.length : nl;
+      if (/^[\s-]*$/.test(t.slice(ini, fin))) continue;
+      add('raya-doble', m.index, m.index + m[0].length, '—', 'error', 'Los guiones dobles o triples reemplazan la raya (—): se escribe la raya.');
+    }
     rayas(t, add); comillas(t, add, o); dobles(t, add); suspensivos(t, add, o); espacios(t, add, o); cifras(t, add, o); abreviaturas(t, add); mayusculas(t, add);
     // Si dos marcas se pisan, queda la de la regla con más prioridad (la otra aparece en la pasada siguiente).
     todas.sort((x, y) => PRIORIDAD[x.regla] - PRIORIDAD[y.regla] || x.ini - y.ini);
