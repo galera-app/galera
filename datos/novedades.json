@@ -2,6 +2,18 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 213,
+   "fecha": "2026-12-10",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [
+    "0915"
+   ],
+   "titulo": "Validador de ISBN y EAN",
+   "texto": "Simulador nuevo: pegás uno o varios ISBN o EAN y te dice si son válidos, te muestra la cuenta del dígito de control, convierte entre ISBN-10 e ISBN-13 y separa prefijo, país, editorial y título con los rangos oficiales de la Agencia Internacional. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/isbn.html"
+  },
+  {
    "v": 212,
    "fecha": "2026-12-09",
    "tipo": "herramientas",
