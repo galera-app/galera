@@ -5,7 +5,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
-const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', biblio: 'Biblio', escandallo: 'Escandallo', leyes: 'Leyes',
+const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', corte: 'Corte', biblio: 'Biblio', escandallo: 'Escandallo', leyes: 'Leyes',
   'isbn-rangos': 'IsbnRangos', isbn: 'Isbn',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
@@ -52,6 +52,8 @@ if (!fallas.length) {
     r => r.map(x => x.separada + ':' + x.estado + ':' + x.correcta).join(' ') === 'can-cion:falta:canción pa-ís:bien:país pro-hí-be:bien:prohíbe jó-ven:sobra:joven' ? '' : 'silabea o tilda mal: ' + r.map(x => x.separada + ':' + x.estado).join(' '));
   caso('Isbn: Rayuela, El Aleph y un control mal', `Isbn.EJEMPLOS.slice(0, 3).map(e => Isbn.analizar(e[1]))`,
     r => r.map(x => x.guiones + ':' + x.valido + ':' + x.correcto).join(' ') === '978-987-738-257-0:true:0 950-04-2309-X:true:X 978-950-07-2824-8:false:9' ? '' : 'valida o separa mal: ' + r.map(x => x.guiones + ':' + x.valido).join(' '));
+  caso('Corte: amable, desamparo, NASA', `['amable', 'desamparo', 'NASA'].map(p => Corte.palabra(p).cortes.filter(c => c.estado === 'bien').map(c => c.izq + c.der).join(' '))`,
+    r => r.join('|') === 'ama-ble|de-samparo des-amparo desam-paro desampa-ro|' ? '' : 'corta mal: ' + r.join('|'));
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
   caso('Leyes.buscar', `Leyes.buscar('ley')`);
   caso('Ecosistema', `Ecosistema.ACTORES.map(a => Ecosistema.vecinos(a.id))`);

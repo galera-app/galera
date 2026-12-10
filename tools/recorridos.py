@@ -504,7 +504,6 @@ def r10_silabeo(ses, fallas):
         ctx.close()
 
 
-
 def r_isbn(ses, fallas):
     """ISBN: se pega un ISBN-10 con el control mal y se calcula el control de un ISBN-13 con el generador."""
     ctx = ses.contexto(None)
@@ -570,6 +569,38 @@ def r11_biblio(ses, fallas):
         ctx.close()
 
 
+def r11_corte(ses, fallas):
+    """Corte de palabras: se escribe una palabra, se compone el texto de ejemplo con otro ancho y se revisa un texto cortado."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/corte.html")
+        page.locator("#cor-pal").wait_for(timeout=10000)
+        page.locator("#cor-pal").fill("amable")
+        page.wait_for_function("() => (document.querySelector('#cor-res') || {}).textContent.includes('ama-/ble')", timeout=5000)
+        if "a-/mable" not in page.locator("#cor-res").inner_text():
+            fallas.append("«amable» no muestra el corte descartado a-/mable")
+        page.locator("[data-clic='modoCor']").nth(1).click()
+        page.locator("[data-clic='ejemploCor']").first.click()
+        page.locator("#cor-ancho").wait_for(timeout=5000)
+        page.locator("#cor-ancho").fill("40")
+        page.locator("#cor-ancho").dispatch_event("change")
+        page.wait_for_timeout(300)
+        caja = page.locator("#cor-res .corte-caja").first.inner_text().split("\n")
+        if not caja or max(len(x) for x in caja) != 40:
+            fallas.append("con ancho 40, los renglones compuestos no miden 40: " + repr(caja[:2]))
+        page.locator("[data-clic='modoCor']").nth(2).click()
+        page.locator("#cor-rev").wait_for(timeout=5000)
+        page.locator("#cor-rev").fill("Tampoco se dejan vocales so-\nlas: a-\nmistad.")
+        page.wait_for_timeout(400)
+        res = page.locator("#cor-res").inner_text()
+        if "1 corte mal hecho de 2" not in res:
+            fallas.append("la revisión no marca el corte a-/mistad: " + res[:160])
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -584,6 +615,7 @@ RECORRIDOS = [
     ("10 · silabeo y tildación", r10_silabeo),
     ("11 · validador de ISBN", r_isbn),
     ("12 · bibliografía en APA 7", r11_biblio),
+    ("13 · corte de palabras", r11_corte),
 ]
 
 

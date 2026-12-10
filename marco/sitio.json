@@ -498,6 +498,13 @@
    "ico": "📚",
    "t": "Bibliografía en APA 7",
    "d": "Arma la referencia y la cita en el texto de libros, capítulos, artículos, páginas web, tesis, leyes y videos según las normas APA (7.ª ed.) en castellano, y ordena la lista."
+  },
+  {
+   "id": "corte",
+   "materia": "0911",
+   "ico": "✂️",
+   "t": "Corte de palabras",
+   "d": "Dónde se puede cortar una palabra a fin de renglón según la Ortografía de la RAE (2010): compone un texto justificado con cortes correctos y revisa los de uno ya compuesto."
   }
  ]
 }
