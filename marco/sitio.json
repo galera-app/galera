@@ -484,6 +484,13 @@
    "ico": "✍️",
    "t": "Silabeo y tildación",
    "d": "Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010)."
+  },
+  {
+   "id": "dominio",
+   "materia": "0919",
+   "ico": "📜",
+   "t": "¿Está en dominio público?",
+   "d": "Desde cuándo una obra se puede usar sin permiso, con la regla y el artículo de la ley de cada país, la comparación de plazos y lo que se paga al FNA."
   }
  ]
 }

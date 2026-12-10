@@ -504,6 +504,32 @@ def r10_silabeo(ses, fallas):
         ctx.close()
 
 
+def r11_dominio(ses, fallas):
+    """Dominio público: se carga un año de muerte, se cambia de país y se calcula lo que se paga al FNA."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/dominio.html")
+        page.locator("#dom-muerte").wait_for(timeout=10000)
+        page.locator("#dom-muerte").fill("1942")
+        page.wait_for_function("() => (document.querySelector('#dom-res') || {}).textContent.includes('2013')", timeout=5000)
+        page.locator("#dom-pvp").fill("10000")
+        page.locator("#dom-tirada").fill("1000")
+        page.wait_for_timeout(400)
+        if "100.000" not in page.locator("#dom-fna").inner_text():
+            fallas.append("el FNA de 1000 ejemplares a $ 10.000 no da $ 100.000: " + page.locator("#dom-fna").inner_text()[:120])
+        page.locator("#dom-pais").select_option("cl")
+        page.locator("#dom-muerte").wait_for(timeout=5000)
+        page.locator("#dom-muerte").fill("1957")
+        page.wait_for_timeout(400)
+        res = page.locator("#dom-res").inner_text()
+        if "2027" not in res or "17.336" not in res:
+            fallas.append("Mistral en Chile no da 2027 con la Ley 17.336: " + res[:160])
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -516,6 +542,7 @@ RECORRIDOS = [
     ("8 · Directorio por páginas", r8_directorio),
     ("9 · escansión latina", r9_escansion),
     ("10 · silabeo y tildación", r10_silabeo),
+    ("11 · dominio público", r11_dominio),
 ]
 
 

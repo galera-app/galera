@@ -123,6 +123,7 @@ def cabecera(rel):
 SIM = ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos", "simuladores-ui"]
 CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "glosario-ui"], "arcade": ["arcade", "arcade-ui"],
          "sim": SIM, "escl": SIM[:-1] + ["escansion", "simuladores-ui"],   # escl: la escansión latina, la única que baja escansion.js
+         "dom": SIM + ["dominio", "dominio-ui"],   # dom: ¿está en dominio público? (dominio-ui.js usa los ayudantes de simuladores-ui.js)
          "sil": SIM + ["silabas", "silabeo-ui"],   # sil: silabeo y tildación (silabeo-ui.js usa los ayudantes de simuladores-ui.js)
          "imprenta": ["imprenta"], "gracias": ["gracias"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
          **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
