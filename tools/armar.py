@@ -123,7 +123,12 @@ def cabecera(rel):
 SIM = ["escandallo", "papel", "paginacion", "cronograma", "ecosistema", "formatos", "proporcion", "lomo", "leyes", "contratos", "redactor", "retos", "simuladores-ui"]
 CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "glosario-ui"], "arcade": ["arcade", "arcade-ui"],
          "sim": SIM, "escl": SIM[:-1] + ["escansion", "simuladores-ui"],   # escl: la escansión latina, la única que baja escansion.js
+         "dom": SIM + ["dominio", "dominio-ui"],   # dom: ¿está en dominio público? (dominio-ui.js usa los ayudantes de simuladores-ui.js)
          "sil": SIM + ["silabas", "silabeo-ui"],   # sil: silabeo y tildación (silabeo-ui.js usa los ayudantes de simuladores-ui.js)
+         "isbn": SIM + ["isbn-rangos", "isbn", "isbn-ui"],   # isbn: validador de ISBN y EAN (los rangos de la Agencia Internacional van aparte)
+         "bib": SIM + ["biblio", "biblio-ui"],   # bib: bibliografía en APA 7
+         "cor": SIM + ["silabas", "corte", "corte-ui"],   # cor: corte de palabras a fin de renglón (corte.js usa silabas.js)
+         "ort": SIM + ["ortotipo", "ortotipo-ui"],   # ort: revisión ortotipográfica
          "met": SIM + ["silabas", "metrica", "metrica-ui"],   # met: métrica castellana (metrica.js usa silabas.js)
          "imprenta": ["imprenta"], "gracias": ["gracias"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
          **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)

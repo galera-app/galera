@@ -774,6 +774,36 @@
     <priority>0.7</priority>
   </url>
 <url>
+    <loc>https://galera.com.ar/simuladores/isbn.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://galera.com.ar/simuladores/biblio.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://galera.com.ar/simuladores/corte.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://galera.com.ar/simuladores/ortotipo.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://galera.com.ar/simuladores/dominio.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://galera.com.ar/simuladores/metrica.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

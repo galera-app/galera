@@ -62,6 +62,10 @@ const Silabas = (() => {
       const entre = n ? u.slice(ultimo + 1, k) : null;
       if (n && (entre.length === 0 || (entre.length === 1 && entre[0].s === 'h')) && puedeSumar(n.v, x)) {
         n.v.push(x); n.fin = x.fin;
+      } else if (n && (entre.length === 0 || (entre.length === 1 && entre[0].s === 'h')) && n.v.length === 2 && !n.v[1].abierta && !n.v[1].tilde && x.abierta && diptongo(n.v[1], x) &&
+        (!n.v[0].abierta || n.v[1].ini > n.v[0].fin)) {   // cerrada (o h) + cerrada + abierta: la cerrada va con la abierta (vi-hue-la, rompe-hie-los; no pa-ra-noi-a)
+        const y = n.v.pop(); n.fin = n.v[0].fin; n.uFin = n.uIni;
+        nucleos.push({ v: [y, x], ini: y.ini, fin: x.fin, uIni: ultimo });
       } else nucleos.push({ v: [x], ini: x.ini, fin: x.fin, uIni: k });
       nucleos[nucleos.length - 1].uFin = k;
       ultimo = k;

@@ -21,7 +21,7 @@ test('diptongos, triptongos e hiatos (con h intercalada, u muda, ü e y final)',
     ciudad: 'ciu-dad', cuidado: 'cui-da-do', huevo: 'hue-vo', hielo: 'hie-lo', ahumado: 'ahu-ma-do', prohibir: 'prohi-bir',
     rehusar: 'rehu-sar', prohíbe: 'pro-hí-be', búho: 'bú-ho', alcohol: 'al-co-hol', chiita: 'chi-i-ta', leer: 'le-er', aéreo: 'a-é-re-o',
     poeta: 'po-e-ta', país: 'pa-ís', guion: 'guion', guía: 'guí-a', quien: 'quien', pingüino: 'pin-güi-no', agüero: 'a-güe-ro',
-    Paraguay: 'Pa-ra-guay', acentuáis: 'a-cen-tuáis', buey: 'buey', virrey: 'vi-rrey', reyes: 're-yes', y: 'y',
+    vihuela: 'vi-hue-la', rompehielos: 'rom-pe-hie-los', ahuecar: 'a-hue-car', paranoia: 'pa-ra-noi-a', Paraguay: 'Pa-ra-guay', acentuáis: 'a-cen-tuáis', buey: 'buey', virrey: 'vi-rrey', reyes: 're-yes', y: 'y',
   };
   for (const [p, s] of Object.entries(casos)) assert.equal(sep(p), s, p);
   const r = S.analizar('acentuáis');

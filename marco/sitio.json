@@ -486,6 +486,41 @@
    "d": "Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010)."
   },
   {
+   "id": "isbn",
+   "materia": "0915",
+   "ico": "🔢",
+   "t": "Validador de ISBN y EAN",
+   "d": "Dice si un ISBN o un EAN-13 es válido, muestra la cuenta del dígito de control, pasa de ISBN-10 a ISBN-13 y separa grupo, editorial y título con los rangos de la Agencia Internacional."
+  },
+  {
+   "id": "biblio",
+   "materia": "0911",
+   "ico": "📚",
+   "t": "Bibliografía en APA 7",
+   "d": "Arma la referencia y la cita en el texto de libros, capítulos, artículos, páginas web, tesis, leyes y videos según las normas APA (7.ª ed.) en castellano, y ordena la lista."
+  },
+  {
+   "id": "corte",
+   "materia": "0911",
+   "ico": "✂️",
+   "t": "Corte de palabras",
+   "d": "Dónde se puede cortar una palabra a fin de renglón según la Ortografía de la RAE (2010): compone un texto justificado con cortes correctos y revisa los de uno ya compuesto."
+  },
+  {
+   "id": "ortotipo",
+   "materia": "0911",
+   "ico": "🔎",
+   "t": "Revisión ortotipográfica",
+   "d": "Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar."
+  },
+  {
+   "id": "dominio",
+   "materia": "0919",
+   "ico": "📜",
+   "t": "¿Está en dominio público?",
+   "d": "Desde cuándo una obra se puede usar sin permiso, con la regla y el artículo de la ley de cada país, la comparación de plazos y lo que se paga al FNA."
+  },
+  {
    "id": "metrica",
    "materia": "literaria",
    "ico": "🪶",
