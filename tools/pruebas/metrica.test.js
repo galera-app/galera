@@ -162,3 +162,9 @@ test('estrofas sueltas, verso blanco y verso libre', () => {
   assert.equal(dist.nota, '1: redondilla · 2: pareado');
   assert.equal(M.analizar([a, b, b2, a2, '', a, b, b2, a2].join('\n')).estrofa.nota, '2 estrofas iguales');
 });
+
+test('alejandrinos con hemistiquio agudo: la medida es 14, no 15 (Darío, «Caupolicán»)', () => {
+  const r = M.analizar('Es algo formidable que vio la vieja raza:\nrobusto tronco de árbol al hombro de un campeón\nsalvaje y aguerrido, cuya fornida maza\nblandiera el brazo de Hércules, o el brazo de Sansón.');
+  assert.deepEqual(r.metas, [14]);
+  assert.ok(r.versos.every(v => v.medida === 14), JSON.stringify(r.versos.map(v => v.medida)));
+});

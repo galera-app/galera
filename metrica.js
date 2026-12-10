@@ -231,8 +231,9 @@ const Metrica = (() => {
     if (elegida && elegida.length) return elegida;
     const cuenta = {};
     prep.forEach(p => {
-      const ms = new Set([p.plano.medida]);
-      [14, 16].forEach(m => { if (p.comp[m]) ms.add(m); });
+      // Un verso que entra como compuesto (7 + 7, 8 + 8) no suma su cuenta sin cesura: un hemistiquio agudo daría 15 y pasaría por medida.
+      const comp = [14, 16].filter(m => p.comp[m]);
+      const ms = new Set(comp.length ? comp : [p.plano.medida]);
       ms.forEach(m => { cuenta[m] = (cuenta[m] || 0) + 1; });
     });
     const n = prep.length, orden = Object.keys(cuenta).map(Number).sort((x, y) => cuenta[y] - cuenta[x] || x - y);
