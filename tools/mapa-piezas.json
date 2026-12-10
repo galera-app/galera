@@ -36,6 +36,7 @@
   "proporcion": ["proporcion", "simuladores-ui"],
   "escansion": ["escansion", "simuladores-ui"],
   "silabeo": ["silabas", "silabeo-ui", "simuladores-ui"],
+  "corte": ["silabas", "corte", "corte-ui", "simuladores-ui"],
   "papel": ["papel", "simuladores-ui"],
   "lomo": ["lomo", "simuladores-ui"],
   "escandallo": ["escandallo", "simuladores-ui"],
