@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -455,6 +456,31 @@ def r8_directorio(ses, fallas):
         ctx.close()
 
 
+def r9_escansion(ses, fallas):
+    """Escansión latina: se escribe un verso, se elige el metro y se apaga el ictus; el resultado sigue al texto."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/escansion.html")
+        page.locator("#escl-txt").wait_for(timeout=10000)
+        page.locator("#escl-txt").fill("Arma uirumque cano, Troiae qui primus ab oris")
+        page.wait_for_function("() => (document.querySelector('#escl-res') || {}).textContent.includes('hexámetro')", timeout=5000)
+        res = page.locator("#escl-res").inner_text()
+        if "Ā́rmă uĭ|rū́mquĕ că|nṓ" not in res:
+            fallas.append("la Eneida 1.1 no sale escandida como en la ficha: " + res[:120])
+        page.locator("#escl-metro").select_option("pentametro")
+        page.wait_for_timeout(300)
+        page.locator("#escl-metro").select_option("hexametro")
+        page.locator(".escl-ictus input").uncheck(force=True)
+        page.wait_for_timeout(300)
+        versos = page.locator("#escl-res .escl-txt").all_inner_texts()   # solo el latín escandido: el castellano del resto lleva tildes
+        if not versos or any("́" in unicodedata.normalize("NFD", v) for v in versos):   # NFD: también la tilde de ṓ (precompuesta)
+            fallas.append("sin ictus, la escansión sigue llevando tildes")
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -465,6 +491,7 @@ RECORRIDOS = [
     ("6b · después de descargar", r6b_despues_de_descargar),
     ("7 · consentimiento de Analytics", r7_consentimiento),
     ("8 · Directorio por páginas", r8_directorio),
+    ("9 · escansión latina", r9_escansion),
 ]
 
 

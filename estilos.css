@@ -628,6 +628,19 @@ svg.prop { display: block; width: 100%; height: auto; max-height: 420px; margin:
 .prop-pag { fill: var(--sup); stroke: var(--texto2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .prop-caja { fill: var(--marca); fill-opacity: .12; stroke: var(--marca); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .prop-diag { stroke: var(--texto2); stroke-width: 1; stroke-dasharray: 5 4; opacity: .55; vector-effect: non-scaling-stroke; }
+/* Escansión latina: los versos con marcas de cantidad e ictus (Instrument Sans apila bien el macrón y la tilde; Georgia no) */
+.escl-entrada { min-height: 132px; font-size: var(--t-md); line-height: 1.6; }
+.escl-marcas { gap: 4px; flex-wrap: wrap; margin-top: 6px; } .escl-marcas .btn { min-width: 38px; }
+.escl-ictus { align-self: end; padding-bottom: 8px; }
+.escl-n { margin: 0 0 6px; color: var(--tenue); font-size: var(--t-sm); }
+.escl-txt, .escl-orig { margin: 0; font-size: var(--t-lg); line-height: 1.9; overflow-wrap: anywhere; }
+.escl-esq { margin: 2px 0 10px; font-size: var(--t-md); letter-spacing: .04em; color: var(--texto2); overflow-wrap: anywhere; }
+.escl-alt { font-size: var(--t-md); margin-top: 8px; }
+.escl-ficha { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 8px; font-size: var(--t-sm); }
+.escl-ficha dt { color: var(--tenue); } .escl-ficha dd { margin: 0; }
+.escl-det { margin-top: 8px; } .escl-det summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; }
+.escl-mal td { color: var(--mal); }
+@media (max-width: 560px) { .escl-ficha { grid-template-columns: 1fr; } .escl-ficha dd { margin-bottom: 4px; } }
 .fmt-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (max-width: 720px) { .fmt-cols { grid-template-columns: 1fr; } }
 .fmt-dib { padding: 10px; }

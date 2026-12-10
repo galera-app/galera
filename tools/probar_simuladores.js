@@ -5,7 +5,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
-const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escandallo: 'Escandallo', leyes: 'Leyes',
+const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', escandallo: 'Escandallo', leyes: 'Leyes',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
 const falla = m => fallas.push(m);
@@ -40,6 +40,11 @@ if (!fallas.length) {
   caso('Cronograma.calcular', 'Cronograma.calcular(Cronograma.EJEMPLO)', r => (r.tareas && r.tareas.length) ? '' : 'sin tareas');
   caso('Formatos', 'Formatos.TODOS.map(x => Formatos.area(x))');
   caso('Proporcion.calcular', 'Proporcion.calcular(Proporcion.EJEMPLO)', r => r.error ? r.error : (r.lineas > 0 ? '' : 'sin renglones'));
+  caso('Escansion.escandir', `Escansion.EJEMPLOS.map(e => Escansion.escandir(e.texto, e.metro))`,
+    r => r.every(x => x.versos.length && x.versos.every(v => v && v.encaja && !v.forzado)) ? '' : 'algún ejemplo de la ficha no encaja');
+  caso('Escansion: Eneida 1.1', `Escansion.escandir('Arma uirumque cano, Troiae qui primus ab oris', '')`,
+    r => (r.titulo === 'hexámetro dactílico' && r.versos[0].esquema === '– ∪ ∪ | – ∪ ∪ | – || – | – – | – ∪ ∪ | – ×' && r.versos[0].cesura === 'pentemímera')
+      ? '' : `escande mal el primer verso de la Eneida (${r.titulo}: ${r.versos[0] && r.versos[0].esquema})`);
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
   caso('Leyes.buscar', `Leyes.buscar('ley')`);
   caso('Ecosistema', `Ecosistema.ACTORES.map(a => Ecosistema.vecinos(a.id))`);

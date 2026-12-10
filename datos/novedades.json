@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 211,
+   "fecha": "2026-12-09",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Escansión de versos latinos",
+   "texto": "Simulador nuevo: pegás versos latinos y los escande con el método de la ficha de métrica de Lengua y Cultura Latinas (largas y breves, pies, cesura, sinalefa, hiato), con el metro que elijas o el que detecte. También se baja como skill para Claude. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/escansion.html"
+  },
+  {
    "v": 210,
    "fecha": "2026-12-09",
    "tipo": "herramientas",
