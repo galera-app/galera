@@ -114,15 +114,25 @@ test('entradas raras y textos', () => {
   assert.deepEqual(t.map(r => r.estado), ['diacritica', 'sobra', 'sobra', 'bien', 'bien', 'diacritica', 'sobra']);
   assert.deepEqual(S.texto('  '), []);
   assert.match(S.analizar('atleta').notas.join(' '), /at-le-ta/);
-  assert.equal(S.separar('xyz'), null);
+  assert.equal(S.separar('xyz').silabas.length, 1);   // la y ante consonante o final es vocal
+  assert.equal(S.separar('psst'), null);
 });
 
 test('interrogativos y exclamativos: después de ¿ o ¡ llevan tilde', () => {
-  const t = S.texto('¿Que dijo? ¡Como llueve! Dijo que vendría. ¿Y donde?');
+  const t = S.texto('¿Que dijo? ¡Cuanto llueve! Dijo que vendría. ¿Y donde? ¿Quien vino?');
   const por = Object.fromEntries(t.map(r => [r.palabra, r]));
-  assert.equal(por.Que.estado, 'falta');
-  assert.equal(por.Que.correcta, 'Qué');
-  assert.equal(por.Como.correcta, 'Cómo');
+  assert.equal(por.Que.estado, 'diacritica');   // ¡Que te vaya bien!: puede ser conjunción
+  assert.match(por.Que.regla, /casi siempre/);
+  assert.equal(por.Cuanto.correcta, 'Cuánto');
+  assert.equal(por.Quien.estado, 'falta');
   assert.equal(por.que.estado, 'diacritica');   // relativo: no se puede saber, solo avisa
   assert.equal(por.donde.estado, 'diacritica'); // «¿Y donde?»: no va pegado al signo
+});
+
+test('sin falsas alarmas: palabras que existen con y sin tilde, y y final tras consonante', () => {
+  const t = S.texto('Comí una papa. Ella publica y critica el numero de pagina; animo, linea, sera, ultimo, practico, caracteres.');
+  assert.deepEqual(t.filter(r => r.estado === 'falta').map(r => r.palabra), []);
+  assert.equal(S.analizar('whisky').separada, 'whis-ky');
+  assert.equal(S.analizar('rugby').separada, 'rug-by');
+  assert.equal(S.analizar('yo').separada, 'yo');
 });

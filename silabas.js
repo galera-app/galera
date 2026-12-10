@@ -24,7 +24,7 @@ const Silabas = (() => {
       if (dos === 'ch' || dos === 'll' || dos === 'rr' || dos === 'qu' || (dos === 'gu' && t && 'eiéí'.includes(t))) {
         u.push({ t: 'C', ini: i, fin: i + 2, s: dos, muda: dos === 'qu' || dos === 'gu' }); i += 2; continue;
       }
-      if (c === 'y' && (w.length === 1 || (i > 0 && esVocal(w[i - 1]) && (s === undefined || !esVocal(s))))) {
+      if (c === 'y' && (s === undefined || !esVocal(s))) {   // y final o ante consonante: vocal (rey, whisky, Byron); ante vocal, consonante (yo, reyes)
         u.push({ t: 'V', ini: i, fin: i + 1, s: c, b: 'i', abierta: false, tilde: false, y: true }); i++; continue;
       }
       if (esVocal(c)) {
@@ -112,14 +112,14 @@ const Silabas = (() => {
   const DIA_SIN = new Map(DIACRITICAS.map(d => [d[0], d])), DIA_CON = new Map(DIACRITICAS.map(d => [d[1], d]));
   // Tilde optativa desde la Ortografía 2010: la RAE recomienda no ponerla (y desde 2023 la admite si hay ambigüedad).
   const OPTATIVAS = new Set(['sólo', 'éste', 'ésta', 'éstos', 'éstas', 'ése', 'ésa', 'ésos', 'ésas', 'aquél', 'aquélla', 'aquéllos', 'aquéllas']);
-  // Palabras que solo existen con tilde (no hay una homógrafa sin ella): si aparecen sin tilde, falta.
+  // Palabras que solo existen con tilde: sin ella no hay otra palabra igual (no van papá/papa, público/publico, número/numero…).
   const SIEMPRE = ['también', 'después', 'además', 'así', 'aquí', 'allí', 'ahí', 'allá', 'acá', 'jamás', 'quizás', 'atrás', 'detrás', 'adiós',
     'día', 'días', 'país', 'países', 'fácil', 'difícil', 'útil', 'árbol', 'lápiz', 'rápido', 'rápida', 'música', 'teléfono', 'economía',
-    'energía', 'filosofía', 'biología', 'tecnología', 'poesía', 'policía', 'código', 'último', 'última', 'únicamente', 'único', 'única',
-    'página', 'páginas', 'número', 'números', 'según', 'algún', 'ningún', 'común', 'están', 'será', 'también', 'mamá', 'papá', 'sofá',
-    'menú', 'jabón', 'corazón', 'razón', 'canción', 'lección', 'están', 'sábado', 'miércoles', 'éxito', 'ánimo', 'cámara', 'práctico',
-    'básico', 'público', 'pública', 'política', 'político', 'histórico', 'histórica', 'técnico', 'técnica', 'crítica', 'crítico', 'fútbol',
-    'línea', 'lápices', 'árboles', 'exámenes', 'jóvenes', 'imágenes', 'orígenes', 'volúmenes', 'régimen', 'espécimen', 'carácter', 'caracteres'];
+    'energía', 'filosofía', 'biología', 'tecnología', 'poesía', 'policía', 'código', 'únicamente', 'único', 'única',
+    'según', 'algún', 'ningún', 'común', 'están', 'sofá',
+    'menú', 'jabón', 'corazón', 'razón', 'canción', 'lección', 'sábado', 'miércoles', 'éxito', 'cámara',
+    'básico', 'política', 'político', 'histórico', 'histórica', 'técnico', 'técnica', 'fútbol',
+    'lápices', 'árboles', 'exámenes', 'jóvenes', 'imágenes', 'orígenes', 'volúmenes', 'régimen', 'espécimen', 'carácter'];
   const SIEMPRE_MAP = new Map(SIEMPRE.map(p => [p.normalize('NFD').replace(/[́]/g, '').normalize('NFC'), p]));
 
   const quitarTildes = w => w.replace(/[áéíóú]/g, c => SIN[c]);
@@ -287,7 +287,8 @@ const Silabas = (() => {
     return salida(r.correcta, r.correcta.toLowerCase(), separar(r.correcta.toLowerCase()) || sep, Object.assign(r, { estado: ok ? 'bien' : (/[áéíóú]/.test(r.correcta) ? 'falta' : 'sobra'), elegida: n }));
   }
 
-  // Interrogativos y exclamativos: justo después de ¿ o ¡ llevan tilde seguro (¿qué?, ¡cómo!).
+  // Interrogativos y exclamativos justo después de ¿ o ¡: quién, cuál, cuánto, adónde llevan tilde seguro; que, como, donde y
+  // cuando pueden ser conjunción o relativo (¡Que te vaya bien!, ¿Como si nada?): se avisa, no se marca.
   const INTERROGATIVOS = new Set(['que', 'quien', 'quienes', 'cual', 'cuales', 'cuan', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'como', 'donde', 'adonde', 'cuando']);
   function texto(t) {
     const s = String(t || '').normalize('NFC');
@@ -295,6 +296,7 @@ const Silabas = (() => {
       const r = analizar(m[0]), w = m[0].toLowerCase();
       if (INTERROGATIVOS.has(w) && /[¿¡]\s*$/.test(s.slice(0, m.index))) {
         const d = DIA_SIN.get(w);
+        if (['que', 'como', 'donde', 'cuando'].includes(w)) return Object.assign(r, { estado: 'diacritica', regla: `Después de «¿» o «¡» casi siempre es interrogativo o exclamativo y va con tilde (${d[1]}); sin tilde, solo si es conjunción o relativo (¡Que te vaya bien!).` });
         return Object.assign(r, { estado: 'falta', correcta: igualCaja(m[0], d[1]), regla: `Después de «¿» o «¡», «${d[1]}» es interrogativo o exclamativo: lleva tilde.` });
       }
       return r;
