@@ -12,6 +12,8 @@
     "formatos.js": 100,
     "horarios.js": 100,
     "imprenta.js": 72.7,
+    "isbn.js": 100,
+    "isbn-rangos.js": 100,
     "lomo.js": 64.43,
     "num.js": 100,
     "paginacion.js": 100,

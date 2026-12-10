@@ -94,7 +94,7 @@ function ejemploBib(i) { const e = BIB_EJEMPLOS[i], s = bibS(); if (!e) return; 
 function sumarBib() {
   const s = bibS(), r = Biblio.referencia(s.tipo, s.datos);
   if (r.sinReferencia) return;
-  if (r.avisos.some(a => a.nivel === 'falta' && /título/.test(a.t))) { aviso('Falta el título: sin título no se puede sumar.'); return; }
+  if (r.avisos.some(a => a.nivel === 'falta' && a.t === 'Falta el título.')) { aviso('Falta el título: sin título no se puede sumar.'); return; }
   const e = { id: s.editando || uid(), tipo: s.tipo, datos: Object.assign({}, s.datos) };
   const i = s.lista.findIndex(x => x.id === e.id);
   if (i >= 0) s.lista[i] = e; else s.lista.push(e);
@@ -102,7 +102,7 @@ function sumarBib() {
   render(); aviso(i >= 0 ? 'Referencia corregida' : 'Sumada a la lista');
 }
 function editarBib(id) { const s = bibS(), e = s.lista.find(x => x.id === id); if (!e) return; s.tipo = e.tipo; s.datos = Object.assign({}, e.datos); s.editando = id; render(); const t = $('#bib-tipo'); if (t) t.focus(); }
-function quitarBib(id) { const s = bibS(); s.lista = s.lista.filter(x => x.id !== id); if (s.editando === id) s.editando = null; bibPintarLista(); aviso('Quitada de la lista'); }
+function quitarBib(id) { const s = bibS(); s.lista = s.lista.filter(x => x.id !== id); if (s.editando === id) { s.editando = null; render(); } else bibPintarLista(); aviso('Quitada de la lista'); }
 async function vaciarBib() { if (!await confirmar('¿Vaciar la lista de referencias?', 'Vaciar')) return; const s = bibS(); s.lista = []; s.editando = null; bibPintarLista(); }
 // Con formato: HTML (cursivas y sangría francesa) y texto plano a la vez, para que cada programa tome el que entiende.
 function copiarBib(que, plano) {

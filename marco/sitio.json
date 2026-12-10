@@ -486,6 +486,13 @@
    "d": "Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010)."
   },
   {
+   "id": "isbn",
+   "materia": "0915",
+   "ico": "🔢",
+   "t": "Validador de ISBN y EAN",
+   "d": "Dice si un ISBN o un EAN-13 es válido, muestra la cuenta del dígito de control, pasa de ISBN-10 a ISBN-13 y separa grupo, editorial y título con los rangos de la Agencia Internacional."
+  },
+  {
    "id": "biblio",
    "materia": "0911",
    "ico": "📚",

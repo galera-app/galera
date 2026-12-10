@@ -361,6 +361,7 @@ const PANTALLA_SOLA = new Set(['biblioteca', 'buscar', 'directorio', 'lecturas',
 const SIM_GRUPO = {
   escansion: 'escl',
   silabeo: 'sil',
+  isbn: 'isbn',
   biblio: 'bib',
 };
 const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? (SIM_GRUPO[V.sim] || 'sim') : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : PANTALLA_SOLA.has(V.tab) ? V.tab : '';
@@ -1878,7 +1879,7 @@ async function cargarSimInfo() {
   try { D.simInfo = await json('simuladores-info.json'); } catch (e) { D.simInfo = {}; }
   if (V.tab === 'simuladores' && V.sim) render();
 }
-const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'proporcion', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']], ['Lengua y corrección', ['silabeo', 'biblio']], ['Latín', ['escansion']]];
+const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'proporcion', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']], ['Lengua y corrección', ['silabeo', 'biblio']], ['Registro y catálogo', ['isbn']], ['Latín', ['escansion']]];
 function vSimuladores() {
   const sim = SIMULADORES.find(x => x.id === V.sim);
   const plan = id => D.plan.materias.find(x => x.id === id) || MAT_FUERA[id] || { id, nombre: id, sigla: '' };
@@ -1891,7 +1892,7 @@ function vSimuladores() {
         <button class="gl-btn gl-btn--sec" type="button" data-clic="compSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]">Compartir</button>
         <button class="gl-btn gl-btn--sec" type="button" data-clic="qrSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]" aria-label="Código QR de este simulador">QR</button></div>
       <p class="gl-baja">${esc(p.sigla ? p.sigla + ' · ' : '')}${esc(p.nombre)}. ${esc(sim.d)}</p>${SOLO_AR.has(sim.id) ? '<p class="gl-chico"><span class="gl-chip">Argentina</span> Normas, modelos y referencias de Argentina: en otro país pueden ser distintos.</p>' : ''}
-      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), biblio: () => vBiblio(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
+      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), biblio: () => vBiblio(), isbn: () => vIsbn(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
   }
   cargarSimInfo();
   const est = id => (E.materias[id] || {}).estado, marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';
@@ -2449,6 +2450,8 @@ Object.assign(ACC, {
   ecoAjustar: (...a) => ecoAjustar(...a), ecoCat: (...a) => ecoCat(...a), ecoElegir: (...a) => ecoElegir(...a), ecoPaso: (...a) => ecoPaso(...a),
   ecoPractica: (...a) => ecoPractica(...a), ecoSig: (...a) => ecoSig(...a), ecoTecla: (...a) => ecoTecla(...a), ecoZoom: (...a) => ecoZoom(...a),
   editarHorarios: (...a) => editarHorarios(...a), ejemploCmp: (...a) => ejemploCmp(...a), ejemploCr: (...a) => ejemploCr(...a),
+  ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a), ejemploProp: (...a) => ejemploProp(...a), ejemploEscl: (...a) => ejemploEscl(...a), ejemploSil: (...a) => ejemploSil(...a), acentoSil: (...a) => acentoSil(...a), setSil: (...a) => setSil(...a), marcaEscl: (...a) => marcaEscl(...a),
+  ejemploIsbn: (...a) => ejemploIsbn(...a), setIsbn: (...a) => setIsbn(...a), setIsbnGen: (...a) => setIsbnGen(...a),
   ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a), ejemploProp: (...a) => ejemploProp(...a), ejemploEscl: (...a) => ejemploEscl(...a), ejemploSil: (...a) => ejemploSil(...a), acentoSil: (...a) => acentoSil(...a), setSil: (...a) => setSil(...a),
   setBib: (...a) => setBib(...a), tipoBib: (...a) => tipoBib(...a), ejemploBib: (...a) => ejemploBib(...a), sumarBib: (...a) => sumarBib(...a), editarBib: (...a) => editarBib(...a), quitarBib: (...a) => quitarBib(...a), vaciarBib: (...a) => vaciarBib(...a), copiarBib: (...a) => copiarBib(...a), marcaEscl: (...a) => marcaEscl(...a),
   elegirComision: (...a) => elegirComision(...a), elegirEnInicio: (...a) => elegirEnInicio(...a), empezarPractica: (...a) => empezarPractica(...a),

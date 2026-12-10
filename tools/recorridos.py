@@ -505,6 +505,28 @@ def r10_silabeo(ses, fallas):
 
 
 
+def r_isbn(ses, fallas):
+    """ISBN: se pega un ISBN-10 con el control mal y se calcula el control de un ISBN-13 con el generador."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/isbn.html")
+        page.locator("#isbn-txt").wait_for(timeout=10000)
+        page.locator("#isbn-txt").fill("ISBN 950-04-2309-1\n9789877382570")
+        page.wait_for_function("() => (document.querySelector('#isbn-res') || {}).textContent.includes('978-987-738-257-0')", timeout=5000)
+        res = page.locator("#isbn-res").inner_text()
+        if "1 de 2 válidos" not in res or "la cuenta da X" not in res:
+            fallas.append("no marca el control mal de 950-04-2309-1: " + res[:160])
+        page.locator("#isbn-gen").fill("978-950-07-2824")
+        page.wait_for_timeout(200)
+        gen = page.locator("#isbn-gen-res").inner_text()
+        if "978-950-07-2824-9" not in gen or "9500728249" not in gen:
+            fallas.append("el generador no da 978-950-07-2824-9: " + gen[:160])
+    finally:
+        ctx.close()
+
+
 def r11_biblio(ses, fallas):
     """Bibliografía: se elige artículo, se escriben los datos, se suma a la lista con otra obra del mismo autor y año (2020a, 2020b)."""
     ctx = ses.contexto(None)
@@ -560,7 +582,8 @@ RECORRIDOS = [
     ("8 · Directorio por páginas", r8_directorio),
     ("9 · escansión latina", r9_escansion),
     ("10 · silabeo y tildación", r10_silabeo),
-    ("11 · bibliografía en APA 7", r11_biblio),
+    ("11 · validador de ISBN", r_isbn),
+    ("12 · bibliografía en APA 7", r11_biblio),
 ]
 
 
