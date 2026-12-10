@@ -505,6 +505,13 @@
    "ico": "✂️",
    "t": "Corte de palabras",
    "d": "Dónde se puede cortar una palabra a fin de renglón según la Ortografía de la RAE (2010): compone un texto justificado con cortes correctos y revisa los de uno ya compuesto."
+  },
+  {
+   "id": "ortotipo",
+   "materia": "0911",
+   "ico": "🔎",
+   "t": "Revisión ortotipográfica",
+   "d": "Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar."
   }
  ]
 }

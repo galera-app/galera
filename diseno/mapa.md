@@ -98,6 +98,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Validador de ISBN y EAN | 0915 | Dice si un ISBN o un EAN-13 es válido, muestra la cuenta del dígito de control, pasa de ISBN-10 a ISBN-13 y separa grupo, editorial y título con los rangos de la Agencia Internacional. |
 | Bibliografía en APA 7 | 0911 | Arma la referencia y la cita en el texto de libros, capítulos, artículos, páginas web, tesis, leyes y videos según las normas APA (7.ª ed.) en castellano, y ordena la lista. |
 | Corte de palabras | 0911 | Dónde se puede cortar una palabra a fin de renglón según la Ortografía de la RAE (2010): compone un texto justificado con cortes correctos y revisa los de uno ya compuesto. |
+| Revisión ortotipográfica | 0911 | Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar. |
 
 ## Pie
 
@@ -114,12 +115,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 160 páginas. Por sección:
+`sitemap.xml` lista 161 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 18 |
+| /simuladores/ | 19 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
 | / | 1 |

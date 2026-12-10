@@ -147,6 +147,7 @@ REGLAS = [
     (r"^isbn(-rangos)?\.js$", ["simuladores"]),
     (r"^(escandallo|papel|formatos|proporcion|escansion|silabas|biblio|paginacion|lomo|ecosistema)\.js$", ["simuladores"]),
     (r"^(escandallo|papel|formatos|proporcion|escansion|silabas|corte|paginacion|lomo|ecosistema)\.js$", ["simuladores"]),
+    (r"^ortotipo\.js$", ["simuladores"]),
     (r"^num\.js$", ["carrera", "simuladores"]),
     (r"^buscador\.js$", ["buscar"]),
     (r"^(grafo|glosario)", ["glosario"]),
