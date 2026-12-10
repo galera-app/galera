@@ -1862,8 +1862,8 @@ async function cargarBibExtra(k, archivo) {
   if (V.tab === 'biblioteca') render();
 }
 const SIMULADORES = MARCO.simuladores;
-const SOLO_AR = new Set(['leyes', 'contratos', 'tarifario']);
-const MAT_FUERA = { latin: { id: 'latin', sigla: 'Latín', nombre: 'Lengua y Cultura Latinas' } };   // simuladores de materias que no son de Edición (la escansión es de Letras)   // normas y tarifas de Argentina: se rotulan (no se promete cobertura de otros países)
+const SOLO_AR = new Set(['leyes', 'contratos', 'tarifario']);   // normas y tarifas de Argentina: se rotulan (no se promete cobertura de otros países)
+const MAT_FUERA = { latin: { id: 'latin', sigla: 'Latín', nombre: 'Lengua y Cultura Latinas' } };   // simuladores de materias que no son de Edición (la escansión es de Letras)
 // ---------- Pestaña Simuladores: una tarjeta por simulador, agrupadas por tema (v114: una sola portada para los dos perfiles) ----------
 // «Cómo funciona»: el texto de cada simulador (datos/simuladores-info.json), que antes vivía en una página aparte. Se baja una vez.
 async function cargarSimInfo() {

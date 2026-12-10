@@ -941,13 +941,13 @@ function vEscansion() {
     <div id="escl-res" aria-live="polite">${esclResultado()}</div>
     <div class="tarjeta"><h3>¿Usás Claude?</h3><p class="u-mt0">La misma escansión, como skill para Claude: le pasás los versos en el chat y los escande y explica en el orden de los «consejos prácticos» de la ficha, o te guía para que los escandas vos y corrige tu escansión.</p>
       <p class="chico">Para sumarla en claude.ai: prendé la ejecución de código (Settings › Capabilities), andá a Customize › Skills › + › Create skill › Upload a skill y subí el zip. Cada persona la sube en su cuenta.</p>
-      <p class="u-mb0"><a class="btn sec ch" href="/simuladores/escansion-latina.zip" download>Bajar la skill (zip)</a></p></div>`;
+      <p class="u-m0"><a class="btn sec ch" href="/simuladores/escansion-latina.zip" download>Bajar la skill (zip)</a></p></div>`;
 }
 const esclLista = l => l.map(x => esc(x)).join(', ');
 function esclVerso(v, n) {
   if (!v) return '';
   const cab = `<p class="escl-n">${n} · ${esc(v.nombre_metro)}</p>`;
-  if (!v.encaja) return `<div class="tarjeta escl-v">${cab}<p class="escl-orig" lang="la">${esc(v.verso)}</p><p class="alerta u-mb0">No encaja: ${esc(v.error)}</p></div>`;
+  if (!v.encaja) return `<div class="tarjeta escl-v">${cab}<p class="escl-orig" lang="la">${esc(v.verso)}</p><p class="alerta u-m0">No encaja: ${esc(v.error)}</p></div>`;
   const fila = (t, x) => x ? `<dt>${t}</dt><dd>${x}</dd>` : '';
   const cesura = esc(v.cesura) + (v.cortes_posibles.length > 1 ? ` <span class="tenue">(fin de palabra en: ${esclLista(v.cortes_posibles)})</span>` : '');
   const malas = v.detalle.filter(d => d.conflicto).map(d => d.silaba);
@@ -970,7 +970,7 @@ function esclResultado() {
   const nota = r.detectado
     ? `Metro detectado: <b>${esc(r.titulo)}</b>.${r.forzado ? ' Ningún metro encaja sin forzar: revisá el texto.' : ''}${r.cerca.length ? ` También podría ser: ${esclLista(r.cerca)}. Si sabés el metro, elegilo arriba.` : ''}`
     : `Metro: <b>${esc(r.titulo)}</b>.`;
-  return `<div class="tarjeta"><p class="u-mt0">${nota}</p><p class="chico tenue u-mb0">– larga · ∪ breve · × anceps · | fin de pie · || cesura · (…)‿ elisión · tilde: ictus. «Decididas por el metro»: las reglas no alcanzan y conviene chequearlas con las desinencias o el diccionario; «anceps sin determinar»: el metro admite larga o breve y solo el diccionario dice cuál es.</p></div>`
+  return `<div class="tarjeta"><p class="u-mt0">${nota}</p><p class="chico tenue u-m0">– larga · ∪ breve · × anceps · | fin de pie · || cesura · (…)‿ elisión · tilde: ictus. «Decididas por el metro»: las reglas no alcanzan y conviene chequearlas con las desinencias o el diccionario; «anceps sin determinar»: el metro admite larga o breve y solo el diccionario dice cuál es.</p></div>`
     + r.versos.map((v, i) => esclVerso(v, i + 1)).join('');
 }
 let esclT;
@@ -981,10 +981,12 @@ function setEscl(k, v) {
   esclT = setTimeout(() => { const r = $('#escl-res'); if (r) r.innerHTML = esclResultado(); }, 250);
 }
 // Agrega la vocal marcada en el cursor; si justo antes hay la misma vocal sin marca, la marca.
+// Con el cursor en 0 y sin selección (el textarea recién rearmado por render()), va al final: donde venía escribiendo.
 function marcaEscl(m) {
   const t = $('#escl-txt');
   if (!t) return;
-  const a = typeof t.selectionStart === 'number' ? t.selectionStart : t.value.length, b = typeof t.selectionEnd === 'number' ? t.selectionEnd : a;
+  const enCero = !t.selectionStart && !t.selectionEnd;
+  const a = enCero ? t.value.length : t.selectionStart, b = enCero ? a : t.selectionEnd;
   const base = m.normalize('NFD')[0], antes = t.value.slice(0, a), quita = a === b && antes.slice(-1).toLowerCase() === base ? 1 : 0;
   const nueva = quita && antes.slice(-1) !== base ? m.toUpperCase() : m;
   t.value = antes.slice(0, a - quita) + nueva + t.value.slice(b);

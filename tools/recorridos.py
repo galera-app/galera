@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -473,7 +474,7 @@ def r9_escansion(ses, fallas):
         page.locator("#escl-metro").select_option("hexametro")
         page.locator(".escl-ictus input").uncheck(force=True)
         page.wait_for_timeout(300)
-        if "́" in page.locator("#escl-res").inner_text():
+        if "́" in unicodedata.normalize("NFD", page.locator("#escl-res").inner_text()):   # NFD: también la tilde de ṓ (precompuesta)
             fallas.append("sin ictus, la escansión sigue llevando tildes")
     finally:
         ctx.close()
