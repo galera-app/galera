@@ -641,6 +641,12 @@ svg.prop { display: block; width: 100%; height: auto; max-height: 420px; margin:
 .escl-det { margin-top: 8px; } .escl-det summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; }
 .escl-mal td { color: var(--mal); }
 @media (max-width: 560px) { .escl-ficha { grid-template-columns: 1fr; } .escl-ficha dd { margin-bottom: 4px; } }
+/* isbn: la cuenta del control y las partes siguen siendo tabla en el celular (con scroll si no entran) */
+.tabla.isbn-t td, .tabla.isbn-t th { text-align: center; }
+@media (max-width: 720px) {
+  .tabla.isbn-t { display: table; width: auto; } .tabla.isbn-t thead { display: table-header-group; } .tabla.isbn-t tbody { display: table-row-group; }
+  .tabla.isbn-t tr { display: table-row; padding: 0; } .tabla.isbn-t th, .tabla.isbn-t td { display: table-cell; width: auto; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
+}
 .fmt-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (max-width: 720px) { .fmt-cols { grid-template-columns: 1fr; } }
 .fmt-dib { padding: 10px; }

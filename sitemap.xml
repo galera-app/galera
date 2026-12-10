@@ -774,6 +774,12 @@
     <priority>0.7</priority>
   </url>
 <url>
+    <loc>https://galera.com.ar/simuladores/isbn.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://galera.com.ar/arcade/</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
