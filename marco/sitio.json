@@ -491,6 +491,13 @@
    "ico": "🔢",
    "t": "Validador de ISBN y EAN",
    "d": "Dice si un ISBN o un EAN-13 es válido, muestra la cuenta del dígito de control, pasa de ISBN-10 a ISBN-13 y separa grupo, editorial y título con los rangos de la Agencia Internacional."
+  },
+  {
+   "id": "biblio",
+   "materia": "0911",
+   "ico": "📚",
+   "t": "Bibliografía en APA 7",
+   "d": "Arma la referencia y la cita en el texto de libros, capítulos, artículos, páginas web, tesis, leyes y videos según las normas APA (7.ª ed.) en castellano, y ordena la lista."
   }
  ]
 }

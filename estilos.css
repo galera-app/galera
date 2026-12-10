@@ -647,6 +647,10 @@ svg.prop { display: block; width: 100%; height: auto; max-height: 420px; margin:
   .tabla.isbn-t { display: table; width: auto; } .tabla.isbn-t thead { display: table-header-group; } .tabla.isbn-t tbody { display: table-row-group; }
   .tabla.isbn-t tr { display: table-row; padding: 0; } .tabla.isbn-t th, .tabla.isbn-t td { display: table-cell; width: auto; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
 }
+/* Bibliografía en APA 7: la referencia con sangría francesa, como va en la lista */
+.bib-ref { margin: 0 0 6px; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; line-height: 1.6; }
+.bib-ancho { grid-column: 1 / -1; } .bib-avisos { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: var(--t-sm); } .bib-avisos li { margin: 4px 0; }
+.bib-lista { margin: 0; padding-left: 0; list-style: none; } .bib-lista li { padding: 8px 0; border-bottom: 1px solid var(--borde); } .bib-lista .btn { margin-left: 6px; }
 .fmt-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (max-width: 720px) { .fmt-cols { grid-template-columns: 1fr; } }
 .fmt-dib { padding: 10px; }

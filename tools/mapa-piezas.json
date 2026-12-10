@@ -37,6 +37,7 @@
   "escansion": ["escansion", "simuladores-ui"],
   "silabeo": ["silabas", "silabeo-ui", "simuladores-ui"],
   "isbn": ["isbn-rangos", "isbn", "isbn-ui", "simuladores-ui"],
+  "biblio": ["biblio", "biblio-ui", "simuladores-ui"],
   "papel": ["papel", "simuladores-ui"],
   "lomo": ["lomo", "simuladores-ui"],
   "escandallo": ["escandallo", "simuladores-ui"],
