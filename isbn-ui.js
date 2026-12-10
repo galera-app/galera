@@ -50,9 +50,9 @@ function isbnPartes(p, sinPrefijo) {
 function isbnUno(r, n, varios) {
   const cab = varios ? `<p class="escl-n">${n} · ${esc(r.entrada)}</p>` : '';
   if (r.error) return `<div class="tarjeta">${cab}<p class="escl-txt">${esc(r.entrada || '—')} <span class="chip mal">No es un ISBN</span></p><p class="u-mt6">${esc(r.error)}</p></div>`;
-  const chip = r.valido ? `<span class="chip ok">${ISBN_TIPO[r.tipo]} válido</span>` : `<span class="chip mal">El control no da</span>`;
+  const chip = r.valido && r.partes && r.partes.problema ? `<span class="chip">El control da, pero no es un ISBN asignado</span>` : r.valido ? `<span class="chip ok">${ISBN_TIPO[r.tipo]} válido</span>` : `<span class="chip mal">El control no da</span>`;
   const fila = (t, v) => v ? `<dt>${t}</dt><dd>${v}</dd>` : '';
-  const ficha = r.tipo === 'ean13' ? '' : `<dl class="escl-ficha u-mt6">${fila('ISBN-13', esc(r.isbn13g || r.isbn13))}${fila('ISBN-10', r.isbn10 ? esc(r.isbn10g || r.isbn10) : 'no tiene (empieza con 979)')}</dl>`;
+  const ficha = r.tipo === 'ean13' ? '' : `<dl class="escl-ficha u-mt6">${fila(r.valido ? 'ISBN-13' : 'ISBN-13 con el control corregido', esc(r.isbn13g || r.isbn13))}${fila(r.valido ? 'ISBN-10' : 'ISBN-10 con el control corregido', r.isbn10 ? esc(r.isbn10g || r.isbn10) : 'no tiene (empieza con 979)')}</dl>`;
   const veredicto = r.valido ? '' : `<p class="u-mt6">El dígito de control es <b>${esc(r.dado)}</b>, pero la cuenta da <b>${esc(r.correcto)}</b>.</p>`;
   return `<div class="tarjeta">${cab}<p class="escl-txt">${esc(r.guiones || r.limpio)} ${chip}</p>${veredicto}
       ${isbnPartes(r.partes, r.tipo === 'isbn10')}${ficha}

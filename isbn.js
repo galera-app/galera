@@ -57,7 +57,7 @@ const Isbn = (() => {
 
   // ----- entrada -----
   // Saca rótulos («ISBN», «ISBN-13:», «EAN»), espacios, guiones y puntos. La x final se pasa a mayúscula.
-  const limpiar = s => String(s || '').replace(/\b(?:ISBN|EAN|GTIN)(?:[\s-]*1[03])?\s*:?/gi, '').replace(SEP, '').toUpperCase();
+  const limpiar = s => String(s || '').replace(/\b(?:ISBN|EAN|GTIN)(?:[\s-]*1[03](?!\d))?\s*:?/gi, '').replace(SEP, '').toUpperCase();
   // Varios números: uno por renglón o separados por coma o punto y coma. En un mismo renglón, si lo limpio no tiene el largo de
   // un número y hay espacios, prueba con cada pedazo.
   function extraer(texto) {
@@ -66,8 +66,8 @@ const Isbn = (() => {
       const t = linea.trim();
       if (!t) continue;
       const l = limpiar(t);
-      if (l.length === 10 || l.length === 13 || !/\s/.test(t.replace(/\b(?:ISBN|EAN|GTIN)(?:[\s-]*1[03])?\s*:?\s*/gi, ''))) out.push(t);
-      else out.push(...t.split(/\s+/).filter(x => limpiar(x)));
+      if (l.length === 10 || l.length === 13 || !/\s/.test(t.replace(/\b(?:ISBN|EAN|GTIN)(?:[\s-]*1[03](?!\d))?\s*:?\s*/gi, ''))) out.push(t);
+      else out.push(...t.split(/\s+/).filter(x => /\d/.test(x)));   // «Rayuela 978…»: la palabra sola no cuenta como número
     }
     return out;
   }

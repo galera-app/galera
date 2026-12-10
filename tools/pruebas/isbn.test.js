@@ -173,3 +173,9 @@ test('rangos: grupos de Argentina y de habla hispana, huecos y rangos sin asigna
     assert.deepEqual([...fines].sort((a, b) => a - b), fines, k);
   }
 });
+
+test('el rótulo «ISBN 10/13» no se come los dígitos de un ISBN del grupo 1, y una palabra suelta no cuenta como número', () => {
+  assert.equal(I.analizar('ISBN 1338099132').limpio, '1338099132');
+  assert.equal(I.analizar('ISBN-13: 978-3-16-148410-0').valido, true);
+  assert.deepEqual(I.revisar('Rayuela 9789877382570').items.map(r => r.limpio), ['9789877382570']);
+});
