@@ -522,15 +522,12 @@ def r11_corte(ses, fallas):
         page.locator("#cor-ancho").fill("40")
         page.locator("#cor-ancho").dispatch_event("change")
         page.wait_for_timeout(300)
-        caja = page.locator("#cor-res .corte-caja").first.inner_text().split("
-")
+        caja = page.locator("#cor-res .corte-caja").first.inner_text().split("\n")
         if not caja or max(len(x) for x in caja) != 40:
             fallas.append("con ancho 40, los renglones compuestos no miden 40: " + repr(caja[:2]))
         page.locator("[data-clic='modoCor']").nth(2).click()
         page.locator("#cor-rev").wait_for(timeout=5000)
-        page.locator("#cor-rev").fill("Tampoco se dejan vocales so-
-las: a-
-mistad.")
+        page.locator("#cor-rev").fill("Tampoco se dejan vocales so-\nlas: a-\nmistad.")
         page.wait_for_timeout(400)
         res = page.locator("#cor-res").inner_text()
         if "1 corte mal hecho de 2" not in res:
