@@ -5,7 +5,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
-const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', escandallo: 'Escandallo', leyes: 'Leyes',
+const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', escandallo: 'Escandallo', leyes: 'Leyes',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
 const falla = m => fallas.push(m);
@@ -45,6 +45,8 @@ if (!fallas.length) {
   caso('Escansion: Eneida 1.1', `Escansion.escandir('Arma uirumque cano, Troiae qui primus ab oris', '')`,
     r => (r.titulo === 'hexámetro dactílico' && r.versos[0].esquema === '– ∪ ∪ | – ∪ ∪ | – || – | – – | – ∪ ∪ | – ×' && r.versos[0].cesura === 'pentemímera')
       ? '' : `escande mal el primer verso de la Eneida (${r.titulo}: ${r.versos[0] && r.versos[0].esquema})`);
+  caso('Silabas: canción, país, prohíbe', `['cancion', 'país', 'prohíbe', 'jóven'].map(p => Silabas.analizar(p))`,
+    r => r.map(x => x.separada + ':' + x.estado + ':' + x.correcta).join(' ') === 'can-cion:falta:canción pa-ís:bien:país pro-hí-be:bien:prohíbe jó-ven:sobra:joven' ? '' : 'silabea o tilda mal: ' + r.map(x => x.separada + ':' + x.estado).join(' '));
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
   caso('Leyes.buscar', `Leyes.buscar('ley')`);
   caso('Ecosistema', `Ecosistema.ACTORES.map(a => Ecosistema.vecinos(a.id))`);

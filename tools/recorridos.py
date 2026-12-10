@@ -481,6 +481,29 @@ def r9_escansion(ses, fallas):
         ctx.close()
 
 
+def r10_silabeo(ses, fallas):
+    """Silabeo: se escribe una palabra sin tilde, se elige otra vocal tónica y se pega un texto con errores."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/silabeo.html")
+        page.locator("#sil-txt").wait_for(timeout=10000)
+        page.locator("#sil-txt").fill("termino")
+        page.wait_for_function("() => (document.querySelector('#sil-res') || {}).textContent.includes('ter-mi-no')", timeout=5000)
+        page.locator("#sil-res [data-clic='acentoSil']").last.click()
+        page.wait_for_timeout(200)
+        if "terminó" not in page.locator("#sil-res").inner_text():
+            fallas.append("con el acento en la última vocal, «termino» no da «terminó»")
+        page.locator("#sil-txt").fill("El jóven fué a buscar el exámen.")
+        page.wait_for_timeout(400)
+        res = page.locator("#sil-res").inner_text()
+        if "Para revisar (3)" not in res:
+            fallas.append("el texto de prueba no marca las tres tildes de más: " + res[:160])
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -492,6 +515,7 @@ RECORRIDOS = [
     ("7 · consentimiento de Analytics", r7_consentimiento),
     ("8 · Directorio por páginas", r8_directorio),
     ("9 · escansión latina", r9_escansion),
+    ("10 · silabeo y tildación", r10_silabeo),
 ]
 
 

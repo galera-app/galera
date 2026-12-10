@@ -94,6 +94,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Cronograma: Gantt, PERT y Roy | 0905 | Planificá la producción de un libro con tres métodos sobre las mismas tareas: barras de Gantt, red PERT con probabilidad de llegar a tiempo y red de Roy con ruta crítica y holguras. Usá cada uno o compará. |
 | Comparador de títulos | 0909 | Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo. |
 | Escansión latina | latin | Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado. |
+| Silabeo y tildación | 0911 | Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010). |
 
 ## Pie
 
@@ -110,12 +111,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 156 páginas. Por sección:
+`sitemap.xml` lista 157 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 14 |
+| /simuladores/ | 15 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
 | / | 1 |
