@@ -95,6 +95,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Comparador de títulos | 0909 | Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo. |
 | Escansión latina | latin | Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado. |
 | Silabeo y tildación | 0911 | Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010). |
+| Revisión ortotipográfica | 0911 | Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar. |
 
 ## Pie
 

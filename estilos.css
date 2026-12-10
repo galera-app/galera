@@ -640,6 +640,10 @@ svg.prop { display: block; width: 100%; height: auto; max-height: 420px; margin:
 .escl-ficha dt { color: var(--tenue); } .escl-ficha dd { margin: 0; }
 .escl-det { margin-top: 8px; } .escl-det summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; }
 .escl-mal td { color: var(--mal); }
+.ort-texto { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; font-size: var(--t-md); }
+.ort-m { border-radius: 3px; padding: 0 1px; color: inherit; } .ort-error { background: var(--mal-suave); } .ort-hoja { background: var(--tinta-suave); } .ort-revisar { background: var(--ojo-suave); }
+.ort-lista { margin: 0; padding-left: 22px; } .ort-item { margin-bottom: 14px; } .ort-ctx { margin: 4px 0; overflow-wrap: anywhere; }
+.ort-orig { color: var(--mal); } .ort-prop { color: var(--ok); }
 @media (max-width: 560px) { .escl-ficha { grid-template-columns: 1fr; } .escl-ficha dd { margin-bottom: 4px; } }
 .fmt-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (max-width: 720px) { .fmt-cols { grid-template-columns: 1fr; } }

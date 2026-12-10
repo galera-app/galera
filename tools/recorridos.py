@@ -504,6 +504,27 @@ def r10_silabeo(ses, fallas):
         ctx.close()
 
 
+def r11_ortotipo(ses, fallas):
+    """Revisión ortotipográfica: se pega un diálogo con guiones y comillas rectas, se cambia la hoja y se aplican las correcciones seguras."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/ortotipo.html")
+        page.locator("#ort-txt").wait_for(timeout=10000)
+        page.locator("#ort-txt").fill('-Hola -dijo-. Dijo "ya vengo".')
+        page.wait_for_function("() => (document.querySelector('#ort-res') || {}).textContent.includes('Para corregir')", timeout=5000)
+        page.locator("#ort-hoja").select_option("inglesas")
+        page.wait_for_timeout(300)
+        page.locator("#ort-res [data-clic='todasOrt']").click()
+        page.wait_for_timeout(300)
+        valor = page.locator("#ort-txt").input_value()
+        if valor != "—Hola —dijo—. Dijo “ya vengo”.":
+            fallas.append("con comillas inglesas, «Aplicar las seguras» no deja el diálogo corregido: " + valor[:120])
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -516,6 +537,7 @@ RECORRIDOS = [
     ("8 · Directorio por páginas", r8_directorio),
     ("9 · escansión latina", r9_escansion),
     ("10 · silabeo y tildación", r10_silabeo),
+    ("11 · revisión ortotipográfica", r11_ortotipo),
 ]
 
 

@@ -484,6 +484,13 @@
    "ico": "✍️",
    "t": "Silabeo y tildación",
    "d": "Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010)."
+  },
+  {
+   "id": "ortotipo",
+   "materia": "0911",
+   "ico": "🔎",
+   "t": "Revisión ortotipográfica",
+   "d": "Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar."
   }
  ]
 }
