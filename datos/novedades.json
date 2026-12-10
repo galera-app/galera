@@ -2,6 +2,54 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 216,
+   "fecha": "2026-12-10",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [
+    "0911"
+   ],
+   "titulo": "Revisión ortotipográfica",
+   "texto": "Simulador nuevo: pegás un texto y te marca los problemas ortotipográficos (rayas de diálogo, comillas, espacios, signos dobles, cifras, símbolos y abreviaturas), cada uno con su regla y su corrección, que podés aplicar de a una o todas juntas. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/ortotipo.html"
+  },
+  {
+   "v": 215,
+   "fecha": "2026-12-10",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [
+    "0911"
+   ],
+   "titulo": "Corte de palabras a fin de renglón",
+   "texto": "Simulador nuevo: escribís una palabra y te muestra dónde se puede cortar a fin de renglón y por qué no en otros lugares; también compone un párrafo justificado con cortes correctos y revisa los cortes de un texto ya compuesto. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/corte.html"
+  },
+  {
+   "v": 214,
+   "fecha": "2026-12-10",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [
+    "0911"
+   ],
+   "titulo": "Bibliografía en APA 7",
+   "texto": "Simulador nuevo: elegís el tipo de fuente, cargás los datos y arma la referencia y la cita en el texto según APA 7 en castellano. Junta la lista ordenada y la copia con cursivas y sangría francesa. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/biblio.html"
+  },
+  {
+   "v": 213,
+   "fecha": "2026-12-10",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [
+    "0915"
+   ],
+   "titulo": "Validador de ISBN y EAN",
+   "texto": "Simulador nuevo: pegás uno o varios ISBN o EAN y te dice si son válidos, te muestra la cuenta del dígito de control, convierte entre ISBN-10 e ISBN-13 y separa prefijo, país, editorial y título con los rangos oficiales de la Agencia Internacional. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/isbn.html"
+  },
+  {
    "v": 212,
    "fecha": "2026-12-09",
    "tipo": "herramientas",

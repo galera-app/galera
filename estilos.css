@@ -645,6 +645,22 @@ svg.prop { display: block; width: 100%; height: auto; max-height: 420px; margin:
 .ort-lista { margin: 0; padding-left: 22px; } .ort-item { margin-bottom: 14px; } .ort-ctx { margin: 4px 0; overflow-wrap: anywhere; }
 .ort-orig { color: var(--mal); } .ort-prop { color: var(--ok); }
 @media (max-width: 560px) { .escl-ficha { grid-template-columns: 1fr; } .escl-ficha dd { margin-bottom: 4px; } }
+/* isbn: la cuenta del control y las partes siguen siendo tabla en el celular (con scroll si no entran) */
+.tabla.isbn-t td, .tabla.isbn-t th { text-align: center; }
+@media (max-width: 720px) {
+  .tabla.isbn-t { display: table; width: auto; } .tabla.isbn-t thead { display: table-header-group; } .tabla.isbn-t tbody { display: table-row-group; }
+  .tabla.isbn-t tr { display: table-row; padding: 0; } .tabla.isbn-t th, .tabla.isbn-t td { display: table-cell; width: auto; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
+}
+/* Bibliografía en APA 7: la referencia con sangría francesa, como va en la lista */
+.bib-ref { margin: 0 0 6px; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; line-height: 1.6; }
+.bib-ancho { grid-column: 1 / -1; } .bib-avisos { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: var(--t-sm); } .bib-avisos li { margin: 4px 0; }
+.bib-lista { margin: 0; padding-left: 0; list-style: none; } .bib-lista li { padding: 8px 0; border-bottom: 1px solid var(--borde); } .bib-lista .btn { margin-left: 6px; }
+/* Corte de palabras (corte-ui.js): el texto compuesto, en monoespaciada para que el ancho en caracteres se vea tal cual. */
+.corte-caja, .corte-auto { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--t-sm); line-height: 1.55; }
+.corte-caja { margin: 0; padding: 10px; background: var(--sup2); border-radius: var(--radio); overflow-x: auto; white-space: pre; }
+.corte-auto { max-width: 100%; padding: 10px 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; }
+.corte-g { background: var(--ok-suave); color: var(--ok); } .corte-ojo { background: var(--ojo-suave); color: var(--ojo); }
+.corte-mal, .corte-txt-mal { background: var(--mal-suave); color: var(--mal); } .corte-pal { white-space: nowrap; font-weight: 600; }
 .fmt-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (max-width: 720px) { .fmt-cols { grid-template-columns: 1fr; } }
 .fmt-dib { padding: 10px; }
