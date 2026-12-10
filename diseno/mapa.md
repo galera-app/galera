@@ -95,6 +95,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Comparador de títulos | 0909 | Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo. |
 | Escansión latina | latin | Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado. |
 | Silabeo y tildación | 0911 | Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010). |
+| Validador de ISBN y EAN | 0915 | Dice si un ISBN o un EAN-13 es válido, muestra la cuenta del dígito de control, pasa de ISBN-10 a ISBN-13 y separa grupo, editorial y título con los rangos de la Agencia Internacional. |
 
 ## Pie
 
@@ -111,12 +112,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 157 páginas. Por sección:
+`sitemap.xml` lista 158 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 15 |
+| /simuladores/ | 16 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
 | / | 1 |
