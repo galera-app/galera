@@ -95,6 +95,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Comparador de títulos | 0909 | Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo. |
 | Escansión latina | latin | Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado. |
 | Silabeo y tildación | 0911 | Separa en sílabas, marca diptongos, hiatos y la sílaba tónica, y dice si la tilde va o no y por qué, según la Ortografía de la RAE (2010). |
+| Bibliografía en APA 7 | 0911 | Arma la referencia y la cita en el texto de libros, capítulos, artículos, páginas web, tesis, leyes y videos según las normas APA (7.ª ed.) en castellano, y ordena la lista. |
 
 ## Pie
 

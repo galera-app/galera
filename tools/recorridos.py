@@ -504,6 +504,37 @@ def r10_silabeo(ses, fallas):
         ctx.close()
 
 
+
+def r11_biblio(ses, fallas):
+    """Bibliografía: se elige artículo, se escriben los datos, se suma a la lista con otra obra del mismo autor y año (2020a, 2020b)."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/biblio.html")
+        page.locator("#bib-tipo").wait_for(timeout=10000)
+        page.locator("#bib-tipo").select_option("articulo")
+        page.locator("#bib-autores").wait_for(timeout=5000)
+        page.locator("#bib-autores").fill("Pérez, Juan Carlos")
+        page.locator("#bib-anio").fill("2020")
+        page.locator("#bib-titulo").fill("Zeta")
+        page.locator("#bib-revista").fill("Revista de Letras")
+        page.locator("#bib-volumen").fill("8")
+        page.locator("#bib-enlace").fill("10.1037/abc")
+        page.wait_for_function("() => (document.querySelector('#bib-res') || {}).textContent.includes('Pérez, J. C. (2020). Zeta. Revista de Letras, 8. https://doi.org/10.1037/abc')", timeout=5000)
+        if page.locator("#bib-res .bib-ref i").count() != 2:
+            fallas.append("la revista y el volumen no salen en cursiva")
+        page.locator("[data-clic='sumarBib']").click()
+        page.locator("#bib-titulo").fill("Alfa")
+        page.locator("[data-clic='sumarBib']").click()
+        page.wait_for_timeout(300)
+        lista = page.locator("#bib-lista").inner_text()
+        if "(2020a). Alfa" not in lista or "(2020b). Zeta" not in lista:
+            fallas.append("la lista no ordena ni pone letras al mismo autor y año: " + lista[:200])
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -516,6 +547,7 @@ RECORRIDOS = [
     ("8 · Directorio por páginas", r8_directorio),
     ("9 · escansión latina", r9_escansion),
     ("10 · silabeo y tildación", r10_silabeo),
+    ("11 · bibliografía en APA 7", r11_biblio),
 ]
 
 
