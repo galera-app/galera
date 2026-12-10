@@ -519,6 +519,13 @@
    "ico": "📜",
    "t": "¿Está en dominio público?",
    "d": "Desde cuándo una obra se puede usar sin permiso, con la regla y el artículo de la ley de cada país, la comparación de plazos y lo que se paga al FNA."
+  },
+  {
+   "id": "metrica",
+   "materia": "literaria",
+   "ico": "🪶",
+   "t": "Métrica castellana",
+   "d": "Cuenta las sílabas de cada verso con sinalefa y ley del acento final, prueba licencias, marca los acentos y reconoce la rima y la estrofa."
   }
  ]
 }

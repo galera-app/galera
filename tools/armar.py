@@ -129,6 +129,7 @@ CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "g
          "bib": SIM + ["biblio", "biblio-ui"],   # bib: bibliografía en APA 7
          "cor": SIM + ["silabas", "corte", "corte-ui"],   # cor: corte de palabras a fin de renglón (corte.js usa silabas.js)
          "ort": SIM + ["ortotipo", "ortotipo-ui"],   # ort: revisión ortotipográfica
+         "met": SIM + ["silabas", "metrica", "metrica-ui"],   # met: métrica castellana (metrica.js usa silabas.js)
          "imprenta": ["imprenta"], "gracias": ["gracias"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
          **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
 

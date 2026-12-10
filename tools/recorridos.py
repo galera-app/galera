@@ -648,6 +648,28 @@ def r11_dominio(ses, fallas):
         ctx.close()
 
 
+def r11_metrica(ses, fallas):
+    """Métrica: se pega un verso que pide dialefa, se elige la medida y se carga el soneto de Garcilaso."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/metrica.html")
+        page.locator("#met-txt").wait_for(timeout=10000)
+        page.locator("#met-txt").fill("por no hacer mudanza en su costumbre")
+        page.wait_for_function("() => (document.querySelector('#met-res') || {}).textContent.includes('decasílabo')", timeout=5000)
+        page.locator("#met-medida").select_option("11")
+        page.wait_for_function("() => (document.querySelector('#met-res') || {}).textContent.includes('dialefa')", timeout=5000)
+        if "no | ha" not in page.locator("#met-res").inner_text():
+            fallas.append("con la medida 11, «por no hacer mudanza en su costumbre» no marca la dialefa no | hacer")
+        page.locator("[data-clic='ejemploMet']").first.click()
+        page.wait_for_function("() => (document.querySelector('#met-res') || {}).textContent.includes('ABBA ABBA CDE DCE')", timeout=5000)
+        if "soneto" not in page.locator("#met-res").inner_text():
+            fallas.append("el ejemplo de Garcilaso no se reconoce como soneto")
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -665,6 +687,7 @@ RECORRIDOS = [
     ("13 · corte de palabras", r11_corte),
     ("14 · revisión ortotipográfica", r11_ortotipo),
     ("15 · dominio público", r11_dominio),
+    ("16 · métrica castellana", r11_metrica),
 ]
 
 

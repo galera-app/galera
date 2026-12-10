@@ -100,6 +100,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Corte de palabras | 0911 | Dónde se puede cortar una palabra a fin de renglón según la Ortografía de la RAE (2010): compone un texto justificado con cortes correctos y revisa los de uno ya compuesto. |
 | Revisión ortotipográfica | 0911 | Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar. |
 | ¿Está en dominio público? | 0919 | Desde cuándo una obra se puede usar sin permiso, con la regla y el artículo de la ley de cada país, la comparación de plazos y lo que se paga al FNA. |
+| Métrica castellana | literaria | Cuenta las sílabas de cada verso con sinalefa y ley del acento final, prueba licencias, marca los acentos y reconoce la rima y la estrofa. |
 
 ## Pie
 
@@ -116,12 +117,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 162 páginas. Por sección:
+`sitemap.xml` lista 163 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 20 |
+| /simuladores/ | 21 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
 | / | 1 |
