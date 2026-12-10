@@ -79,7 +79,7 @@ test('Chile: 70 años desde la fecha de la muerte (Ley 17.336, art. 10)', () => 
 test('Uruguay (Ley 9.739 y 19.857), México (LFDA, art. 29), Colombia (Ley 23), Perú (D. Leg. 822) y Brasil (Lei 9.610)', () => {
   ver({ pais: 'uy', tipo: 'autor', muerte: 1937 }, 'libre', 2008);              // Quiroga
   assert.match(calc({ pais: 'uy', tipo: 'autor', muerte: 1964 }).notas.join(' '), /19\.857/);   // Felisberto Hernández
-  ver({ pais: 'uy', tipo: 'colectiva', publicacion: 1950 }, 'libre', 2020);
+  ver({ pais: 'uy', tipo: 'colectiva', publicacion: 1950 }, 'libre', 2021);
   ver({ pais: 'uy', tipo: 'foto', muerte: 1950 }, 'sin-dato');
   ver({ pais: 'mx', tipo: 'autor', muerte: 1986 }, 'protegida', 2086);          // Rulfo
   ver({ pais: 'mx', tipo: 'anonima' }, 'sin-dato');

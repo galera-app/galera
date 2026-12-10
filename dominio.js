@@ -65,8 +65,8 @@ const Dominio = (() => {
         autor: R('muerte', 70, 'enero', 'Ley 9.739, arts. 14 y 17; plazo de la Ley 19.857', 'Toda la vida del autor y 70 años desde su muerte, contados desde el 1.º de enero del año siguiente. La Ley 19.857 (2019) llevó el plazo a 70 años.'),
         colaboracion: R('muerte', 70, 'enero', 'Ley 9.739, art. 15; Ley 19.857', 'En las obras en colaboración, el plazo se cuenta desde la muerte del último coautor.'),
         postuma: R('muerte', 70, 'enero', 'Ley 9.739, art. 14; Ley 19.857', 'Para las obras póstumas, el plazo corre desde la muerte del autor.'),
-        anonima: R('publicacion', 70, 'dia', 'Ley 9.739, art. 17; Ley 19.857', 'Las obras anónimas o seudónimas están protegidas 70 años desde que se hicieron lícitamente accesibles al público. Si el autor se da a conocer, rige el plazo general.'),
-        colectiva: R('publicacion', 70, 'dia', 'Ley 9.739, art. 17; Ley 19.857', 'En las obras colectivas, el derecho se extingue a los 70 años de su primera publicación.'),
+        anonima: R('publicacion', 70, 'enero', 'Ley 9.739, art. 17; Ley 19.857', 'Las obras anónimas o seudónimas están protegidas 70 años desde que se hicieron lícitamente accesibles al público. Si el autor se da a conocer, rige el plazo general.'),
+        colectiva: R('publicacion', 70, 'enero', 'Ley 9.739, art. 17; Ley 19.857', 'En las obras colectivas, el derecho se extingue a los 70 años de su primera publicación.'),
         foto: SIN(SIN_FOTO_CINE), cine: SIN(SIN_FOTO_CINE)
       }
     },
@@ -180,7 +180,7 @@ const Dominio = (() => {
     if (anioOk(pub, hoy) && pub < 1978) {
       const desde = pub + 96;
       const notas = desde <= hoy ? [] : [pub <= 1963
-        ? 'Las obras publicadas entre 1930 y 1963 solo siguen protegidas si se publicaron con aviso de copyright y se renovó el registro: si no, ya están en dominio público.'
+        ? 'Las obras publicadas entre ' + (hoy - 95) + ' y 1963 solo siguen protegidas si se publicaron con aviso de copyright y se renovó el registro: si no, ya están en dominio público.'
         : 'Las obras publicadas entre 1964 y 1977 sin aviso de copyright están en dominio público.'];
       return { r: { base: 'publicacion', n: 95, cuenta: 'enero', art: '17 U.S.C. § 304', texto: `Las obras publicadas antes de 1978 están protegidas 95 años desde su publicación, hasta el 31 de diciembre del último año: hoy, todo lo publicado hasta ${hoy - 96} está en dominio público.`, notas }, anio: pub };
     }
@@ -219,11 +219,13 @@ const Dominio = (() => {
     const n = [];
     const m = d.muerte;
     const porMuerte = res.regla && res.regla.base === 'muerte' && Number.isInteger(m) && !d.vive;
-    // Argentina: plazos anteriores más cortos (30 años desde 1933, después 50): pudo vencer antes de 1997 si murió entre 1927 y 1966.
-    if (pais === 'ar' && porMuerte && tipo !== 'cine' && m >= 1927 && m <= 1966)
+    // Argentina: plazos anteriores más cortos (30 años desde 1933; 50 desde el Decreto-Ley 12.063/57): antes del 16/9/1997 solo habían vencido las de autores muertos hasta 1946.
+    if (pais === 'ar' && porMuerte && tipo !== 'cine' && m >= 1927 && m <= 1946)
       n.push('Si con el plazo anterior a 1997 la obra ya había pasado al dominio público, volvió al dominio privado hasta cumplir los 70 años: la Ley 24.870 cambió el art. 84 para que esas obras «volverán automáticamente al dominio privado», sin perjuicio de los derechos de terceros sobre las reproducciones hechas mientras estuvieron libres. No alcanza con que una obra haya sido libre alguna vez: hay que hacer la cuenta con la ley de hoy.');
-    if (pais === 'uy' && porMuerte && m >= 1950 && m <= 1969)
+    if (pais === 'uy' && porMuerte && m >= 1950 && m <= 1968)
       n.push('Si con el plazo anterior (50 años) la obra ya estaba en dominio público, volvió al dominio privado: la Ley 19.857 (2019) dispone que esas obras volverán automáticamente, sin perjuicio de los derechos de terceros sobre las reproducciones ya hechas.');
+    if (pais === 'us' && porMuerte && m < 1978 && Number.isInteger(d.publicacion) && d.publicacion >= 1978 && d.publicacion <= 2002)
+      n.push('Obra creada antes de 1978 y publicada por primera vez entre 1978 y 2002: no pasa al dominio público antes del 1 de enero de 2048 (17 U.S.C. § 303(a)).');
     if (pais === 'es' && porMuerte && m === 1987)
       n.push('Si el autor murió antes del 7 de diciembre de 1987, el plazo es de 80 años, no de 70 (TRLPI, disposición transitoria 4.ª).');
     return n;
