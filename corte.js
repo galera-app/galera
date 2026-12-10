@@ -19,7 +19,7 @@ const Corte = (() => {
     vocales: ['2.2', 'Dos o más vocales seguidas no se separan, formen diptongo, triptongo o hiato: cau-sa, no ca-usa; come-ríais, no comerí-ais.'],
     vocalSola: ['2.3', 'No se deja sola a fin de renglón la vocal con que empieza la palabra: amis-tad, no a-mistad. Con h delante sí se puede: he-rederos.'],
     x: ['2.4', 'Ante vocal, la x va con esa vocal: bo-xeo, no box-eo. Ante consonante, con la vocal anterior: ex-traño.'],
-    h: ['2.5', 'La h intercalada no cuenta: se corta como si no estuviera (adhe-sivo, no ad-hesivo; prohí-ben, no pro-híben), salvo la división de un prefijo o un compuesto (des-hidratado).'],
+    h: ['2.5', 'Entre vocales, la h intercalada no cuenta: se corta como si no estuviera (prohí-ben, no pro-híben). Precedida de consonante, va con la vocal que sigue: ad-hesivo, in-humano, al-haraca, des-hidratado.'],
     anomalo: ['2.5', 'No puede quedar a principio de renglón un grupo de letras ajeno al español (desi-nhibición, clo-rhidrato).'],
     digrafo: ['2.6a', 'Ch, ll y rr son una sola letra para el corte: ca-lle, pe-rro, pena-cho.'],
     grupo: ['2.6b', 'Los grupos pr, br, tr, dr, cr, kr, gr, fr, pl, bl, cl, kl, gl y fl no se separan: de-clarar, su-primir (salvo en un prefijo: sub-rayar).'],
@@ -119,7 +119,6 @@ const Corte = (() => {
       if (md) Object.assign(r, { estado: 'dudosa', regla: 'morfologia', base: 'morfologia', nota: dudosaNota(p, pos, md) });
       else if (!entre.length || conH) r.regla = conH ? 'h' : 'vocales';
       else if (j === 1 && /^[aeiouáéíóúü]+$/.test(w.slice(0, pos))) r.regla = 'vocalSola';
-      else if (w[pos] === 'h' && !VOCAL.test(w[pos - 1])) r.regla = 'h';
       else if (rrPref) r.regla = 'rr';
       else Object.assign(r, { estado: 'bien', regla: '', base: 'silaba' });
     } else {

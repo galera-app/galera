@@ -44,10 +44,11 @@ test('2.4: la x ante vocal va con ella; ante consonante, con la anterior', () =>
   ok('exceso', 'ex');
 });
 
-test('2.5: la h intercalada se corta como si no estuviera', () => {
+test('2.5: la h entre vocales no cuenta; precedida de consonante, va con la vocal que sigue', () => {
   ok('adhesivo', 'adhe');
-  mal('adhesivo', 'ad', 'h');
-  mal('inhibirse', 'in', 'h');
+  ok('adhesivo', 'ad');   // ad-hesivo, in-humano, al-haraca (DPD, «guion», 2.5)
+  ok('inhibirse', 'in');
+  ok('alharaca', 'al');
   ok('inhibirse', 'inhi');
   ok('cohibir', 'cohi');
   mal('cohibir', 'co');

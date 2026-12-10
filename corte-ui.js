@@ -103,7 +103,7 @@ function corTextoRes() {
       <p class="chico tenue u-mt6">Corta donde se acaba el renglón, sin mirar las sílabas. <span class="corte-mal">rojo</span>: corte mal hecho.</p></div>
     <div class="tarjeta"><h3>Sin cortes</h3>${corCaja(sin)}${corResumen(sin)}
       <p class="chico tenue u-mt6">Sin cortar, los espacios entre palabras crecen para justificar.</p></div>
-    <div class="tarjeta"><h3>Lo que hace tu navegador</h3><div class="corte-auto" lang="es" data-est="width:${s.ancho + 2}ch">${esc(s.texto.replace(/\s*\n\s*\n\s*/g, ' ').replace(/\s+/g, ' ')).split(' ').map(p => `<p class="u-m0">${p}</p>`).join('')}</div>
+    <div class="tarjeta"><h3>Lo que hace tu navegador</h3><div class="corte-auto" lang="es" data-est="width:${s.ancho + 2}ch">${s.texto.split(/\n\s*\n/).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean).map(p => `<p class="u-m0">${esc(p)}</p>`).join("")}</div>
       <p class="chico tenue u-mt6">El mismo texto con <code>hyphens: auto</code> de CSS, en una caja del mismo ancho. Usa el diccionario de cortes del navegador, que no siempre sigue la norma del español (y algunos no cortan nada).</p></div>`;
 }
 
