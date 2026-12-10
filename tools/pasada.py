@@ -143,7 +143,7 @@ REGLAS = [
     (r"^compartir\.js$", ["piezas"]),
     (r"^ejemplar\.js$", ["carrera", "piezas"]),
     (r"^app\.js$", ["carrera", "inicio"]),
-    (r"^(escandallo|papel|formatos|proporcion|escansion|silabas|paginacion|lomo|ecosistema)\.js$", ["simuladores"]),
+    (r"^(escandallo|papel|formatos|proporcion|escansion|silabas|metrica|paginacion|lomo|ecosistema)\.js$", ["simuladores"]),
     (r"^num\.js$", ["carrera", "simuladores"]),
     (r"^buscador\.js$", ["buscar"]),
     (r"^(grafo|glosario)", ["glosario"]),
