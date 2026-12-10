@@ -470,6 +470,13 @@
    "ico": "⚖️",
    "t": "Comparador de títulos",
    "d": "Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo."
+  },
+  {
+   "id": "escansion",
+   "materia": "latin",
+   "ico": "🏛️",
+   "t": "Escansión latina",
+   "d": "Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado."
   }
  ]
 }

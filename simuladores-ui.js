@@ -912,6 +912,95 @@ function propResultado() {
 function setProp(k, v, todo) { propS()[k] = v; if (todo) render(); else { const r = $('#prop-res'); if (r) r.innerHTML = propResultado(); } }
 function ejemploProp() { V.prop = Object.assign({ diag: true }, Proporcion.EJEMPLO); render(); aviso('Ejemplo cargado'); }
 
+// =====================================================================
+// ESCANSIÓN LATINA (Lengua y Cultura Latinas): versos latinos escandidos según la ficha de métrica de la cátedra (Iribarren y Ventura).
+// El motor está en escansion.js (el mismo algoritmo que la skill «escansion-latina»). Estado solo de la sesión (V.escl).
+// =====================================================================
+Object.assign(AYUDA, {
+  esclTexto: 'Un verso por renglón, en latín. Si sabés alguna cantidad, marcala: ā (larga) o ă (breve); la diéresis separa dos vocales (poëta). «v» y «j» en minúscula se leen como consonantes. Los botones agregan la vocal marcada o marcan la que está justo antes del cursor.',
+  esclMetro: 'Si sabés el metro, elegilo: con un verso solo, detectarlo es una conjetura, sobre todo entre los yámbicos. En Catulo y Horacio el metro cambia de un poema a otro. Una estrofa reparte sus metros verso por verso.'
+});
+const esclS = () => (V.escl = V.escl || { texto: '', metro: '', ictus: true });
+const ESCL_MARCAS = ['ā', 'ē', 'ī', 'ō', 'ū', 'ă', 'ĕ', 'ĭ', 'ŏ', 'ŭ', 'ë', 'ï'];
+const ESCL_MAX = 40;
+function vEscansion() {
+  const s = esclS(), L = Escansion.LISTA;
+  const opt = (id, t) => `<option value="${esc(id)}" ${s.metro === id ? 'selected' : ''}>${esc(t)}</option>`;
+  return `<p class="u-mt0 chico tenue">Pegá versos latinos, uno por renglón, y elegí el metro o dejá que lo detecte: marca largas y breves, separa los pies, señala la cesura y explica cada fenómeno (sinalefa, hiato, sinícesis, diéresis). Sigue la ficha de métrica de Lengua y Cultura Latinas (FFyL, UBA).</p>
+    <div class="fila escl-ejemplos u-margin-10px-0">${Escansion.EJEMPLOS.map(e => `<button class="btn sec ch" data-clic="ejemploEscl" data-clic-a="[${arg(e.id)}]">${esc(e.t)}</button>`).join('')}</div>
+    <div class="tarjeta"><h3>Los versos</h3>
+      <div class="campo-esc"><label class="c" for="escl-txt">Un verso por renglón ${ay('esclTexto')}</label>${exp('esclTexto')}
+        <textarea id="escl-txt" class="escl-entrada" lang="la" rows="5" spellcheck="false" autocomplete="off" maxlength="6000" placeholder="Arma uirumque cano, Troiae qui primus ab oris" data-entra="setEscl" data-entra-a="[&quot;texto&quot;,{&quot;v&quot;:1}]">${esc(s.texto)}</textarea>
+        <div class="fila escl-marcas" role="group" aria-label="Vocales marcadas">${ESCL_MARCAS.map(m => `<button type="button" class="btn sec ch" data-clic="marcaEscl" data-clic-a="[${arg(m)}]" aria-label="Escribir ${m}">${m}</button>`).join('')}</div></div>
+      <div class="dos"><div class="campo-esc"><label class="c" for="escl-metro">Metro ${ay('esclMetro')}</label>${exp('esclMetro')}
+        <select id="escl-metro" data-cambio="setEscl" data-cambio-a="[&quot;metro&quot;,{&quot;v&quot;:1}]">${opt('', 'Detectarlo')}
+          <optgroup label="Versos">${L.metros.map(m => opt(m.id, m.nombre)).join('')}</optgroup>
+          <optgroup label="Estrofas y dísticos">${L.estrofas.map(m => opt(m.id, m.nombre)).join('')}</optgroup></select></div>
+        <div class="eligen escl-ictus"><label class="elige ${s.ictus ? 'on' : ''}"><input type="checkbox" ${s.ictus ? 'checked' : ''} data-cambio="setEscl" data-cambio-a="[&quot;ictus&quot;,{&quot;c&quot;:1}]"><span>Marcar el ictus (tilde)</span></label></div></div>
+    </div>
+    <div id="escl-res" aria-live="polite">${esclResultado()}</div>
+    <div class="tarjeta"><h3>¿Usás Claude?</h3><p class="u-mt0">La misma escansión, como skill para Claude: le pasás los versos en el chat y los escande y explica en el orden de los «consejos prácticos» de la ficha, o te guía para que los escandas vos y corrige tu escansión.</p>
+      <p class="chico">Para sumarla en claude.ai: prendé la ejecución de código (Settings › Capabilities), andá a Customize › Skills › + › Create skill › Upload a skill y subí el zip. Cada persona la sube en su cuenta.</p>
+      <p class="u-mb0"><a class="btn sec ch" href="/simuladores/escansion-latina.zip" download>Bajar la skill (zip)</a></p></div>`;
+}
+const esclLista = l => l.map(x => esc(x)).join(', ');
+function esclVerso(v, n) {
+  if (!v) return '';
+  const cab = `<p class="escl-n">${n} · ${esc(v.nombre_metro)}</p>`;
+  if (!v.encaja) return `<div class="tarjeta escl-v">${cab}<p class="escl-orig" lang="la">${esc(v.verso)}</p><p class="alerta u-mb0">No encaja: ${esc(v.error)}</p></div>`;
+  const fila = (t, x) => x ? `<dt>${t}</dt><dd>${x}</dd>` : '';
+  const cesura = esc(v.cesura) + (v.cortes_posibles.length > 1 ? ` <span class="tenue">(fin de palabra en: ${esclLista(v.cortes_posibles)})</span>` : '');
+  const malas = v.detalle.filter(d => d.conflicto).map(d => d.silaba);
+  const detalle = `<details class="escl-det"><summary>Sílaba por sílaba</summary><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Sílaba</th><th>Cantidad</th><th>Por qué</th></tr></thead><tbody>${v.detalle.map(d =>
+    `<tr${d.conflicto ? ' class="escl-mal"' : ''}><td lang="la">${esc(d.silaba)}</td><td>${esc(d.cantidad)}</td><td>${esc(d.motivo)}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const alts = v.alternativas.length ? `<details class="escl-det"><summary>Otras lecturas posibles (${v.alternativas.length})</summary>${v.alternativas.map(a =>
+    `<p class="escl-txt escl-alt" lang="la">${esc(a.texto)}</p><p class="escl-esq">${esc(a.esquema)}</p>`).join('')}</details>` : '';
+  return `<div class="tarjeta escl-v">${cab}<p class="escl-txt" lang="la">${esc(v.escansion)}</p><p class="escl-esq" aria-label="Esquema">${esc(v.esquema)}</p>
+    <dl class="escl-ficha">${fila('Pies', esc(v.pies.join(' · ')))}${fila('Cesura', cesura)}${fila('Sin fin de palabra en', esclLista(v.cesuras_ausentes))}${fila('Fenómenos', esc(v.fenomenos.join('; ')))}
+      ${fila('Decididas por el metro', esclLista(v.por_el_metro))}${fila('Anceps sin determinar', esclLista(v.anceps_abiertas))}</dl>
+    ${malas.length ? `<p class="alerta">El metro contradice cantidades seguras en ${esclLista(malas)}: revisá el texto o el metro.</p>` : ''}${detalle}${alts}</div>`;
+}
+function esclResultado() {
+  const s = esclS();
+  if (!s.texto.trim()) return '<div class="tarjeta"><p class="vacio u-padding-10px">Escribí o pegá versos latinos, o cargá uno de los ejemplos de la ficha.</p></div>';
+  if (s.texto.split(/\r?\n/).filter(l => l.trim()).length > ESCL_MAX) return `<div class="tarjeta"><p class="vacio u-padding-10px">Hasta ${ESCL_MAX} versos por vez: partí el poema en tramos.</p></div>`;
+  let r;
+  try { r = Escansion.escandir(s.texto, s.metro, { ictus: s.ictus }); } catch (e) { return '<div class="tarjeta"><p class="vacio u-padding-10px">No se pudo escandir ese texto.</p></div>'; }
+  if (r.error) return `<div class="tarjeta"><p class="vacio u-padding-10px">${esc(r.error)}</p></div>`;
+  const nota = r.detectado
+    ? `Metro detectado: <b>${esc(r.titulo)}</b>.${r.forzado ? ' Ningún metro encaja sin forzar: revisá el texto.' : ''}${r.cerca.length ? ` También podría ser: ${esclLista(r.cerca)}. Si sabés el metro, elegilo arriba.` : ''}`
+    : `Metro: <b>${esc(r.titulo)}</b>.`;
+  return `<div class="tarjeta"><p class="u-mt0">${nota}</p><p class="chico tenue u-mb0">– larga · ∪ breve · × anceps · | fin de pie · || cesura · (…)‿ elisión · tilde: ictus. «Decididas por el metro»: las reglas no alcanzan y conviene chequearlas con las desinencias o el diccionario; «anceps sin determinar»: el metro admite larga o breve y solo el diccionario dice cuál es.</p></div>`
+    + r.versos.map((v, i) => esclVerso(v, i + 1)).join('');
+}
+let esclT;
+function setEscl(k, v) {
+  esclS()[k] = v;
+  if (k !== 'texto') return render();
+  clearTimeout(esclT);
+  esclT = setTimeout(() => { const r = $('#escl-res'); if (r) r.innerHTML = esclResultado(); }, 250);
+}
+// Agrega la vocal marcada en el cursor; si justo antes hay la misma vocal sin marca, la marca.
+function marcaEscl(m) {
+  const t = $('#escl-txt');
+  if (!t) return;
+  const a = typeof t.selectionStart === 'number' ? t.selectionStart : t.value.length, b = typeof t.selectionEnd === 'number' ? t.selectionEnd : a;
+  const base = m.normalize('NFD')[0], antes = t.value.slice(0, a), quita = a === b && antes.slice(-1).toLowerCase() === base ? 1 : 0;
+  const nueva = quita && antes.slice(-1) !== base ? m.toUpperCase() : m;
+  t.value = antes.slice(0, a - quita) + nueva + t.value.slice(b);
+  const p = a - quita + nueva.length;
+  t.focus();
+  t.setSelectionRange(p, p);
+  setEscl('texto', t.value);
+}
+function ejemploEscl(id) {
+  const e = Escansion.EJEMPLOS.find(x => x.id === id);
+  if (!e) return;
+  Object.assign(esclS(), { texto: e.texto, metro: e.metro });
+  render();
+  aviso('Ejemplo cargado');
+}
+
 // Cronograma: interfaz (CSS grid / SVG propios). Se inserta en app.js.
 // =====================================================================
 // CRONOGRAMA (Gantt, PERT y Roy): las cuentas están en cronograma.js

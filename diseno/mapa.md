@@ -93,6 +93,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Escandallo de un título | 0909 | Si el precio de un libro es viable: del PVP al margen de contribución, con los puntos de equilibrio. |
 | Cronograma: Gantt, PERT y Roy | 0905 | Planificá la producción de un libro con tres métodos sobre las mismas tareas: barras de Gantt, red PERT con probabilidad de llegar a tiempo y red de Roy con ruta crítica y holguras. Usá cada uno o compará. |
 | Comparador de títulos | 0909 | Qué hacer con cada título del catálogo: dejarlo, bajarle costos, empujarlo o discontinuarlo. |
+| Escansión latina | latin | Versos latinos escandidos: largas y breves, pies, cesura y fenómenos (sinalefa, hiato, sinícesis), con el metro elegido o detectado. |
 
 ## Pie
 
@@ -109,12 +110,12 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 155 páginas. Por sección:
+`sitemap.xml` lista 156 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
 | /r/ | 113 |
-| /simuladores/ | 13 |
+| /simuladores/ | 14 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
 | / | 1 |

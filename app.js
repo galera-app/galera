@@ -357,7 +357,7 @@ async function conIdiomas(of) {
 // Scripts bajo demanda (MARCO.carga lo escribe tools/armar.py). Cada pantalla pide los suyos; el resto de la gente no los baja.
 // Pantallas con un script propio del mismo nombre que la pestaña (directorio-ui.js, biblioteca-ui.js…).
 const PANTALLA_SOLA = new Set(['biblioteca', 'buscar', 'directorio', 'lecturas', 'novedades', 'preguntas', 'sostener']);
-const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? 'sim' : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : PANTALLA_SOLA.has(V.tab) ? V.tab : '';
+const modsDe = () => V.tab === 'horarios' || V.tab === 'calendario' ? 'horarios' : V.tab === 'glosario' ? 'grafo' : V.tab === 'arcade' ? 'arcade' : V.tab === 'simuladores' && V.sim ? (V.sim === 'escansion' ? 'escl' : 'sim') : V.tab === 'imprimir' ? 'imprenta' : V.tab === 'imprenta' ? 'prensa' : PANTALLA_SOLA.has(V.tab) ? V.tab : '';
 const SANEAR = ['papel', 'paginacion', 'cronograma', 'arcade'];
 const modsCargados = {}, modsPromesa = {};
 const cargarScript = n => modsPromesa[n] || (modsPromesa[n] = new Promise((ok, mal) => {
@@ -1862,7 +1862,8 @@ async function cargarBibExtra(k, archivo) {
   if (V.tab === 'biblioteca') render();
 }
 const SIMULADORES = MARCO.simuladores;
-const SOLO_AR = new Set(['leyes', 'contratos', 'tarifario']);   // normas y tarifas de Argentina: se rotulan (no se promete cobertura de otros países)
+const SOLO_AR = new Set(['leyes', 'contratos', 'tarifario']);
+const MAT_FUERA = { latin: { id: 'latin', sigla: 'Latín', nombre: 'Lengua y Cultura Latinas' } };   // simuladores de materias que no son de Edición (la escansión es de Letras)   // normas y tarifas de Argentina: se rotulan (no se promete cobertura de otros países)
 // ---------- Pestaña Simuladores: una tarjeta por simulador, agrupadas por tema (v114: una sola portada para los dos perfiles) ----------
 // «Cómo funciona»: el texto de cada simulador (datos/simuladores-info.json), que antes vivía en una página aparte. Se baja una vez.
 async function cargarSimInfo() {
@@ -1871,10 +1872,10 @@ async function cargarSimInfo() {
   try { D.simInfo = await json('simuladores-info.json'); } catch (e) { D.simInfo = {}; }
   if (V.tab === 'simuladores' && V.sim) render();
 }
-const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'proporcion', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']]];
+const TEMAS_SIM = [['Producción y planificación', ['papel', 'lomo', 'paginacion', 'formatos', 'proporcion', 'cronograma']], ['Costos y catálogo', ['escandallo', 'comparador']], ['Derecho', ['leyes', 'contratos']], ['Trabajo freelance', ['tarifario']], ['El sector', ['ecosistema']], ['Latín', ['escansion']]];
 function vSimuladores() {
   const sim = SIMULADORES.find(x => x.id === V.sim);
-  const plan = id => D.plan.materias.find(x => x.id === id) || { id, nombre: id, sigla: '' };
+  const plan = id => D.plan.materias.find(x => x.id === id) || MAT_FUERA[id] || { id, nombre: id, sigla: '' };
   if (sim) {
     const p = plan(sim.materia), info = (D.simInfo || {})[sim.id];
     if (!D.simInfo) cargarSimInfo();
@@ -1884,7 +1885,7 @@ function vSimuladores() {
         <button class="gl-btn gl-btn--sec" type="button" data-clic="compSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]">Compartir</button>
         <button class="gl-btn gl-btn--sec" type="button" data-clic="qrSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]" aria-label="Código QR de este simulador">QR</button></div>
       <p class="gl-baja">${esc(p.sigla ? p.sigla + ' · ' : '')}${esc(p.nombre)}. ${esc(sim.d)}</p>${SOLO_AR.has(sim.id) ? '<p class="gl-chico"><span class="gl-chip">Argentina</span> Normas, modelos y referencias de Argentina: en otro país pueden ser distintos.</p>' : ''}
-      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
+      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
   }
   cargarSimInfo();
   const est = id => (E.materias[id] || {}).estado, marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';
@@ -2442,7 +2443,7 @@ Object.assign(ACC, {
   ecoAjustar: (...a) => ecoAjustar(...a), ecoCat: (...a) => ecoCat(...a), ecoElegir: (...a) => ecoElegir(...a), ecoPaso: (...a) => ecoPaso(...a),
   ecoPractica: (...a) => ecoPractica(...a), ecoSig: (...a) => ecoSig(...a), ecoTecla: (...a) => ecoTecla(...a), ecoZoom: (...a) => ecoZoom(...a),
   editarHorarios: (...a) => editarHorarios(...a), ejemploCmp: (...a) => ejemploCmp(...a), ejemploCr: (...a) => ejemploCr(...a),
-  ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a), ejemploProp: (...a) => ejemploProp(...a),
+  ejemploEsc: (...a) => ejemploEsc(...a), ejemploPag: (...a) => ejemploPag(...a), ejemploPap: (...a) => ejemploPap(...a), ejemploProp: (...a) => ejemploProp(...a), ejemploEscl: (...a) => ejemploEscl(...a), marcaEscl: (...a) => marcaEscl(...a),
   elegirComision: (...a) => elegirComision(...a), elegirEnInicio: (...a) => elegirEnInicio(...a), empezarPractica: (...a) => empezarPractica(...a),
   enviarAviso: (...a) => enviarAviso(...a), exportar: (...a) => exportar(...a), exportarIcs: (...a) => exportarIcs(...a), exportarMesas: (...a) => exportarMesas(...a), alternarMesa: (...a) => alternarMesa(...a), limpiarMesas: (...a) => limpiarMesas(...a),
   fmtBase: (...a) => fmtBase(...a), fmtGrupo: (...a) => fmtGrupo(...a), fmtPaso: (...a) => fmtPaso(...a), fmtSel: (...a) => fmtSel(...a),
@@ -2462,7 +2463,7 @@ Object.assign(ACC, {
   responder: (...a) => responder(...a), responderPrac: (...a) => responderPrac(...a), salirEjemplo: (...a) => salirEjemplo(...a),
   setCanal: (...a) => setCanal(...a), setCmp: (...a) => setCmp(...a), setCmpG: (...a) => setCmpG(...a), setCr: (...a) => setCr(...a),
   setCrPre: (...a) => setCrPre(...a), setCrT: (...a) => setCrT(...a), setEsc: (...a) => setEsc(...a), setEstado: (...a) => setEstado(...a),
-  setJuego: (...a) => setJuego(...a), setJuegoCfg: (...a) => setJuegoCfg(...a), setNota: (...a) => setNota(...a), setPag: (...a) => setPag(...a), setProp: (...a) => setProp(...a),
+  setJuego: (...a) => setJuego(...a), setJuegoCfg: (...a) => setJuegoCfg(...a), setNota: (...a) => setNota(...a), setPag: (...a) => setPag(...a), setProp: (...a) => setProp(...a), setEscl: (...a) => setEscl(...a),
   setPagParte: (...a) => setPagParte(...a), setPap: (...a) => setPap(...a), setStats: (...a) => setStats(...a),
   siguientePrac: (...a) => siguientePrac(...a), sugerir: (...a) => sugerir(...a), sugerirActor: (...a) => sugerirActor(...a),
   sugerirLibro: (...a) => sugerirLibro(...a), sugerirPeriodica: (...a) => sugerirPeriodica(...a), sumarAplazo: (...a) => sumarAplazo(...a),
