@@ -7,6 +7,7 @@ const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
 const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', ortotipo: 'Ortotipo', corte: 'Corte', biblio: 'Biblio', escandallo: 'Escandallo', leyes: 'Leyes',
   'isbn-rangos': 'IsbnRangos', isbn: 'Isbn',
+  dominio: 'Dominio',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
 const falla = m => fallas.push(m);
@@ -56,6 +57,8 @@ if (!fallas.length) {
     r => r.join('|') === 'ama-ble|de-samparo des-amparo desam-paro desampa-ro|' ? '' : 'corta mal: ' + r.join('|'));
   caso('Ortotipo: diálogo y comillas', `Ortotipo.corregir('-Hola -dijo-. Dijo "ya vengo".', {})`,
     r => r === '—Hola —dijo—. Dijo «ya vengo».' ? '' : 'corrige mal el diálogo o las comillas: ' + r);
+  caso('Dominio: Borges, Lorca, EE. UU. 1930', `[{ pais: 'ar', tipo: 'autor', muerte: 1986 }, { pais: 'es', tipo: 'autor', muerte: 1936 }, { pais: 'us', tipo: 'autor', publicacion: 1930 }].map(d => Dominio.calcular(Object.assign({ hoy: new Date(2026, 11, 10) }, d)))`,
+    r => r.map(x => x.estado + ':' + x.desde).join(' ') === 'protegida:2057 libre:2017 libre:2026' ? '' : 'calcula mal el dominio público: ' + r.map(x => x.estado + ':' + x.desde).join(' '));
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
   caso('Leyes.buscar', `Leyes.buscar('ley')`);
   caso('Ecosistema', `Ecosistema.ACTORES.map(a => Ecosistema.vecinos(a.id))`);

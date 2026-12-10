@@ -40,6 +40,7 @@
   "biblio": ["biblio", "biblio-ui", "simuladores-ui"],
   "corte": ["silabas", "corte", "corte-ui", "simuladores-ui"],
   "ortotipo": ["ortotipo", "ortotipo-ui", "simuladores-ui"],
+  "dominio": ["dominio", "dominio-ui", "simuladores-ui"],
   "papel": ["papel", "simuladores-ui"],
   "lomo": ["lomo", "simuladores-ui"],
   "escandallo": ["escandallo", "simuladores-ui"],

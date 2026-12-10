@@ -512,6 +512,13 @@
    "ico": "🔎",
    "t": "Revisión ortotipográfica",
    "d": "Marca rayas de diálogo, comillas, espacios, signos dobles, puntos suspensivos, cifras y símbolos mal puestos, con la regla de la RAE y la corrección para aplicar."
+  },
+  {
+   "id": "dominio",
+   "materia": "0919",
+   "ico": "📜",
+   "t": "¿Está en dominio público?",
+   "d": "Desde cuándo una obra se puede usar sin permiso, con la regla y el artículo de la ley de cada país, la comparación de plazos y lo que se paga al FNA."
   }
  ]
 }
