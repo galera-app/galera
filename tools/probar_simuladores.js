@@ -5,7 +5,8 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..');
 const ctx = vm.createContext({ console });
-const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', escandallo: 'Escandallo', leyes: 'Leyes',
+const MODULOS = { num: 'Num', papel: 'Papel', paginacion: 'Paginacion', formatos: 'Formatos', proporcion: 'Proporcion', escansion: 'Escansion', silabas: 'Silabas', ortotipo: 'Ortotipo', corte: 'Corte', biblio: 'Biblio', escandallo: 'Escandallo', leyes: 'Leyes',
+  'isbn-rangos': 'IsbnRangos', isbn: 'Isbn',
   dominio: 'Dominio',
   contratos: 'Contratos', cronograma: 'Cronograma', ecosistema: 'Ecosistema', retos: 'Retos' };
 const fallas = [];
@@ -46,8 +47,16 @@ if (!fallas.length) {
   caso('Escansion: Eneida 1.1', `Escansion.escandir('Arma uirumque cano, Troiae qui primus ab oris', '')`,
     r => (r.titulo === 'hexámetro dactílico' && r.versos[0].esquema === '– ∪ ∪ | – ∪ ∪ | – || – | – – | – ∪ ∪ | – ×' && r.versos[0].cesura === 'pentemímera')
       ? '' : `escande mal el primer verso de la Eneida (${r.titulo}: ${r.versos[0] && r.versos[0].esquema})`);
+  caso('Biblio: libro traducido', `Biblio.referencia('libro', { autores: 'Piaget, Jean; Inhelder, Bärbel', anio: '1969', titulo: 'The psychology of the child', traductor: 'Weaver, Helen', edicion: '2', editorial: 'Basic Books', original: '1966' })`,
+    r => r.texto === 'Piaget, J. y Inhelder, B. (1969). The psychology of the child (H. Weaver, Trad.; 2.ª ed.). Basic Books. (Obra original publicada en 1966)' && r.cita.parentetica === '(Piaget y Inhelder, 1966/1969)' ? '' : 'arma mal la referencia: ' + r.texto);
   caso('Silabas: canción, país, prohíbe', `['cancion', 'país', 'prohíbe', 'jóven'].map(p => Silabas.analizar(p))`,
     r => r.map(x => x.separada + ':' + x.estado + ':' + x.correcta).join(' ') === 'can-cion:falta:canción pa-ís:bien:país pro-hí-be:bien:prohíbe jó-ven:sobra:joven' ? '' : 'silabea o tilda mal: ' + r.map(x => x.separada + ':' + x.estado).join(' '));
+  caso('Isbn: Rayuela, El Aleph y un control mal', `Isbn.EJEMPLOS.slice(0, 3).map(e => Isbn.analizar(e[1]))`,
+    r => r.map(x => x.guiones + ':' + x.valido + ':' + x.correcto).join(' ') === '978-987-738-257-0:true:0 950-04-2309-X:true:X 978-950-07-2824-8:false:9' ? '' : 'valida o separa mal: ' + r.map(x => x.guiones + ':' + x.valido).join(' '));
+  caso('Corte: amable, desamparo, NASA', `['amable', 'desamparo', 'NASA'].map(p => Corte.palabra(p).cortes.filter(c => c.estado === 'bien').map(c => c.izq + c.der).join(' '))`,
+    r => r.join('|') === 'ama-ble|de-samparo des-amparo desam-paro desampa-ro|' ? '' : 'corta mal: ' + r.join('|'));
+  caso('Ortotipo: diálogo y comillas', `Ortotipo.corregir('-Hola -dijo-. Dijo "ya vengo".', {})`,
+    r => r === '—Hola —dijo—. Dijo «ya vengo».' ? '' : 'corrige mal el diálogo o las comillas: ' + r);
   caso('Dominio: Borges, Lorca, EE. UU. 1930', `[{ pais: 'ar', tipo: 'autor', muerte: 1986 }, { pais: 'es', tipo: 'autor', muerte: 1936 }, { pais: 'us', tipo: 'autor', publicacion: 1930 }].map(d => Dominio.calcular(Object.assign({ hoy: new Date(2026, 11, 10) }, d)))`,
     r => r.map(x => x.estado + ':' + x.desde).join(' ') === 'protegida:2057 libre:2017 libre:2026' ? '' : 'calcula mal el dominio público: ' + r.map(x => x.estado + ':' + x.desde).join(' '));
   caso('Contratos.generar', `Object.keys(Contratos.MODELOS).map(m => Contratos.generar(m, Contratos.defaults(m)))`);
