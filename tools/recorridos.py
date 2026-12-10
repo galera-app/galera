@@ -531,6 +531,19 @@ def r11_biblio(ses, fallas):
         lista = page.locator("#bib-lista").inner_text()
         if "(2020a). Alfa" not in lista or "(2020b). Zeta" not in lista:
             fallas.append("la lista no ordena ni pone letras al mismo autor y año: " + lista[:200])
+        page.locator("[data-clic='editarBib']").first.click()   # Corregir: vuelve a cargar los datos en el formulario
+        page.wait_for_timeout(300)
+        if page.locator("#bib-titulo").input_value() not in ("Alfa", "Zeta"):
+            fallas.append("Corregir no vuelve a cargar los datos de la referencia")
+        page.locator("[data-clic='quitarBib']").first.click()
+        page.wait_for_timeout(300)
+        if page.locator("#bib-lista li").count() != 1:
+            fallas.append("Quitar no saca la referencia de la lista")
+        page.locator("[data-clic='vaciarBib']").click()
+        page.locator('dialog.conf [data-r="1"]').click()   # confirmar() es un diálogo propio
+        page.wait_for_timeout(300)
+        if page.locator("#bib-lista li").count():
+            fallas.append("Vaciar no deja la lista vacía")
     finally:
         ctx.close()
 
