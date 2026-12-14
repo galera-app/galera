@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v224 · 2026-12-14
+- Para docentes: al pie de `/simuladores/` (ancla `#docentes`), cómo usar los simuladores en clase (proyectarlos con el QR de cada uno o pasar el link; sin cuenta ni instalar nada) y un enlace al buzón para pedir un caso de la materia. Los mensajes a las cátedras, con los links por materia, quedan en borrador para Fidel (no van en el repositorio). Novedad v224 en borrador (voz de Fidel).
+
 ## v223 · 2026-12-14
 - Simuladores como puerta de entrada: debajo de cada simulador, a quien no tiene nada cargado, una sección `.gl-puerta` con lo que más tiene Galera y un enlace a cada cosa (estudiante: Mi carrera, Horarios y todos los simuladores; profesional: todos los simuladores y el planificador de libros). A quien ya usa Galera no se le muestra. `simPuerta` en `simuladores-ui.js` (todos los grupos de simuladores lo bajan), evento `puerta_clic` con el simulador y el destino. Sale también en el HTML pre-renderizado, así los buscadores ven los enlaces internos. Recorrido 21. Novedad v223 en borrador (voz de Fidel).
 
