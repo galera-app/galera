@@ -2,66 +2,6 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
-   "v": 224,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "todos",
-   "materias": [],
-   "titulo": "Simuladores para usar en clase",
-   "texto": "Al pie de la página de simuladores hay una sección para docentes: cualquier simulador se puede proyectar en clase con su QR o pasar por link, sin cuenta ni instalaciones.",
-   "url": "https://galera.com.ar/simuladores/"
-  },
-  {
-   "v": 223,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "estudiante",
-   "materias": [],
-   "titulo": "Desde cada simulador, el resto de Galera",
-   "texto": "Si llegás a un simulador sin haber usado Galera, debajo te contamos qué más tiene: llevar tus materias y tu promedio, armar tus horarios y los demás simuladores. Si sos del oficio, te muestra el planificador de libros y los demás simuladores.",
-   "url": "https://galera.com.ar/simuladores/"
-  },
-  {
-   "v": 222,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "estudiante",
-   "materias": [],
-   "titulo": "Cargá tus materias desde el SIU Guaraní",
-   "texto": "En vez de marcar materia por materia, podés copiar tu historia académica del SIU Guaraní y pegarla en Mi carrera: Galera reconoce las aprobadas, con nota y fecha, y las regulares. Lo que pegás no sale de tu navegador y lo que ya tenías no se toca.",
-   "url": "https://galera.com.ar/carrera/"
-  },
-  {
-   "v": 221,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "estudiante",
-   "materias": [],
-   "titulo": "Tus datos, a salvo en el verano",
-   "texto": "Del 1 de diciembre al 15 de marzo, si no guardaste una copia desde que empezó el verano, Mi carrera te la pide. En el iPhone, Galera te explica por qué Safari puede borrar lo que cargaste y cómo agregarla a la pantalla de inicio para que no pase.",
-   "url": "https://galera.com.ar/carrera/"
-  },
-  {
-   "v": 220,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "estudiante",
-   "materias": [],
-   "titulo": "El aviso de los lunes, en el momento justo",
-   "texto": "Cuando terminás de marcar tus materias por primera vez, Galera te ofrece en ese momento avisarte los lunes de las mesas y fechas de tus materias. Si no le contestaste, te lo vuelve a ofrecer una sola vez más, a la semana.",
-   "url": "https://galera.com.ar/carrera/"
-  },
-  {
-   "v": 219,
-   "fecha": "2026-12-14",
-   "tipo": "herramientas",
-   "perfil": "estudiante",
-   "materias": [],
-   "titulo": "Cursar juntos",
-   "texto": "Si alguien te pasa el link de su semana, ahora ves en qué clases coinciden y podés sumar sus comisiones a tu horario con un toque, sin tocar lo que ya elegiste.",
-   "url": "https://galera.com.ar/horarios/"
-  },
-  {
    "v": 218,
    "fecha": "2026-12-10",
    "tipo": "herramientas",
