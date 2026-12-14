@@ -8,7 +8,7 @@
    "perfil": "todos",
    "materias": [],
    "titulo": "Simuladores para usar en clase",
-   "texto": "Al pie de la página de simuladores hay una sección para docentes: cualquier simulador se puede proyectar en clase con su QR o pasar por link, sin cuenta ni instalaciones. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Al pie de la página de simuladores hay una sección para docentes: cualquier simulador se puede proyectar en clase con su QR o pasar por link, sin cuenta ni instalaciones.",
    "url": "https://galera.com.ar/simuladores/"
   },
   {
@@ -18,7 +18,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Desde cada simulador, el resto de Galera",
-   "texto": "Si llegás a un simulador sin haber usado Galera, debajo te contamos qué más tiene: llevar tus materias y tu promedio, armar tus horarios y los demás simuladores. Si sos del oficio, te muestra el planificador de libros y los demás simuladores. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Si llegás a un simulador sin haber usado Galera, debajo te contamos qué más tiene: llevar tus materias y tu promedio, armar tus horarios y los demás simuladores. Si sos del oficio, te muestra el planificador de libros y los demás simuladores.",
    "url": "https://galera.com.ar/simuladores/"
   },
   {
@@ -28,7 +28,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Cargá tus materias desde el SIU Guaraní",
-   "texto": "En vez de marcar materia por materia, podés copiar tu historia académica del SIU Guaraní y pegarla en Mi carrera: Galera reconoce las aprobadas, con nota y fecha, y las regulares. Lo que pegás no sale de tu navegador y lo que ya tenías no se toca. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "En vez de marcar materia por materia, podés copiar tu historia académica del SIU Guaraní y pegarla en Mi carrera: Galera reconoce las aprobadas, con nota y fecha, y las regulares. Lo que pegás no sale de tu navegador y lo que ya tenías no se toca.",
    "url": "https://galera.com.ar/carrera/"
   },
   {
@@ -38,7 +38,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Tus datos, a salvo en el verano",
-   "texto": "Del 1 de diciembre al 15 de marzo, si no guardaste una copia desde que empezó el verano, Mi carrera te la pide. En el iPhone, Galera te explica por qué Safari puede borrar lo que cargaste y cómo agregarla a la pantalla de inicio para que no pase. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Del 1 de diciembre al 15 de marzo, si no guardaste una copia desde que empezó el verano, Mi carrera te la pide. En el iPhone, Galera te explica por qué Safari puede borrar lo que cargaste y cómo agregarla a la pantalla de inicio para que no pase.",
    "url": "https://galera.com.ar/carrera/"
   },
   {
@@ -48,7 +48,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "El aviso de los lunes, en el momento justo",
-   "texto": "Cuando terminás de marcar tus materias por primera vez, Galera te ofrece en ese momento avisarte los lunes de las mesas y fechas de tus materias. Si no le contestaste, te lo vuelve a ofrecer una sola vez más, a la semana. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Cuando terminás de marcar tus materias por primera vez, Galera te ofrece en ese momento avisarte los lunes de las mesas y fechas de tus materias. Si no le contestaste, te lo vuelve a ofrecer una sola vez más, a la semana.",
    "url": "https://galera.com.ar/carrera/"
   },
   {
@@ -58,7 +58,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Cursar juntos",
-   "texto": "Si alguien te pasa el link de su semana, ahora ves en qué clases coinciden y podés sumar sus comisiones a tu horario con un toque, sin tocar lo que ya elegiste. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Si alguien te pasa el link de su semana, ahora ves en qué clases coinciden y podés sumar sus comisiones a tu horario con un toque, sin tocar lo que ya elegiste.",
    "url": "https://galera.com.ar/horarios/"
   },
   {
@@ -70,7 +70,7 @@
     "literaria"
    ],
    "titulo": "Métrica castellana",
-   "texto": "Simulador nuevo: pegás un poema y mide cada verso (sinalefas, ley del acento final, licencias), te dice qué verso es, dónde caen los acentos, la rima y la estrofa, con ejemplos de Garcilaso a Storni. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: pegás un poema y mide cada verso (sinalefas, ley del acento final, licencias), te dice qué verso es, dónde caen los acentos, la rima y la estrofa, con ejemplos de Garcilaso a Storni.",
    "url": "https://galera.com.ar/simuladores/metrica.html"
   },
   {
@@ -82,7 +82,7 @@
     "0919"
    ],
    "titulo": "¿Está en dominio público?",
-   "texto": "Simulador nuevo: cargás el país, el tipo de obra y el año de muerte o de publicación, y te dice desde cuándo está en dominio público, con el artículo de la ley, y cuánto se paga al Fondo Nacional de las Artes por editarla en Argentina. Es orientativo, no asesoramiento legal. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: cargás el país, el tipo de obra y el año de muerte o de publicación, y te dice desde cuándo está en dominio público, con el artículo de la ley, y cuánto se paga al Fondo Nacional de las Artes por editarla en Argentina. Es orientativo, no asesoramiento legal.",
    "url": "https://galera.com.ar/simuladores/dominio.html"
   },
   {
@@ -94,7 +94,7 @@
     "0911"
    ],
    "titulo": "Revisión ortotipográfica",
-   "texto": "Simulador nuevo: pegás un texto y te marca los problemas ortotipográficos (rayas de diálogo, comillas, espacios, signos dobles, cifras, símbolos y abreviaturas), cada uno con su regla y su corrección, que podés aplicar de a una o todas juntas. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: pegás un texto y te marca los problemas ortotipográficos (rayas de diálogo, comillas, espacios, signos dobles, cifras, símbolos y abreviaturas), cada uno con su regla y su corrección, que podés aplicar de a una o todas juntas.",
    "url": "https://galera.com.ar/simuladores/ortotipo.html"
   },
   {
@@ -106,7 +106,7 @@
     "0911"
    ],
    "titulo": "Corte de palabras a fin de renglón",
-   "texto": "Simulador nuevo: escribís una palabra y te muestra dónde se puede cortar a fin de renglón y por qué no en otros lugares; también compone un párrafo justificado con cortes correctos y revisa los cortes de un texto ya compuesto. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: escribís una palabra y te muestra dónde se puede cortar a fin de renglón y por qué no en otros lugares; también compone un párrafo justificado con cortes correctos y revisa los cortes de un texto ya compuesto.",
    "url": "https://galera.com.ar/simuladores/corte.html"
   },
   {
@@ -118,7 +118,7 @@
     "0911"
    ],
    "titulo": "Bibliografía en APA 7",
-   "texto": "Simulador nuevo: elegís el tipo de fuente, cargás los datos y arma la referencia y la cita en el texto según APA 7 en castellano. Junta la lista ordenada y la copia con cursivas y sangría francesa. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: elegís el tipo de fuente, cargás los datos y arma la referencia y la cita en el texto según APA 7 en castellano. Junta la lista ordenada y la copia con cursivas y sangría francesa.",
    "url": "https://galera.com.ar/simuladores/biblio.html"
   },
   {
@@ -130,7 +130,7 @@
     "0915"
    ],
    "titulo": "Validador de ISBN y EAN",
-   "texto": "Simulador nuevo: pegás uno o varios ISBN o EAN y te dice si son válidos, te muestra la cuenta del dígito de control, convierte entre ISBN-10 e ISBN-13 y separa prefijo, país, editorial y título con los rangos oficiales de la Agencia Internacional. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: pegás uno o varios ISBN o EAN y te dice si son válidos, te muestra la cuenta del dígito de control, convierte entre ISBN-10 e ISBN-13 y separa prefijo, país, editorial y título con los rangos oficiales de la Agencia Internacional.",
    "url": "https://galera.com.ar/simuladores/isbn.html"
   },
   {
@@ -142,7 +142,7 @@
     "0911"
    ],
    "titulo": "Silabeo y tildación",
-   "texto": "Simulador nuevo: escribís una palabra o pegás un texto y lo separa en sílabas, marca diptongos e hiatos y te dice si cada tilde va o no y por qué, con las reglas de la Ortografía de la RAE. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: escribís una palabra o pegás un texto y lo separa en sílabas, marca diptongos e hiatos y te dice si cada tilde va o no y por qué, con las reglas de la Ortografía de la RAE.",
    "url": "https://galera.com.ar/simuladores/silabeo.html"
   },
   {
@@ -152,7 +152,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Escansión de versos latinos",
-   "texto": "Simulador nuevo: pegás versos latinos y los escande con el método de la ficha de métrica de Lengua y Cultura Latinas (largas y breves, pies, cesura, sinalefa, hiato), con el metro que elijas o el que detecte. También se baja como skill para Claude. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Simulador nuevo: pegás versos latinos y los escande con el método de la ficha de métrica de Lengua y Cultura Latinas (largas y breves, pies, cesura, sinalefa, hiato), con el metro que elijas o el que detecte. También se baja como skill para Claude.",
    "url": "https://galera.com.ar/simuladores/escansion.html"
   },
   {
@@ -162,7 +162,7 @@
    "perfil": "todos",
    "materias": [],
    "titulo": "El retrato, también sobre blanco en modo oscuro",
-   "texto": "En «Cómo ayudar», el retrato hecho de letras se ve igual en modo claro y oscuro: letras oscuras sobre blanco, como en el post de Instagram. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "En «Cómo ayudar», el retrato hecho de letras se ve igual en modo claro y oscuro: letras oscuras sobre blanco, como en el post de Instagram.",
    "url": "https://galera.com.ar/sostener/"
   },
   {
@@ -182,7 +182,7 @@
    "perfil": "todos",
    "materias": [],
    "titulo": "Quién hace Galera, y tu ejemplar más limpio",
-   "texto": "En «Cómo ayudar» está mi retrato, hecho con las letras del texto que cuenta de dónde sale el nombre. Y la imagen de «Aprobé» ya no lleva la etiqueta del pigmento: queda la materia y, si te tocó, el número de ejemplar. Las imágenes para compartir pasan al blanco del sitio. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "En «Cómo ayudar» está mi retrato, hecho con las letras del texto que cuenta de dónde sale el nombre. Y la imagen de «Aprobé» ya no lleva la etiqueta del pigmento: queda la materia y, si te tocó, el número de ejemplar. Las imágenes para compartir pasan al blanco del sitio.",
    "url": "https://galera.com.ar/sostener/"
   },
   {
@@ -192,7 +192,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Gracias, Sofía: llegaron 23 textos de Edición Electrónica y Multimedia",
-   "texto": "Sofía nos pasó la carpeta con casi todos los textos de Edición Electrónica y Multimedia, y ya los estamos convirtiendo en resúmenes. Gracias, Sofía. En «¿Qué textos faltan?» (Resúmenes) esos textos pasaron a «en proceso». Si vos tenés alguno de los que siguen faltando, tocá «Tengo este texto». (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Sofía nos pasó la carpeta con casi todos los textos de Edición Electrónica y Multimedia, y ya los estamos convirtiendo en resúmenes. Gracias, Sofía. En «¿Qué textos faltan?» (Resúmenes) esos textos pasaron a «en proceso». Si vos tenés alguno de los que siguen faltando, tocá «Tengo este texto».",
    "url": "https://galera.com.ar/r/#faltan"
   },
   {
@@ -202,7 +202,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Gracias, Irina: llegaron 41 textos nuevos",
-   "texto": "Irina pasó por Galera un montón de PDF de la bibliografía de Marketing Editorial y de Epistemología, y ya los estamos convirtiendo en resúmenes. Gracias, Irina. En «¿Qué textos faltan?» (Resúmenes) esos textos pasaron a «en proceso». Si vos tenés alguno de los que siguen faltando, tocá «Tengo este texto». (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Irina pasó por Galera un montón de PDF de la bibliografía de Marketing Editorial y de Epistemología, y ya los estamos convirtiendo en resúmenes. Gracias, Irina. En «¿Qué textos faltan?» (Resúmenes) esos textos pasaron a «en proceso». Si vos tenés alguno de los que siguen faltando, tocá «Tengo este texto».",
    "url": "https://galera.com.ar/r/#faltan"
   },
   {
@@ -212,7 +212,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Vistas previas con diseño nuevo",
-   "texto": "Las vistas previas de Galera tienen diseño nuevo: cuando compartís un link en WhatsApp o en redes, la imagen lleva la capitular gótica, el título en dos renglones, un dibujo de cada sección y la dirección galera.com.ar. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Las vistas previas de Galera tienen diseño nuevo: cuando compartís un link en WhatsApp o en redes, la imagen lleva la capitular gótica, el título en dos renglones, un dibujo de cada sección y la dirección galera.com.ar.",
    "url": "https://galera.com.ar/"
   },
   {
@@ -222,7 +222,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Tus logros y tu avance, también en oscuro",
-   "texto": "Tus logros y tu avance ahora también se pueden compartir en fondo oscuro: elegí «Oscura» antes de bajar la imagen. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Tus logros y tu avance ahora también se pueden compartir en fondo oscuro: elegí «Oscura» antes de bajar la imagen.",
    "url": "https://galera.com.ar/"
   },
   {
@@ -232,7 +232,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Contratos: normas citadas al día",
-   "texto": "Ajustamos las normas citadas en los contratos. La responsabilidad del corrector remite a los arts. 1743 y 1768 del Código, la retribución deja de citar el art. 1614 y la Ley del ISBN ya trae su texto oficial. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Ajustamos las normas citadas en los contratos. La responsabilidad del corrector remite a los arts. 1743 y 1768 del Código, la retribución deja de citar el art. 1614 y la Ley del ISBN ya trae su texto oficial.",
    "url": "https://galera.com.ar/"
   },
   {
@@ -242,7 +242,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "¿Tenés alguno de estos textos?",
-   "texto": "En Resúmenes hay una lista nueva: cuánto de la bibliografía obligatoria de cada materia ya está resumida y qué PDF me faltan para seguir. Si tenés alguno, tocá «Tengo este texto» y se abre un mail para mandármelo. Lo uso solo para armar los resúmenes: la bibliografía no se publica. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "En Resúmenes hay una lista nueva: cuánto de la bibliografía obligatoria de cada materia ya está resumida y qué PDF me faltan para seguir. Si tenés alguno, tocá «Tengo este texto» y se abre un mail para mandármelo. Lo uso solo para armar los resúmenes: la bibliografía no se publica.",
    "url": "https://galera.com.ar/r/#faltan"
   },
   {
@@ -252,7 +252,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "Pasale el apunte a tu cursada en un toque",
-   "texto": "Cuando bajás un apunte, abajo del botón aparece cómo mandárselo por WhatsApp a alguien de tu cursada, con el link listo. Y, si te sirvió, cómo invitarme un cafecito: Galera sigue gratis y sin publicidad. Además, los apuntes tienen títulos más cortos, para que se lean enteros en Google. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Cuando bajás un apunte, abajo del botón aparece cómo mandárselo por WhatsApp a alguien de tu cursada, con el link listo. Y, si te sirvió, cómo invitarme un cafecito: Galera sigue gratis y sin publicidad. Además, los apuntes tienen títulos más cortos, para que se lean enteros en Google.",
    "url": "https://galera.com.ar/r/"
   },
   {
@@ -262,7 +262,7 @@
    "perfil": "estudiante",
    "materias": [],
    "titulo": "30 preguntas frecuentes, ahora con respuesta",
-   "texto": "Cuándo y cómo se hace la admisión, cómo se legaliza el título secundario, cómo se pide un pase o una simultaneidad, qué certificados de idioma reconoce la Facultad, qué becas hay y más. Las respuestas salen de Alumnos y de las páginas oficiales de Filo; quedan 5 sin responder. (Borrador: Fidel lo pasa a su voz.)",
+   "texto": "Cuándo y cómo se hace la admisión, cómo se legaliza el título secundario, cómo se pide un pase o una simultaneidad, qué certificados de idioma reconoce la Facultad, qué becas hay y más. Las respuestas salen de Alumnos y de las páginas oficiales de Filo; quedan 5 sin responder.",
    "url": "https://galera.com.ar/preguntas/"
   },
   {
