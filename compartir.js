@@ -916,11 +916,25 @@ const invitarLuego = (motivo, ms) => setTimeout(() => invitarCompartir(motivo), 
 let INSTALAR = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALAR = e; });
 window.addEventListener('appinstalled', () => { INSTALAR = null; medir('instalada', {}); setTimeout(() => invitarCompartir('instalada', true), 1500); });
+// iPhone y iPad con Safari, sin agregar Galera al inicio: el único caso en que el navegador borra los datos solo. WebKit borra lo que
+// guarda un sitio tras 7 días de uso de Safari sin abrirlo; las apps de la pantalla de inicio llevan su propia cuenta (webkit.org, 24/3/2020).
+// En iOS no hay beforeinstallprompt: se explica cómo agregarla a mano.
+const esIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const enInicio = () => navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+const iosSinInstalar = () => esIOS() && !enInicio();
 function instalarApp() {
-  if (!INSTALAR) return aviso('Desde el menú del navegador podés usar «Agregar a la pantalla de inicio»');
-  const p = INSTALAR; INSTALAR = null; p.prompt(); cerrar();
+  if (INSTALAR) { const p = INSTALAR; INSTALAR = null; p.prompt(); cerrar(); return; }
+  if (!iosSinInstalar()) return aviso('Desde el menú del navegador podés usar «Agregar a la pantalla de inicio»');
+  medir('instalar_ios', {});
+  abrir(cab('Agregar Galera a la pantalla de inicio') + `<ol class="u-mt0">
+      <li>Tocá el botón Compartir de Safari (el cuadrado con una flecha hacia arriba).</li>
+      <li>Elegí «Agregar a inicio». Si no lo ves, deslizá la lista hacia arriba.</li>
+      <li>Tocá «Agregar».</li></ol>
+    <p class="chico">Desde el ícono se abre como una app y Safari ya no borra lo que cargaste aunque pases semanas sin entrar.</p>
+    <p class="chico tenue">Antes de cambiar, guardá una copia: si al abrirla desde el ícono no ves tus materias, la cargás desde «Tus datos».</p>
+    <div class="botones"><button class="btn" data-clic="exportar">Guardar una copia</button><button class="btn lin" data-clic="cerrar">Cerrar</button></div>`, 'instalar');
 }
-const puedeInstalar = () => !!INSTALAR;
+const puedeInstalar = () => !!INSTALAR || iosSinInstalar();
 if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));
 
 // ---------- logros compartibles ----------

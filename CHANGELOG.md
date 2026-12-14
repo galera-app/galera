@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v221 · 2026-12-14
+- Datos del verano: del 1/12 al 15/3, si hay datos y ninguna copia desde el 1/12, el riel de Mi carrera muestra «Antes del verano, guardá una copia» (`tarjetaVerano`, en lugar del recordatorio de copia de siempre). En iPhone y iPad con Safari sin Galera en el inicio (`iosSinInstalar` en `compartir.js`) suma que Safari borra lo que guarda un sitio tras 7 días de uso sin abrirlo (WebKit, «Full Third-Party Cookie Blocking and More», 24/3/2020; las apps de la pantalla de inicio llevan su propia cuenta) y el botón «Cómo agregarla al inicio». `instalarApp` en iOS abre los pasos (Compartir → Agregar a inicio) con el aviso de guardar una copia antes; «Instalar en el celular» aparece en el menú Más también en iOS. Recorrido 19 (fecha fija 20/12, iPhone); `instalarApp` sale de la lista de acciones sin recorrido. Novedad v221 en borrador (voz de Fidel).
+
 ## v220 · 2026-12-14
 - Invitación a las novedades por mail (paso 36): se muestra apenas se toca «Listo» en la carga rápida de la primera carga, sin esperar a que la persona cambie de pantalla. Si solo se vio, sin abrirla ni cerrarla, vuelve una sola vez más a los 7 días o después (estado `vista2`, fecha `invitada` en `cursada.v1`, ambos en `normalizar`); evento `nov_invitacion_vista` con `vez`. Prueba de unidad del estado y recorrido 18; `cerrarListo` e `invitacionCerrar` salen de la lista de acciones sin recorrido. Novedad v220 en borrador (voz de Fidel).
 

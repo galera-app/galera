@@ -736,6 +736,34 @@ def r18_invitacion_tras_listo(ses, fallas):
         ctx.close()
 
 
+UA_IPHONE = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+             "Version/18.0 Mobile/15E148 Safari/604.1")
+
+
+def r19_verano_iphone(ses, fallas):
+    """Datos del verano: el 20/12, con materias cargadas y la última copia de noviembre, Mi carrera pide una copia; en un iPhone con
+    Safari (sin Galera en el inicio) explica que Safari puede borrar los datos y «Cómo agregarla al inicio» muestra los pasos."""
+    siembra = {"v": 1, "perfil": "estudiante", "copia": "2026-11-01", "modif": "2026-11-01",
+               "materias": {m: {"estado": "aprobada", "nota": "8"} for m in ("0902", "0911", "0913")}}
+    ua = "Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => %r });" % UA_IPHONE
+    ctx = ses.contexto(siembra, extra_init=[ua])
+    try:
+        page = ctx.new_page()
+        page.clock.set_fixed_time("2026-12-20T12:00:00")
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/carrera/")
+        N.esperar_h1(page, fallas)
+        tarjeta = page.locator(".gl-verano")
+        tarjeta.wait_for(state="visible", timeout=10000)
+        if "Safari borra" not in tarjeta.inner_text():
+            fallas.append("en el iPhone, la tarjeta del verano no explica que Safari puede borrar los datos")
+        tarjeta.locator("[data-clic='instalarApp']").click()
+        page.locator("#dlg[open]").filter(has_text="Agregar a inicio").wait_for(state="visible", timeout=10000)
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -756,6 +784,7 @@ RECORRIDOS = [
     ("16 · métrica castellana", r11_metrica),
     ("17 · cursar juntos (horario compartido)", r17_cursar_juntos),
     ("18 · invitación a las novedades tras la primera carga", r18_invitacion_tras_listo),
+    ("19 · datos del verano en el iPhone", r19_verano_iphone),
 ]
 
 

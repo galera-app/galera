@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 221,
+   "fecha": "2026-12-14",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Tus datos, a salvo en el verano",
+   "texto": "Del 1 de diciembre al 15 de marzo, si no guardaste una copia desde que empezó el verano, Mi carrera te la pide. En el iPhone, Galera te explica por qué Safari puede borrar lo que cargaste y cómo agregarla a la pantalla de inicio para que no pase. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/carrera/"
+  },
+  {
    "v": 220,
    "fecha": "2026-12-14",
    "tipo": "herramientas",

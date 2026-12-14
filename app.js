@@ -1076,8 +1076,22 @@ function proximoRiel() {
     ${rep ? `<p class="gl-chico">Hoy toca repasar ${esc(rep.nombre)}: <button class="gl-enlace" type="button" data-clic="empezarPractica" data-clic-a="[${arg(rep.res)}]">practicar ${RONDA} preguntas</button></p>` : ''}`;
 }
 // La copia, recordada donde sirve: cuando ya hay algo que perder y nunca se bajó, o cuando cambió desde la última (y pasó un mes).
+// Verano (del 1/12 al 15/3): muchos cambian de celular o pasan semanas sin abrir Galera. Si no hay copia desde que empezó, se pide una;
+// en el iPhone con Safari, además, se explica que Safari puede borrar los datos y cómo evitarlo (ver iosSinInstalar en compartir.js).
+function inicioVerano(d) {
+  const m = d.getMonth() + 1, y = d.getFullYear();
+  return m === 12 ? y + '-12-01' : m <= 2 || (m === 3 && d.getDate() <= 15) ? (y - 1) + '-12-01' : '';
+}
+function tarjetaVerano() {
+  const ios = typeof iosSinInstalar === 'function' && iosSinInstalar();
+  return `<div class="gl-tarjeta gl-copia gl-verano"><p class="gl-chico"><b>Antes del verano, guardá una copia.</b> Si en marzo cambiás de celular o se borran los datos del navegador, con la copia recuperás todo en un minuto.${ios
+    ? ' En el iPhone, además, Safari borra lo que cargaste si pasás una semana usándolo sin abrir Galera. Si la agregás a la pantalla de inicio, eso no pasa.' : ''}</p>
+    <button class="gl-btn gl-btn--sec" type="button" data-clic="exportar">Guardar una copia</button>${ios ? '<button class="gl-enlace" type="button" data-clic="instalarApp">Cómo agregarla al inicio</button>' : ''}</div>`;
+}
 function recordatorioCopia() {
   if (V.demo) return '';
+  const verano = inicioVerano(new Date());
+  if (verano && conDatos() && (!E.copia || E.copia < verano)) return tarjetaVerano();
   const cargadas = Object.keys(E.materias).filter(id => E.materias[id].estado !== 'pendiente').length;
   if (cargadas < 3 || (E.copia && (E.modif <= E.copia || diasDesde(E.copia) < 30))) return '';
   return `<div class="gl-tarjeta gl-copia"><p class="gl-chico">${E.copia ? `Tu última copia es del ${fmt(E.copia)} y después cargaste cosas nuevas.` : `Ya cargaste ${cargadas} materias.`}
