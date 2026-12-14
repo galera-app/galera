@@ -790,6 +790,23 @@ def r20_historia_siu(ses, fallas):
         ctx.close()
 
 
+def r21_puerta_simulador(ses, fallas):
+    """Mejora 5: quien llega a un simulador sin nada cargado ve qué más tiene Galera y llega a Mi carrera con un clic."""
+    ctx = ses.contexto(VACIO)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/escandallo.html")
+        puerta = page.locator(".gl-puerta")
+        puerta.wait_for(state="visible", timeout=15000)
+        puerta.locator("[data-clic='puertaClic']").first.click()
+        page.wait_for_url("**/carrera/", timeout=10000)
+        N.esperar_h1(page, fallas)
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -812,6 +829,7 @@ RECORRIDOS = [
     ("18 · invitación a las novedades tras la primera carga", r18_invitacion_tras_listo),
     ("19 · datos del verano en el iPhone", r19_verano_iphone),
     ("20 · historia académica del SIU Guaraní", r20_historia_siu),
+    ("21 · el simulador como puerta de entrada", r21_puerta_simulador),
 ]
 
 

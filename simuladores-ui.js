@@ -1118,3 +1118,19 @@ function sumarCr() { const ts = crS().tareas; if (ts.length >= 60) return aviso(
 function quitarCr(i) { const ts = crS().tareas, id = (ts[i] || {}).id; ts.splice(i, 1); ts.forEach(x => { x.pre = x.pre.filter(p => p !== id); }); guardar(); render(); }
 function ejemploCr() { const c = crS(); c.tareas = Cronograma.sanear(Cronograma.EJEMPLO.map(x => ({ ...x, d: String(x.d), a: String(x.a), m: String(x.m), b: String(x.b) }))); guardar(); render(); aviso('Ejemplo cargado'); }
 function vaciarCr() { E.cronograma = null; guardar(); render(); }
+// Simuladores como puerta de entrada (mejora 5): mucha gente llega a un simulador desde un buscador y no sabe que Galera es más.
+// A quien no tiene nada cargado se le muestra, debajo del simulador, qué más puede hacer, con un solo clic a cada cosa.
+// A quien ya usa Galera no se le muestra nada; al perfil profesional, las herramientas del oficio en lugar de la carrera.
+function simPuerta(sim) {
+  if (V.demo || conDatos()) return '';
+  const a = (href, t, destino) => `<a class="gl-btn gl-btn--sec" href="${href}" data-clic="puertaClic" data-clic-a="[${arg(sim)},${arg(destino)}]">${t}</a>`;
+  const n = SIMULADORES.length;
+  return esPro()
+    ? `<section class="gl-puerta" aria-labelledby="puerta-t"><h2 class="gl-t2" id="puerta-t">Más herramientas para hacer libros</h2>
+      <p class="gl-chico">Galera tiene ${n} simuladores y un planificador de libros con Gantt y feriados. Gratis, sin cuenta, y lo que cargás queda en tu navegador.</p>
+      <p class="gl-puerta-b">${a('/simuladores/', `Ver los ${n} simuladores`, 'simuladores')}${a('/libro/cronograma/', 'Planificar un libro', 'planificador')}</p></section>`
+    : `<section class="gl-puerta" aria-labelledby="puerta-t"><h2 class="gl-t2" id="puerta-t">¿Estudiás Edición en la UBA?</h2>
+      <p class="gl-chico">Galera es el gestor gratuito de la carrera: llevás tus materias y tu promedio, armás los horarios sin superposiciones y ves las fechas de inscripción y de mesas. Sin cuenta: todo queda en tu navegador.</p>
+      <p class="gl-puerta-b">${a('/carrera/', 'Llevar mis materias', 'carrera')}${a('/horarios/', 'Armar mis horarios', 'horarios')}${a('/simuladores/', `Ver los ${n} simuladores`, 'simuladores')}</p></section>`;
+}
+function puertaClic(sim, destino) { medir('puerta_clic', { sim, destino }); }

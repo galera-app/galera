@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 223,
+   "fecha": "2026-12-14",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Desde cada simulador, el resto de Galera",
+   "texto": "Si llegás a un simulador sin haber usado Galera, debajo te contamos qué más tiene: llevar tus materias y tu promedio, armar tus horarios y los demás simuladores. Si sos del oficio, te muestra el planificador de libros y los demás simuladores. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/simuladores/"
+  },
+  {
    "v": 222,
    "fecha": "2026-12-14",
    "tipo": "herramientas",

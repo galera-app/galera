@@ -122,6 +122,7 @@ window.ACC = window.ACC || {};
     siuAbrir: () => V.demo ? aviso('Estás viendo el ejemplo: salí del ejemplo para cargar lo tuyo') : cargarGrupo('siu').then(() => siuDialogo(), () => aviso('No se pudo abrir: revisá la conexión')),
     siuLeer: () => siuLeer(),
     siuAplicar: () => siuAplicar(),
+    puertaClic: (...a) => puertaClic(...a),
     cerrarPerfil: () => { cerrar(); elegirPerfil(); },
     elegirDescargaR: (x) => { elegirDescarga(x); render(); },
     exportarCerrar: () => { exportarCursada(); cerrar(); },
@@ -1918,7 +1919,7 @@ function vSimuladores() {
         <button class="gl-btn gl-btn--sec" type="button" data-clic="compSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]">Compartir</button>
         <button class="gl-btn gl-btn--sec" type="button" data-clic="qrSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]" aria-label="Código QR de este simulador">QR</button></div>
       <p class="gl-baja">${esc(p.sigla ? p.sigla + ' · ' : '')}${esc(p.nombre)}. ${esc(sim.d)}</p>${SOLO_AR.has(sim.id) ? '<p class="gl-chico"><span class="gl-chip">Argentina</span> Normas, modelos y referencias de Argentina: en otro país pueden ser distintos.</p>' : ''}
-      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), metrica: () => vMetrica(), dominio: () => vDominio(), ortotipo: () => vOrtotipo(), corte: () => vCorte(), biblio: () => vBiblio(), isbn: () => vIsbn(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
+      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), metrica: () => vMetrica(), dominio: () => vDominio(), ortotipo: () => vOrtotipo(), corte: () => vCorte(), biblio: () => vBiblio(), isbn: () => vIsbn(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${typeof simPuerta === 'function' ? simPuerta(sim.id) : ''}${como}</div>`;
   }
   cargarSimInfo();
   const est = id => (E.materias[id] || {}).estado, marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';

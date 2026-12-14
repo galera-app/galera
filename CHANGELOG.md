@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v223 · 2026-12-14
+- Simuladores como puerta de entrada: debajo de cada simulador, a quien no tiene nada cargado, una sección `.gl-puerta` con lo que más tiene Galera y un enlace a cada cosa (estudiante: Mi carrera, Horarios y todos los simuladores; profesional: todos los simuladores y el planificador de libros). A quien ya usa Galera no se le muestra. `simPuerta` en `simuladores-ui.js` (todos los grupos de simuladores lo bajan), evento `puerta_clic` con el simulador y el destino. Sale también en el HTML pre-renderizado, así los buscadores ven los enlaces internos. Recorrido 21. Novedad v223 en borrador (voz de Fidel).
+
 ## v222 · 2026-12-14
 - Historia académica del SIU Guaraní: en la portada de Mi carrera y en la carga rápida, «Pegá tu historia académica» abre un diálogo donde se pega lo copiado del Guaraní; se ve la lista de lo reconocido (aprobadas con nota y fecha, regulares; los aplazos se cuentan pero no se cargan) y «Cargar estas materias» la aplica sin pisar lo aprobado ni la nota o la fecha ya cargadas. Lector sin DOM en `siu.js` (por código de 4 cifras o por nombre, también las opciones del plan; tolera renglones partidos), interfaz en `siu-ui.js`, grupo `siu` de `CARGA` (se baja recién al abrirlo). Sin probar todavía con una historia real de Filo: el formato sale del Guaraní 3. Pruebas de unidad (100 % de líneas), recorrido 20, pieza Mi carrera en el mapa. Eventos `siu_leido` y `siu_cargado`. Novedad v222 en borrador (voz de Fidel).
 
