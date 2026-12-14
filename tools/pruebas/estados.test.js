@@ -236,3 +236,13 @@ test('el ejemplar de materia aprobada pasa por normalizar() y sobrevive a export
   assert.deepEqual(roto.materias.a.ejemplar, { p: 'ocre', f: 'monje', n: 7, r: 0 }, 'queda aunque la materia ya no esté aprobada');
   assert.equal('ejemplar' in roto.materias.b, false);
 });
+
+test('invitación a las novedades: la segunda vez (vista2) y la fecha en que se vio pasan; lo demás se descarta', () => {
+  const base = norm(CON, leer('02-a-medias.json'));
+  const n = norm(CON, Object.assign({}, base, { invitacion: 'vista2', invitada: '2026-12-01' }));
+  assert.equal(n.invitacion, 'vista2');
+  assert.equal(n.invitada, '2026-12-01');
+  const m = norm(CON, Object.assign({}, base, { invitacion: 'vista3', invitada: 'ayer' }));
+  assert.equal(m.invitacion, '');
+  assert.equal(m.invitada, '');
+});

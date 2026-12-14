@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v220 · 2026-12-14
+- Invitación a las novedades por mail (paso 36): se muestra apenas se toca «Listo» en la carga rápida de la primera carga, sin esperar a que la persona cambie de pantalla. Si solo se vio, sin abrirla ni cerrarla, vuelve una sola vez más a los 7 días o después (estado `vista2`, fecha `invitada` en `cursada.v1`, ambos en `normalizar`); evento `nov_invitacion_vista` con `vez`. Prueba de unidad del estado y recorrido 18; `cerrarListo` e `invitacionCerrar` salen de la lista de acciones sin recorrido. Novedad v220 en borrador (voz de Fidel).
+
 ## v219 · 2026-12-14
 - Cursar juntos: el link de horario compartido (`#horario=OFERTA~id~id`) ya no es solo de lectura. El diálogo cruza esa semana con la tuya (en qué clases coinciden, cuántas comisiones te faltan) y «Sumar lo que me falta» agrega a tu horario las comisiones de materias donde no elegiste ninguna; donde ya tenías otra comisión, la deja y lo avisa. Acción `sumarSemanaCompartida` en `compartir.js`, eventos `horario_compartido_visto` y `horario_sumado`, estilo `.hor-cruce`. Recorrido 17. Novedad v219 en borrador (voz de Fidel).
 

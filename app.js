@@ -173,7 +173,7 @@ const juegoVacio = () => ({ on: true, rondas: {}, hitos: [], retos: {}, aprob: [
 // Tarjetas por ayudar a Galera (v174): fechas y, del aporte mensual, nivel y figura (MECENAS).
 const extrasVacio = () => ({ mail: '', cafe: '', resumen: '', respuesta: '', mecenas: null });
 function estadoVacio() { return { v: 1, carrera: 'edicion', perfil: '', vioAyuda: false, materias: {}, horarios: {}, escandallo: null, comparador: null, papel: null, paginacion: null, cronograma: null, leidos: {}, lecturas: {}, descarga: '',
-  copia: '', modif: '', primera: '', visto: '', invitacion: '', practica: {}, rendir: [], extras: extrasVacio(), juego: juegoVacio(), arcade: typeof Arcade === 'undefined' ? null : Arcade.sanear(null) }; }
+  copia: '', modif: '', primera: '', visto: '', invitacion: '', invitada: '', practica: {}, rendir: [], extras: extrasVacio(), juego: juegoVacio(), arcade: typeof Arcade === 'undefined' ? null : Arcade.sanear(null) }; }
 // Todo lo que entra (de localStorage o de un archivo importado) se reconstruye campo por campo:
 // solo tipos, formatos y largos esperados. Lo que no encaja se descarta.
 const RE_ID = /^(?!__proto__$|constructor$|prototype$)[\w.-]{1,60}$/, esFecha = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v); if (!m) return false; const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3]; }, RE_HORA = /^\d\d:\d\d$/;
@@ -298,9 +298,9 @@ function normalizar(e) {
     const hechas = {}; Object.keys(m).slice(0, 200).forEach(n => { if (/^\d{1,3}$/.test(n) && m[n] === true) hechas[n] = true; });
     if (Object.keys(hechas).length) out.lecturas[id] = hechas;
   });
-  ['copia', 'modif', 'primera', 'visto'].forEach(k => { if (esFecha(e[k] || '')) out[k] = e[k]; });
-  // Invitación a las novedades por mail (una sola por persona): vista, abierta, cerrada o ya pedida. Nunca sale del navegador.
-  out.invitacion = ['vista', 'clic', 'cerrada', 'pidio'].indexOf(e.invitacion) >= 0 ? e.invitacion : '';
+  ['copia', 'modif', 'primera', 'visto', 'invitada'].forEach(k => { if (esFecha(e[k] || '')) out[k] = e[k]; });
+  // Invitación a las novedades por mail: vista (y vista2, la segunda y última vez), abierta, cerrada o ya pedida. Nunca sale del navegador.
+  out.invitacion = ['vista', 'vista2', 'clic', 'cerrada', 'pidio'].indexOf(e.invitacion) >= 0 ? e.invitacion : '';
   // Práctica: por pregunta, cuántas veces salió bien y mal, y cuándo fue la última.
   const P = e.practica && typeof e.practica === 'object' ? e.practica : {};
   const veces = v => Number.isInteger(v) && v >= 0 ? Math.min(v, 999) : 0;
@@ -1104,7 +1104,10 @@ function marcaRapida(id, estado, si) {
   e.estado = si ? estado : e.estado === estado ? 'pendiente' : e.estado;
   guardar(); render(); marcarRapido();
 }
-function listoRapido() { if (conDatos()) { const p = progreso(); aviso('Listo: llevás el ' + Math.round(p.total[0] * 100 / p.total[1]) + ' % de la carrera'); window.scrollTo(0, 0); } }
+function listoRapido() {
+  // Recién terminada la primera carga es cuando la invitación tiene sentido (paso 36): se muestra ya, sin esperar a que cambie de pantalla.
+  if (V.invitar && !V.invitarListo && conDatos()) { V.invitarListo = true; render(); }
+  if (conDatos()) { const p = progreso(); aviso('Listo: llevás el ' + Math.round(p.total[0] * 100 / p.total[1]) + ' % de la carrera'); window.scrollTo(0, 0); } }
 // Ejemplo: una carrera a mitad de camino, para ver cómo queda antes de cargar nada. Mientras se mira, no se guarda nada.
 function ejemploCarrera() {
   const en = d => { const x = new Date(); x.setDate(x.getDate() + d); return iso(x); };
@@ -2228,12 +2231,15 @@ function avisame() {
     <p class="chico tenue" id="n-n">Uso tu mail solo para esto y no lo comparto. Primero te mando un mail para que confirmes (si no confirmás, se borra) y en cada novedad vas a tener el link para cambiar lo que recibís o darte de baja. No se manda nada de tus notas ni de tus horarios.</p>`, 'nov');
   setTimeout(() => $('#n-m').focus(), 50);
 }
-// Invitación a suscribirse, tras la primera carga: una tarjeta no modal, una sola vez por persona, solo en el plan y el calendario.
+// Invitación a suscribirse, tras la primera carga: una tarjeta no modal, solo en el plan y el calendario.
 // Nunca en el ejemplo ni con datos traídos de otro dispositivo; se apaga al cerrarla, al abrirla o al pedir la suscripción (E.invitacion).
+// Si solo se vio, sin tocarla, vuelve una sola vez más, cuando la persona regresa a la semana o después (vista2); después no vuelve nunca.
 function invitacionNov() {
-  if (!NOVEDADES || V.demo || !V.invitarListo || (V.tab !== 'carrera' && V.tab !== 'calendario')) return '';
-  if (E.invitacion === '' ) { E.invitacion = 'vista'; V.invitaVista = true; guardar(true); medir('nov_invitacion_vista'); }
-  else if (!(E.invitacion === 'vista' && V.invitaVista)) return '';
+  if (!NOVEDADES || V.demo || (V.tab !== 'carrera' && V.tab !== 'calendario')) return '';
+  const otraVez = E.invitacion === 'vista' && !V.invitaVista && (E.invitada || E.primera) && diasDesde(E.invitada || E.primera) >= 7 && conDatos();
+  if (E.invitacion === '' && V.invitarListo) { E.invitacion = 'vista'; E.invitada = hoy(); V.invitaVista = true; guardar(true); medir('nov_invitacion_vista', { vez: 1 }); }
+  else if (otraVez) { E.invitacion = 'vista2'; V.invitaVista = true; guardar(true); medir('nov_invitacion_vista', { vez: 2 }); }
+  else if (!((E.invitacion === 'vista' || E.invitacion === 'vista2') && V.invitaVista)) return '';
   return `<section class="gl-invita" role="region" aria-labelledby="inv-t"><div class="gl-crece"><b id="inv-t">¿Te aviso lo que cambia?</b>
     <span>Si querés, te aviso los lunes de las mesas y fechas de tus materias. Es gratis y te das de baja cuando quieras.</span></div>
     <div class="gl-invita-b"><button class="gl-btn" type="button" data-clic="invitacionAbrir">Avisame los lunes</button><button class="gl-btn gl-btn--sec" type="button" data-clic="invitacionCerrar">No, gracias</button></div></section>`;

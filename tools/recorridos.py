@@ -717,6 +717,25 @@ def r17_cursar_juntos(ses, fallas):
         ctx.close()
 
 
+def r18_invitacion_tras_listo(ses, fallas):
+    """Paso 36: quien hace su primera carga rápida y toca «Listo» ve enseguida la invitación a las novedades; «No, gracias» la apaga."""
+    ctx, page = abrir_carrera(ses, fallas, VACIO)
+    try:
+        page.get_by_role("button", name="Marcar las materias que ya aprobé").click()
+        page.locator(f'[data-f="ra-{MATERIA}"]').check()
+        page.locator("#dlg[open] [data-clic='cerrarListo']").click()
+        page.locator(".gl-invita").wait_for(state="visible", timeout=10000)
+        if (guardado(page) or {}).get("invitacion") != "vista":
+            fallas.append("la invitación se vio pero no quedó anotada como vista")
+        page.locator(".gl-invita [data-clic='invitacionCerrar']").click()
+        page.locator(".gl-invita").wait_for(state="detached", timeout=10000)
+        if (guardado(page) or {}).get("invitacion") != "cerrada":
+            fallas.append("«No, gracias» no apagó la invitación")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -736,6 +755,7 @@ RECORRIDOS = [
     ("15 · dominio público", r11_dominio),
     ("16 · métrica castellana", r11_metrica),
     ("17 · cursar juntos (horario compartido)", r17_cursar_juntos),
+    ("18 · invitación a las novedades tras la primera carga", r18_invitacion_tras_listo),
 ]
 
 
