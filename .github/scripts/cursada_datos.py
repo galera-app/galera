@@ -144,11 +144,23 @@ def leer_oferta(T, plan):
         else:
             titulo.append(t)
 
-    nombres = {}
+    nombres, codigos = {}, {}
     for m_ in plan["materias"]:
         for o in [m_] + m_.get("opciones", []):
             if o.get("codigo"):
                 nombres[norm(o["nombre"])] = o["id"]
+                codigos[str(o["codigo"])] = (o["id"], o["nombre"])
+
+    def por_titulo(tit):
+        """Materia de Edición por su nombre o, desde el turno de diciembre de 2026, por el código con que la planilla abre el título
+        («0909 ADMINISTRACIÓN DE LA EMPRESA EDITORIAL»)."""
+        mid = nombres.get(norm(tit), "")
+        if mid:
+            return (mid, oracion(tit), "")
+        c = re.match(r"\s*(\d{4})\b", tit)
+        if c and c.group(1) in codigos:
+            return (codigos[c.group(1)][0], codigos[c.group(1)][1], "")
+        return ("", oracion(tit), "")
     comisiones, extras, avisos = [], [], []
     for b in bloques:
         tit = re.sub(r"\s+", " ", b["titulo"]).strip()
@@ -296,11 +308,23 @@ def leer_mesas(T, plan, carrera="edicion"):
     cab = " ".join(t[3] for t in T[:10])
     anio = (re.search(r"ACAD[EÉ]MICO:?\s*(\d{4})", cab, re.I) or re.search(r"(20\d\d)", cab)).group(1)
     turno = re.search(r"TURNO:?\s*([A-ZÁÉÍÓÚ]+)", cab, re.I).group(1).capitalize()
-    nombres = {}
+    nombres, codigos = {}, {}
     for m_ in plan["materias"]:
         for o in [m_] + m_.get("opciones", []):
             if o.get("codigo"):
                 nombres[norm(o["nombre"])] = o["id"]
+                codigos[str(o["codigo"])] = (o["id"], o["nombre"])
+
+    def por_titulo(tit):
+        """Materia de Edición por su nombre o, desde el turno de diciembre de 2026, por el código con que la planilla abre el título
+        («0909 ADMINISTRACIÓN DE LA EMPRESA EDITORIAL»)."""
+        mid = nombres.get(norm(tit), "")
+        if mid:
+            return (mid, oracion(tit), "")
+        c = re.match(r"\s*(\d{4})\b", tit)
+        if c and c.group(1) in codigos:
+            return (codigos[c.group(1)][0], codigos[c.group(1)][1], "")
+        return ("", oracion(tit), "")
     otra = OTRAS_MESAS.get(carrera)
     mesas, titulo, actual, en_titulo = [], [], None, False
     pendientes = []
@@ -314,9 +338,9 @@ def leer_mesas(T, plan, carrera="edicion"):
                     cuales = [r for r in (_materia_de_otra(l, otra[1]) for l in _lineas(titulo)) if r]
                 else:
                     tit = " ".join(t_[3] for t_ in titulo)
-                    cuales = [(nombres.get(norm(tit), ""), oracion(tit), "")]
+                    cuales = [por_titulo(tit)]
                     if not cuales[0][0]:
-                        por_linea = [(nombres.get(norm(l), ""), oracion(l), "") for l in _lineas(titulo)]
+                        por_linea = [por_titulo(l) for l in _lineas(titulo)]
                         if any(c[0] for c in por_linea):
                             cuales = por_linea
                 actual = {"cuales": cuales, "items": []}
