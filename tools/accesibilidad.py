@@ -118,6 +118,29 @@ def revisar(page, pantalla, base=None):
     return fallas
 
 
+PLANTA_JS = r"""() => {
+  const caja = document.createElement('div'); caja.id = 'a11y-prueba';
+  const gris = document.createElement('p'); gris.textContent = 'Texto gris claro'; gris.style.color = '#aaaaaa'; gris.style.background = '#ffffff';
+  const boton = document.createElement('button'); boton.className = 'a11y-vacio';
+  const campo = document.createElement('input'); campo.className = 'a11y-campo';
+  const img = document.createElement('img'); img.className = 'a11y-img'; img.width = 10; img.height = 10;
+  const d1 = document.createElement('span'); d1.id = 'a11y-doble'; d1.textContent = 'uno';
+  const d2 = document.createElement('span'); d2.id = 'a11y-doble'; d2.textContent = 'dos';
+  [gris, boton, campo, img, d1, d2].forEach(e => caja.appendChild(e));
+  document.body.appendChild(caja);
+}"""
+
+
+def control_del_control(page):
+    """Planta un problema de cada regla en la página abierta y controla que ACCESIBILIDAD_JS los encuentre: si el control no ve
+    nada, que sea porque no hay nada. Devuelve las fallas (lista de textos)."""
+    page.evaluate(PLANTA_JS)
+    hay = set(claves(page.evaluate(ACCESIBILIDAD_JS)))
+    page.evaluate("() => document.getElementById('a11y-prueba').remove()")
+    esperadas = ["contraste · p", "nombre · button.a11y-vacio", "etiqueta · input.a11y-campo", "alt · img.a11y-img", "id · #a11y-doble"]
+    return [f"el control de accesibilidad no detectó «{e}» (plantado a propósito)" for e in esperadas if e not in hay]
+
+
 def autoprueba():
     P = lambda r, e, d="": {"regla": r, "el": e, "detalle": d}
     base = {"pantallas": {"carrera": ["contraste · span.tenue"], "nueva": None}}

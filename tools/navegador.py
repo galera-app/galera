@@ -201,6 +201,8 @@ def probar_pantalla(browser, nombre, ruta, estado, origen, hay_buscador):
         esperar_h1(page, fallas)
         csp(page, fallas)
         fallas += accesibilidad.revisar(page, nombre)   # contraste, nombres, etiquetas, alt, lang e id (tools/accesibilidad.py)
+        if nombre == "inicio":
+            fallas += accesibilidad.control_del_control(page)   # que el control encuentre lo que se planta a propósito
         if estado is not None:
             fallas += comparar_estado(page, estado, None)
     except Exception as e:  # tiempo agotado, navegación rota…
