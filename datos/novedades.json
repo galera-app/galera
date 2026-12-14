@@ -2,6 +2,16 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 222,
+   "fecha": "2026-12-14",
+   "tipo": "herramientas",
+   "perfil": "estudiante",
+   "materias": [],
+   "titulo": "Cargá tus materias desde el SIU Guaraní",
+   "texto": "En vez de marcar materia por materia, podés copiar tu historia académica del SIU Guaraní y pegarla en Mi carrera: Galera reconoce las aprobadas, con nota y fecha, y las regulares. Lo que pegás no sale de tu navegador y lo que ya tenías no se toca. (Borrador: Fidel lo pasa a su voz.)",
+   "url": "https://galera.com.ar/carrera/"
+  },
+  {
    "v": 221,
    "fecha": "2026-12-14",
    "tipo": "herramientas",

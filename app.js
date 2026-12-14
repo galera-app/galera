@@ -118,6 +118,10 @@ window.ACC = window.ACC || {};
     cerrarIr: (id) => { cerrar(); ir(id); },
     cerrarIrRes: (x) => { cerrar(); irResumenes(x); },
     cerrarListo: () => { cerrar(); listoRapido(); },
+    // Historia académica del SIU Guaraní (mejora 4): siu.js y siu-ui.js se bajan recién acá.
+    siuAbrir: () => V.demo ? aviso('Estás viendo el ejemplo: salí del ejemplo para cargar lo tuyo') : cargarGrupo('siu').then(() => siuDialogo(), () => aviso('No se pudo abrir: revisá la conexión')),
+    siuLeer: () => siuLeer(),
+    siuAplicar: () => siuAplicar(),
     cerrarPerfil: () => { cerrar(); elegirPerfil(); },
     elegirDescargaR: (x) => { elegirDescarga(x); render(); },
     exportarCerrar: () => { exportarCursada(); cerrar(); },
@@ -1049,6 +1053,7 @@ function vPortada() {
   return `<div class="tarjeta portada"><img class="folio-img portada-folio" src="/img/folio-hola.svg" alt="" width="56" height="63"><h2>Armá tu cursada sin superposiciones y llevá tu promedio al día.</h2>
     <p class="chico tenue">Gratis y sin cuenta: lo que cargás queda solo en este navegador. <button class="enlace" data-clic="abrirDatos">Cómo funciona</button></p>
     <p><button class="btn" data-clic="marcarRapido">Marcar las materias que ya aprobé</button></p>
+    <p class="chico">¿Ya tenés materias en el SIU Guaraní? <button class="enlace" data-clic="siuAbrir">Pegá tu historia académica</button> y las marco por vos.</p>
     <p class="chico">¿Querés ver cómo queda antes de cargar nada? <button class="enlace" data-clic="verEjemplo">Miralo con un ejemplo</button>.</p>
     <p class="chico">¿Recién empezás la carrera? <a href="/ingresantes/">Mirá la guía del ingresante</a>: qué anotarte en el primer cuatrimestre.</p>
     ${proximo()}</div>`;
@@ -1109,7 +1114,7 @@ function marcarRapido() {
     return `<div class="rapida"><span class="crece">${esc(nombreDe(m))}</span>
       <label class="chico"><input type="checkbox" data-f="ra-${esc(m.id)}" ${e.estado === 'aprobada' ? 'checked' : ''} data-cambio="marcaRapida" data-cambio-a="[${arg(m.id)},&quot;aprobada&quot;,{&quot;c&quot;:1}]"> Aprobada</label>
       <label class="chico"><input type="checkbox" data-f="rc-${esc(m.id)}" ${e.estado === 'cursando' ? 'checked' : ''} data-cambio="marcaRapida" data-cambio-a="[${arg(m.id)},&quot;cursando&quot;,{&quot;c&quot;:1}]"> La curso</label></div>`; };
-  abrir(cab('¿Qué materias ya aprobaste?') + `<p class="u-mt0 chico tenue">Tildá las que aprobaste y las que estás cursando. Las notas y las fechas se cargan después, tocando cada materia.</p>
+  abrir(cab('¿Qué materias ya aprobaste?') + `<p class="u-mt0 chico tenue">Tildá las que aprobaste y las que estás cursando. Las notas y las fechas se cargan después, tocando cada materia. <button class="enlace" data-clic="siuAbrir">O pegá tu historia del SIU Guaraní</button>.</p>
     ${D.plan.grupos.map(g => `<div class="c">${esc(g.nombre)}</div>` + D.plan.materias.filter(m => m.grupo === g.id).map(fila).join('')).join('')}
     <div class="botones"><button class="btn" data-clic="cerrarListo">Listo</button></div>`, 'rapido');
 }

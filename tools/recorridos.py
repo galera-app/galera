@@ -764,6 +764,32 @@ def r19_verano_iphone(ses, fallas):
         ctx.close()
 
 
+HISTORIA_SIU = "\n".join([
+    "Historia académica", "Actividad\tFecha\tTipo\tNota\tResultado",
+    "Corrección de Estilo (0911)\t05/12/2025\tExamen\t8 (Ocho)\tAprobado",
+    "Edición Editorial (0914)\t30/11/2025\tRegularidad\t\tAprobado",
+])
+
+
+def r20_historia_siu(ses, fallas):
+    """Mejora 4: desde la portada de Mi carrera, pegar la historia académica del SIU Guaraní, leerla y cargarla."""
+    ctx, page = abrir_carrera(ses, fallas, VACIO)
+    try:
+        page.locator("[data-clic='siuAbrir']").first.click()
+        page.locator("#dlg[open] #siu-t").fill(HISTORIA_SIU)
+        page.locator("#dlg[open] [data-clic='siuLeer']").click()
+        page.locator("#dlg[open] [data-clic='siuAplicar']").click()
+        page.wait_for_function("() => ((JSON.parse(localStorage.getItem('cursada.v1')) || {}).materias || {})['0911']", timeout=10000)
+        m = (guardado(page) or {}).get("materias") or {}
+        if (m.get("0911") or {}).get("estado") != "aprobada" or str((m.get("0911") or {}).get("nota")) != "8":
+            fallas.append(f"Corrección de Estilo no quedó aprobada con 8: {m.get('0911')}")
+        if (m.get("0914") or {}).get("estado") != "regular":
+            fallas.append(f"Edición Editorial no quedó regular: {m.get('0914')}")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -785,6 +811,7 @@ RECORRIDOS = [
     ("17 · cursar juntos (horario compartido)", r17_cursar_juntos),
     ("18 · invitación a las novedades tras la primera carga", r18_invitacion_tras_listo),
     ("19 · datos del verano en el iPhone", r19_verano_iphone),
+    ("20 · historia académica del SIU Guaraní", r20_historia_siu),
 ]
 
 

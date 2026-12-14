@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v222 · 2026-12-14
+- Historia académica del SIU Guaraní: en la portada de Mi carrera y en la carga rápida, «Pegá tu historia académica» abre un diálogo donde se pega lo copiado del Guaraní; se ve la lista de lo reconocido (aprobadas con nota y fecha, regulares; los aplazos se cuentan pero no se cargan) y «Cargar estas materias» la aplica sin pisar lo aprobado ni la nota o la fecha ya cargadas. Lector sin DOM en `siu.js` (por código de 4 cifras o por nombre, también las opciones del plan; tolera renglones partidos), interfaz en `siu-ui.js`, grupo `siu` de `CARGA` (se baja recién al abrirlo). Sin probar todavía con una historia real de Filo: el formato sale del Guaraní 3. Pruebas de unidad (100 % de líneas), recorrido 20, pieza Mi carrera en el mapa. Eventos `siu_leido` y `siu_cargado`. Novedad v222 en borrador (voz de Fidel).
+
 ## v221 · 2026-12-14
 - Datos del verano: del 1/12 al 15/3, si hay datos y ninguna copia desde el 1/12, el riel de Mi carrera muestra «Antes del verano, guardá una copia» (`tarjetaVerano`, en lugar del recordatorio de copia de siempre). En iPhone y iPad con Safari sin Galera en el inicio (`iosSinInstalar` en `compartir.js`) suma que Safari borra lo que guarda un sitio tras 7 días de uso sin abrirlo (WebKit, «Full Third-Party Cookie Blocking and More», 24/3/2020; las apps de la pantalla de inicio llevan su propia cuenta) y el botón «Cómo agregarla al inicio». `instalarApp` en iOS abre los pasos (Compartir → Agregar a inicio) con el aviso de guardar una copia antes; «Instalar en el celular» aparece en el menú Más también en iOS. Recorrido 19 (fecha fija 20/12, iPhone); `instalarApp` sale de la lista de acciones sin recorrido. Novedad v221 en borrador (voz de Fidel).
 
