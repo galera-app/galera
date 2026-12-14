@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v219 · 2026-12-14
+- Cursar juntos: el link de horario compartido (`#horario=OFERTA~id~id`) ya no es solo de lectura. El diálogo cruza esa semana con la tuya (en qué clases coinciden, cuántas comisiones te faltan) y «Sumar lo que me falta» agrega a tu horario las comisiones de materias donde no elegiste ninguna; donde ya tenías otra comisión, la deja y lo avisa. Acción `sumarSemanaCompartida` en `compartir.js`, eventos `horario_compartido_visto` y `horario_sumado`, estilo `.hor-cruce`. Recorrido 17. Novedad v219 en borrador (voz de Fidel).
+
 ## v218 · 2026-12-10
 - Simulador nuevo, «Métrica castellana» (`/simuladores/metrica.html`, tema «Literatura», materia Teoría y Análisis Literario): mide cada verso con las sílabas de `silabas.js`, sinalefa (también con h muda) y ley del acento final; si no da la medida prueba dialefa, sinéresis, diéresis y sinalefa con la y, y dice cuál usó; nombre del verso, acentos rítmicos y tipo de endecasílabo, hemistiquios del alejandrino y de los compuestos; rima consonante y asonante, esquema y estrofa (soneto, lira, décima, octava real, romance, silva, seguidilla y más). Once ejemplos de dominio público con la edición citada. Motor sin DOM en `metrica.js`, interfaz en `metrica-ui.js` con su grupo `met` de `CARGA`; reusa los estilos `.escl-*`. Pruebas de unidad con versos de medida conocida (99,1 % de líneas), humo, recorrido 16 y pieza en el mapa. Fuentes: Navarro Tomás y Quilis, *Métrica española*. Novedad v218 en borrador (voz de Fidel).
 

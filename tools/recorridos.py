@@ -670,6 +670,53 @@ def r11_metrica(ses, fallas):
         ctx.close()
 
 
+def oferta_de_prueba(dist):
+    """La última oferta de Edición del sitio armado y una materia con teórico y al menos dos prácticos (los datos se actualizan solos)."""
+    idx = json.loads((Path(dist) / "datos" / "indice.json").read_text(encoding="utf-8"))
+    meta = [o for o in idx.get("ofertas", []) if o.get("carrera") == "edicion"][-1]
+    of = json.loads((Path(dist) / "datos" / meta["archivo"]).read_text(encoding="utf-8"))
+    por = {}
+    for c in of["comisiones"]:
+        por.setdefault((c["materia"], c["tipo"]), []).append(c)
+    for (m, t), cs in por.items():
+        teo = [c for c in cs if c["tipo"] == "Teórico"] if t == "Teórico" else []
+        pra = [c for (m2, t2), x in por.items() if m2 == m and t2 != "Teórico" for c in x]
+        if teo and len(pra) >= 2 and all(c["tipo"] == pra[0]["tipo"] for c in pra[:2]):
+            return of["id"], m, teo[0], pra[0], pra[1]
+    return None
+
+
+def r17_cursar_juntos(ses, fallas):
+    """Cursar juntos: llega un horario compartido (teórico + práctico) a quien ya eligió otro práctico de esa materia. Ve el cruce,
+    suma lo que le falta y su práctico queda como estaba."""
+    datos = oferta_de_prueba(ses.dist)
+    if not datos:
+        return fallas.append("no hay en la oferta una materia con teórico y dos prácticos para probar")
+    of, mat, teo, pra, otro = datos
+    siembra = {"v": 1, "perfil": "estudiante", "materias": {}, "horarios": {of: {"materias": [mat], "elegidas": {f"{mat}|{otro['tipo']}": otro["id"]},
+                                                                                  "propias": [], "bloqueos": [], "sinSabado": False, "listo": True}}}
+    ctx = ses.contexto(siembra)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/horarios/#horario=" + "~".join([of, teo["id"], pra["id"]]))
+        page.locator("#dlg[open] .hor-cruce").wait_for(timeout=10000)
+        if "Todavía no coinciden" not in page.locator("#dlg[open] .hor-cruce").inner_text():
+            fallas.append("con otro práctico elegido, el cruce no dice que todavía no coinciden")
+        page.locator("#dlg[open] [data-clic='sumarSemanaCompartida']").click()
+        page.wait_for_function("([of, k]) => { const h = ((JSON.parse(localStorage.getItem('cursada.v1')) || {}).horarios || {})[of] || {}; return !!(h.elegidas || {})[k]; }",
+                               arg=[of, f"{mat}|Teórico"], timeout=10000)
+        h = (guardado(page).get("horarios") or {}).get(of) or {}
+        el = h.get("elegidas") or {}
+        if el.get(f"{mat}|Teórico") != teo["id"]:
+            fallas.append(f"no se sumó el teórico compartido: {el}")
+        if el.get(f"{mat}|{otro['tipo']}") != otro["id"]:
+            fallas.append(f"se pisó el práctico que la persona ya tenía elegido: {el}")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -688,6 +735,7 @@ RECORRIDOS = [
     ("14 · revisión ortotipográfica", r11_ortotipo),
     ("15 · dominio público", r11_dominio),
     ("16 · métrica castellana", r11_metrica),
+    ("17 · cursar juntos (horario compartido)", r17_cursar_juntos),
 ]
 
 
