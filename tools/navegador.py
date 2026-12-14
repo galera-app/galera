@@ -1,5 +1,6 @@
 """Pruebas en navegador real (Playwright): abre 8 pantallas con tamaño de iPhone (390 x 844, táctil) y falla si hay
-errores de consola, excepciones de página, violaciones de CSP, pedidos al mismo origen con 404 o una pantalla sin su <h1>.
+errores de consola, excepciones de página, violaciones de CSP, pedidos al mismo origen con 404, una pantalla sin su <h1>
+o un problema de accesibilidad nuevo (contraste, nombres, etiquetas, alt, lang e id: ver tools/accesibilidad.py).
 
 Corre contra el sitio ARMADO (dist/), no contra el fuente:
     python tools/armar.py --salida dist
@@ -20,6 +21,9 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import accesibilidad  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 ESTADOS = Path(__file__).resolve().parent / "estados"
@@ -196,6 +200,7 @@ def probar_pantalla(browser, nombre, ruta, estado, origen, hay_buscador):
         page.goto(origen + ruta, wait_until="networkidle", timeout=30000)
         esperar_h1(page, fallas)
         csp(page, fallas)
+        fallas += accesibilidad.revisar(page, nombre)   # contraste, nombres, etiquetas, alt, lang e id (tools/accesibilidad.py)
         if estado is not None:
             fallas += comparar_estado(page, estado, None)
     except Exception as e:  # tiempo agotado, navegación rota…

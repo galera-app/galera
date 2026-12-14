@@ -1,0 +1,13 @@
+{
+ "_nota": "Problemas de accesibilidad que ya había al sumar el control (tools/accesibilidad.py), por pantalla de tools/navegador.py. Solo se achica: arreglar uno y sacarlo. null = sin base todavía (se imprime y no frena).",
+ "pantallas": {
+  "inicio": null,
+  "mi carrera con datos": null,
+  "horarios": null,
+  "calendario": null,
+  "apunte de /r/": null,
+  "simulador de escandallo": null,
+  "directorio": null,
+  "buscar": null
+ }
+}
