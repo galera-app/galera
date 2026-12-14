@@ -1,0 +1,13 @@
+{
+ "_nota": "Problemas de accesibilidad que ya había al sumar el control (tools/accesibilidad.py), por pantalla de tools/navegador.py. Solo se achica: arreglar uno y sacarlo. null = sin base todavía (se imprime y no frena). Al sumarlo (14/12/2026), ninguna de las 8 pantallas tenía problemas en Chromium ni en WebKit.",
+ "pantallas": {
+  "inicio": [],
+  "mi carrera con datos": [],
+  "horarios": [],
+  "calendario": [],
+  "apunte de /r/": [],
+  "simulador de escandallo": [],
+  "directorio": [],
+  "buscar": []
+ }
+}

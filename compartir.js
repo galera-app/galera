@@ -426,15 +426,55 @@ function linkSemana() {
     ${m ? `<div class="qr-caja">${Traspaso.qrSvg(m, 'Código QR con tu horario')}</div>` : ''}
     <div class="botones"><button class="btn" data-clic="copiarHorLink">Copiar el link</button>${navigator.share ? '<button class="btn sec" data-clic="compartirHorLink">Compartir</button>' : ''}<button class="btn lin" data-clic="cerrar">Cerrar</button></div>`, 'hor-link');
 }
+// Cursar juntos (v219): quien recibe el link ve en qué coincide con su semana y puede sumar esas comisiones a la suya con un toque.
+// Nunca pisa lo que la persona ya eligió: si para esa materia y tipo ya tenía otra comisión, la deja y lo dice.
+let HOR_COMP = null;
+const nPlural = (k, s, p) => k + ' ' + (k === 1 ? s : p);
+const comisionesMias = oferta_ => { const h = (E.horarios || {})[oferta_]; if (!h) return {};
+  const out = {}; Object.keys(h.elegidas || {}).filter(k => (h.materias || []).indexOf(k.split('|')[0]) >= 0).forEach(k => { out[k] = h.elegidas[k]; }); return out; };
+// Qué pasa con cada comisión compartida respecto de lo mío: igual (cursamos juntos), otra (yo tengo otra comisión de eso) o nueva.
+function cruceSemanas(sel, mias) {
+  const ids = Object.keys(mias).map(k => mias[k]);
+  return sel.map(c => { const k = c.materia + '|' + c.tipo; return { c, clave: k, como: ids.indexOf(c.id) >= 0 ? 'igual' : mias[k] ? 'otra' : 'nueva' }; });
+}
+function textoCruce(cruce) {
+  const igual = cruce.filter(x => x.como === 'igual'), nuevas = cruce.filter(x => x.como === 'nueva');
+  if (!Object.keys(comisionesMias(HOR_COMP.oferta)).length) return '';
+  const nom = x => esc(nombreMateria(x.c.materia)) + ' (' + esc(x.c.tipo.toLowerCase()) + (x.c.nombre ? ' ' + esc(x.c.nombre) : '') + ')';
+  return `<div class="hor-cruce chico"><p class="u-margin-top-0"><b>${igual.length ? 'Cursan juntos ' + nPlural(igual.length, 'clase', 'clases') : 'Todavía no coinciden en ninguna clase'}.</b>${igual.length ? ' ' + igual.map(nom).join(', ') + '.' : ''}</p>
+    ${nuevas.length ? `<p>Si sumás lo que te falta, se agregan ${nPlural(nuevas.length, 'comisión', 'comisiones')} a tu semana.</p>` : ''}</div>`;
+}
 async function abrirSemanaCompartida(oferta_, ids) {
   const of = (D.ofertas || []).find(o => o.id === oferta_);
   const sel = of ? ids.map(id => of.comisiones.find(c => c.id === id)).filter(Boolean) : [];
   if (!sel.length) return abrir(cab('Horario compartido') + `<p>Este horario es de un cuatrimestre que no está cargado o el link quedó incompleto.</p><div class="botones"><button class="btn" data-clic="cerrar">Cerrar</button></div>`, 'hor-comp');
+  HOR_COMP = { oferta: oferta_, ids: sel.map(c => c.id) };
+  const cruce = cruceSemanas(sel, comisionesMias(oferta_)), faltan = cruce.filter(x => x.como === 'nueva').length;
   // Si el grabado o los pigmentos no llegan, queda la lista sola.
   const cv = await cvSemana(sel, of.nombre)(CV_TEMA.claro, 'cuadrada').catch(() => null);
-  abrir(cab('Horario compartido') + `<p class="chico tenue u-margin-top-0">Alguien te pasó su semana. Solo se puede mirar: no cambia nada de lo tuyo.</p>
+  medir('horario_compartido_visto', { item_id: oferta_, coinciden: cruce.filter(x => x.como === 'igual').length });
+  abrir(cab('Horario compartido') + `<p class="chico tenue u-margin-top-0">Alguien te pasó su semana. Si querés cursar con esa persona, sumá sus comisiones a tu horario: lo que ya elegiste no se toca.</p>
+    ${textoCruce(cruce)}
     ${cv ? `<img class="img-comp" src="${cv.toDataURL('image/png')}" alt="Grilla semanal del horario compartido" width="1080" height="1080">` : ''}${listaSemana(sel)}
-    <div class="botones"><button class="btn" data-clic="cerrarIr" data-clic-a="[&quot;horarios&quot;]">Armar el mío</button><button class="btn lin" data-clic="cerrar">Cerrar</button></div>`, 'hor-comp');
+    <div class="botones">${faltan ? `<button class="btn" data-clic="sumarSemanaCompartida">${cruce.some(x => x.como !== 'nueva') ? 'Sumar lo que me falta' : 'Sumar a mi horario'}</button><button class="btn sec" data-clic="cerrarIr" data-clic-a="[&quot;horarios&quot;]">Armar el mío</button>` : `<button class="btn" data-clic="cerrarIr" data-clic-a="[&quot;horarios&quot;]">Ver mi horario</button>`}<button class="btn lin" data-clic="cerrar">Cerrar</button></div>`, 'hor-comp');
+}
+// Suma a mi horario las comisiones compartidas de materias y tipos que todavía no tengo elegidos; lo que ya elegí queda como está.
+function sumarSemanaCompartida() {
+  if (!HOR_COMP) return;
+  if (V.demo) return aviso('Estás viendo el ejemplo: salí del ejemplo para armar tu horario');
+  const of = (D.ofertas || []).find(o => o.id === HOR_COMP.oferta);
+  if (!of) return aviso('Ese cuatrimestre ya no está cargado');
+  V.oferta = HOR_COMP.oferta; V.sugeridas = null;
+  const h = hor(), sel = HOR_COMP.ids.map(id => of.comisiones.find(c => c.id === id)).filter(Boolean);
+  const cruce = cruceSemanas(sel, comisionesMias(HOR_COMP.oferta));
+  let suma = 0;
+  cruce.filter(x => x.como === 'nueva').forEach(x => { if (h.materias.indexOf(x.c.materia) < 0) h.materias.push(x.c.materia); h.elegidas[x.clave] = x.c.id; suma++; });
+  const otras = cruce.filter(x => x.como === 'otra').length;
+  guardar();
+  medir('horario_sumado', { item_id: HOR_COMP.oferta, comisiones: suma });
+  HOR_COMP = null;
+  cerrar(); ir('horarios');
+  aviso(suma ? `Sumé ${nPlural(suma, 'comisión', 'comisiones')} a tu horario${otras ? '. ' + (otras === 1 ? 'En una materia' : 'En ' + otras + ' materias') + ' ya tenías otra comisión y la dejé' : ''}` : 'Ya tenías todo eso en tu horario');
 }
 
 // ---------- pasarle el plan a un amigo ----------
@@ -876,11 +916,25 @@ const invitarLuego = (motivo, ms) => setTimeout(() => invitarCompartir(motivo), 
 let INSTALAR = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALAR = e; });
 window.addEventListener('appinstalled', () => { INSTALAR = null; medir('instalada', {}); setTimeout(() => invitarCompartir('instalada', true), 1500); });
+// iPhone y iPad con Safari, sin agregar Galera al inicio: el único caso en que el navegador borra los datos solo. WebKit borra lo que
+// guarda un sitio tras 7 días de uso de Safari sin abrirlo; las apps de la pantalla de inicio llevan su propia cuenta (webkit.org, 24/3/2020).
+// En iOS no hay beforeinstallprompt: se explica cómo agregarla a mano.
+const esIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const enInicio = () => navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+const iosSinInstalar = () => esIOS() && !enInicio();
 function instalarApp() {
-  if (!INSTALAR) return aviso('Desde el menú del navegador podés usar «Agregar a la pantalla de inicio»');
-  const p = INSTALAR; INSTALAR = null; p.prompt(); cerrar();
+  if (INSTALAR) { const p = INSTALAR; INSTALAR = null; p.prompt(); cerrar(); return; }
+  if (!iosSinInstalar()) return aviso('Desde el menú del navegador podés usar «Agregar a la pantalla de inicio»');
+  medir('instalar_ios', {});
+  abrir(cab('Agregar Galera a la pantalla de inicio') + `<ol class="u-mt0">
+      <li>Tocá el botón Compartir de Safari (el cuadrado con una flecha hacia arriba).</li>
+      <li>Elegí «Agregar a inicio». Si no lo ves, deslizá la lista hacia arriba.</li>
+      <li>Tocá «Agregar».</li></ol>
+    <p class="chico">Desde el ícono se abre como una app y Safari ya no borra lo que cargaste aunque pases semanas sin entrar.</p>
+    <p class="chico tenue">Antes de cambiar, guardá una copia: si al abrirla desde el ícono no ves tus materias, la cargás desde «Tus datos».</p>
+    <div class="botones"><button class="btn" data-clic="exportar">Guardar una copia</button><button class="btn lin" data-clic="cerrar">Cerrar</button></div>`, 'instalar');
 }
-const puedeInstalar = () => !!INSTALAR;
+const puedeInstalar = () => !!INSTALAR || iosSinInstalar();
 if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));
 
 // ---------- logros compartibles ----------
@@ -1195,6 +1249,7 @@ Object.assign(ACC, {
   cerrarArcTeo: (a, b, c) => { cerrar(); arcEmpezarTeo(a, b, c); },
   copiarQrActual: () => copiarLink(QR_ACTUAL.url),
   copiarHorLink: () => copiarLink(HOR_LINK),
+  sumarSemanaCompartida: () => sumarSemanaCompartida(),
   compartirHorLink: () => navigator.share({ title: 'Mi horario en Galera', url: HOR_LINK }).catch(() => { }),
   copiarAmigoUrl: () => copiarLink(AMIGO_URL),
   compartirAmigoUrl: () => navigator.share({ title: 'Mi plan en Galera', url: AMIGO_URL }).catch(() => { }),

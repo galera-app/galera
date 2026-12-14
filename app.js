@@ -118,6 +118,11 @@ window.ACC = window.ACC || {};
     cerrarIr: (id) => { cerrar(); ir(id); },
     cerrarIrRes: (x) => { cerrar(); irResumenes(x); },
     cerrarListo: () => { cerrar(); listoRapido(); },
+    // Historia académica del SIU Guaraní (mejora 4): siu.js y siu-ui.js se bajan recién acá.
+    siuAbrir: () => V.demo ? aviso('Estás viendo el ejemplo: salí del ejemplo para cargar lo tuyo') : cargarGrupo('siu').then(() => siuDialogo(), () => aviso('No se pudo abrir: revisá la conexión')),
+    siuLeer: () => siuLeer(),
+    siuAplicar: () => siuAplicar(),
+    puertaClic: (...a) => puertaClic(...a),
     cerrarPerfil: () => { cerrar(); elegirPerfil(); },
     elegirDescargaR: (x) => { elegirDescarga(x); render(); },
     exportarCerrar: () => { exportarCursada(); cerrar(); },
@@ -173,7 +178,7 @@ const juegoVacio = () => ({ on: true, rondas: {}, hitos: [], retos: {}, aprob: [
 // Tarjetas por ayudar a Galera (v174): fechas y, del aporte mensual, nivel y figura (MECENAS).
 const extrasVacio = () => ({ mail: '', cafe: '', resumen: '', respuesta: '', mecenas: null });
 function estadoVacio() { return { v: 1, carrera: 'edicion', perfil: '', vioAyuda: false, materias: {}, horarios: {}, escandallo: null, comparador: null, papel: null, paginacion: null, cronograma: null, leidos: {}, lecturas: {}, descarga: '',
-  copia: '', modif: '', primera: '', visto: '', invitacion: '', practica: {}, rendir: [], extras: extrasVacio(), juego: juegoVacio(), arcade: typeof Arcade === 'undefined' ? null : Arcade.sanear(null) }; }
+  copia: '', modif: '', primera: '', visto: '', invitacion: '', invitada: '', practica: {}, rendir: [], extras: extrasVacio(), juego: juegoVacio(), arcade: typeof Arcade === 'undefined' ? null : Arcade.sanear(null) }; }
 // Todo lo que entra (de localStorage o de un archivo importado) se reconstruye campo por campo:
 // solo tipos, formatos y largos esperados. Lo que no encaja se descarta.
 const RE_ID = /^(?!__proto__$|constructor$|prototype$)[\w.-]{1,60}$/, esFecha = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v); if (!m) return false; const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3]; }, RE_HORA = /^\d\d:\d\d$/;
@@ -298,9 +303,9 @@ function normalizar(e) {
     const hechas = {}; Object.keys(m).slice(0, 200).forEach(n => { if (/^\d{1,3}$/.test(n) && m[n] === true) hechas[n] = true; });
     if (Object.keys(hechas).length) out.lecturas[id] = hechas;
   });
-  ['copia', 'modif', 'primera', 'visto'].forEach(k => { if (esFecha(e[k] || '')) out[k] = e[k]; });
-  // Invitación a las novedades por mail (una sola por persona): vista, abierta, cerrada o ya pedida. Nunca sale del navegador.
-  out.invitacion = ['vista', 'clic', 'cerrada', 'pidio'].indexOf(e.invitacion) >= 0 ? e.invitacion : '';
+  ['copia', 'modif', 'primera', 'visto', 'invitada'].forEach(k => { if (esFecha(e[k] || '')) out[k] = e[k]; });
+  // Invitación a las novedades por mail: vista (y vista2, la segunda y última vez), abierta, cerrada o ya pedida. Nunca sale del navegador.
+  out.invitacion = ['vista', 'vista2', 'clic', 'cerrada', 'pidio'].indexOf(e.invitacion) >= 0 ? e.invitacion : '';
   // Práctica: por pregunta, cuántas veces salió bien y mal, y cuándo fue la última.
   const P = e.practica && typeof e.practica === 'object' ? e.practica : {};
   const veces = v => Number.isInteger(v) && v >= 0 ? Math.min(v, 999) : 0;
@@ -1049,6 +1054,7 @@ function vPortada() {
   return `<div class="tarjeta portada"><img class="folio-img portada-folio" src="/img/folio-hola.svg" alt="" width="56" height="63"><h2>Armá tu cursada sin superposiciones y llevá tu promedio al día.</h2>
     <p class="chico tenue">Gratis y sin cuenta: lo que cargás queda solo en este navegador. <button class="enlace" data-clic="abrirDatos">Cómo funciona</button></p>
     <p><button class="btn" data-clic="marcarRapido">Marcar las materias que ya aprobé</button></p>
+    <p class="chico">¿Ya tenés materias en el SIU Guaraní? <button class="enlace" data-clic="siuAbrir">Pegá tu historia académica</button> y las marco por vos.</p>
     <p class="chico">¿Querés ver cómo queda antes de cargar nada? <button class="enlace" data-clic="verEjemplo">Miralo con un ejemplo</button>.</p>
     <p class="chico">¿Recién empezás la carrera? <a href="/ingresantes/">Mirá la guía del ingresante</a>: qué anotarte en el primer cuatrimestre.</p>
     ${proximo()}</div>`;
@@ -1076,8 +1082,22 @@ function proximoRiel() {
     ${rep ? `<p class="gl-chico">Hoy toca repasar ${esc(rep.nombre)}: <button class="gl-enlace" type="button" data-clic="empezarPractica" data-clic-a="[${arg(rep.res)}]">practicar ${RONDA} preguntas</button></p>` : ''}`;
 }
 // La copia, recordada donde sirve: cuando ya hay algo que perder y nunca se bajó, o cuando cambió desde la última (y pasó un mes).
+// Verano (del 1/12 al 15/3): muchos cambian de celular o pasan semanas sin abrir Galera. Si no hay copia desde que empezó, se pide una;
+// en el iPhone con Safari, además, se explica que Safari puede borrar los datos y cómo evitarlo (ver iosSinInstalar en compartir.js).
+function inicioVerano(d) {
+  const m = d.getMonth() + 1, y = d.getFullYear();
+  return m === 12 ? y + '-12-01' : m <= 2 || (m === 3 && d.getDate() <= 15) ? (y - 1) + '-12-01' : '';
+}
+function tarjetaVerano() {
+  const ios = typeof iosSinInstalar === 'function' && iosSinInstalar();
+  return `<div class="gl-tarjeta gl-copia gl-verano"><p class="gl-chico"><b>Antes del verano, guardá una copia.</b> Si en marzo cambiás de celular o se borran los datos del navegador, con la copia recuperás todo en un minuto.${ios
+    ? ' En el iPhone, además, Safari borra lo que cargaste si pasás una semana usándolo sin abrir Galera. Si la agregás a la pantalla de inicio, eso no pasa.' : ''}</p>
+    <button class="gl-btn gl-btn--sec" type="button" data-clic="exportar">Guardar una copia</button>${ios ? '<button class="gl-enlace" type="button" data-clic="instalarApp">Cómo agregarla al inicio</button>' : ''}</div>`;
+}
 function recordatorioCopia() {
   if (V.demo) return '';
+  const verano = inicioVerano(new Date());
+  if (verano && conDatos() && (!E.copia || E.copia < verano)) return tarjetaVerano();
   const cargadas = Object.keys(E.materias).filter(id => E.materias[id].estado !== 'pendiente').length;
   if (cargadas < 3 || (E.copia && (E.modif <= E.copia || diasDesde(E.copia) < 30))) return '';
   return `<div class="gl-tarjeta gl-copia"><p class="gl-chico">${E.copia ? `Tu última copia es del ${fmt(E.copia)} y después cargaste cosas nuevas.` : `Ya cargaste ${cargadas} materias.`}
@@ -1095,7 +1115,7 @@ function marcarRapido() {
     return `<div class="rapida"><span class="crece">${esc(nombreDe(m))}</span>
       <label class="chico"><input type="checkbox" data-f="ra-${esc(m.id)}" ${e.estado === 'aprobada' ? 'checked' : ''} data-cambio="marcaRapida" data-cambio-a="[${arg(m.id)},&quot;aprobada&quot;,{&quot;c&quot;:1}]"> Aprobada</label>
       <label class="chico"><input type="checkbox" data-f="rc-${esc(m.id)}" ${e.estado === 'cursando' ? 'checked' : ''} data-cambio="marcaRapida" data-cambio-a="[${arg(m.id)},&quot;cursando&quot;,{&quot;c&quot;:1}]"> La curso</label></div>`; };
-  abrir(cab('¿Qué materias ya aprobaste?') + `<p class="u-mt0 chico tenue">Tildá las que aprobaste y las que estás cursando. Las notas y las fechas se cargan después, tocando cada materia.</p>
+  abrir(cab('¿Qué materias ya aprobaste?') + `<p class="u-mt0 chico tenue">Tildá las que aprobaste y las que estás cursando. Las notas y las fechas se cargan después, tocando cada materia. <button class="enlace" data-clic="siuAbrir">O pegá tu historia del SIU Guaraní</button>.</p>
     ${D.plan.grupos.map(g => `<div class="c">${esc(g.nombre)}</div>` + D.plan.materias.filter(m => m.grupo === g.id).map(fila).join('')).join('')}
     <div class="botones"><button class="btn" data-clic="cerrarListo">Listo</button></div>`, 'rapido');
 }
@@ -1104,7 +1124,10 @@ function marcaRapida(id, estado, si) {
   e.estado = si ? estado : e.estado === estado ? 'pendiente' : e.estado;
   guardar(); render(); marcarRapido();
 }
-function listoRapido() { if (conDatos()) { const p = progreso(); aviso('Listo: llevás el ' + Math.round(p.total[0] * 100 / p.total[1]) + ' % de la carrera'); window.scrollTo(0, 0); } }
+function listoRapido() {
+  // Recién terminada la primera carga es cuando la invitación tiene sentido (paso 36): se muestra ya, sin esperar a que cambie de pantalla.
+  if (V.invitar && !V.invitarListo && conDatos()) { V.invitarListo = true; render(); }
+  if (conDatos()) { const p = progreso(); aviso('Listo: llevás el ' + Math.round(p.total[0] * 100 / p.total[1]) + ' % de la carrera'); window.scrollTo(0, 0); } }
 // Ejemplo: una carrera a mitad de camino, para ver cómo queda antes de cargar nada. Mientras se mira, no se guarda nada.
 function ejemploCarrera() {
   const en = d => { const x = new Date(); x.setDate(x.getDate() + d); return iso(x); };
@@ -1896,7 +1919,7 @@ function vSimuladores() {
         <button class="gl-btn gl-btn--sec" type="button" data-clic="compSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]">Compartir</button>
         <button class="gl-btn gl-btn--sec" type="button" data-clic="qrSim" data-clic-a="[${arg(sim.id)},${arg(sim.t)},${arg(sim.id)}]" aria-label="Código QR de este simulador">QR</button></div>
       <p class="gl-baja">${esc(p.sigla ? p.sigla + ' · ' : '')}${esc(p.nombre)}. ${esc(sim.d)}</p>${SOLO_AR.has(sim.id) ? '<p class="gl-chico"><span class="gl-chip">Argentina</span> Normas, modelos y referencias de Argentina: en otro país pueden ser distintos.</p>' : ''}
-      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), metrica: () => vMetrica(), dominio: () => vDominio(), ortotipo: () => vOrtotipo(), corte: () => vCorte(), biblio: () => vBiblio(), isbn: () => vIsbn(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${como}</div>`;
+      <div class="gl-sim-uso">` + (esPro() ? '' : vRetos(sim.id)) + { escandallo: vEscandalloUno, comparador: vComparador, papel: vPapel, lomo: vLomo, paginacion: vPaginacion, cronograma: vCronograma, ecosistema: vEcosistema, formatos: vFormatos, proporcion: vProporcion, escansion: vEscansion, silabeo: () => vSilabeo(), metrica: () => vMetrica(), dominio: () => vDominio(), ortotipo: () => vOrtotipo(), corte: () => vCorte(), biblio: () => vBiblio(), isbn: () => vIsbn(), leyes: vLeyes, contratos: vContratos, tarifario: vTarifario }[sim.id]() + `</div>${typeof simPuerta === 'function' ? simPuerta(sim.id) : ''}${como}</div>`;
   }
   cargarSimInfo();
   const est = id => (E.materias[id] || {}).estado, marca = id => est(id) === 'cursando' ? '<span class="gl-chip">la cursás</span>' : est(id) === 'regular' ? '<span class="gl-chip gl-chip--aviso">te falta el final</span>' : '';
@@ -1910,7 +1933,8 @@ function vSimuladores() {
     <p class="gl-baja">Calculadoras y mapas para quienes hacen libros: papel e imposición, paginación, costos, cronogramas, contratos y los actores del libro. Gratis, sin cuenta, y lo que cargás queda en tu navegador.</p>
     <h2 class="gl-grupo-h">Planificar un libro<span>1</span></h2><ul class="gl-rejilla gl-rejilla--2">${planif}</ul>` +
     TEMAS_SIM.map(([t, ids]) => { const L = ids.map(i => SIMULADORES.find(x => x.id === i)).filter(Boolean); return `<h2 class="gl-grupo-h">${esc(t)}<span>${L.length}</span></h2><ul class="gl-rejilla gl-rejilla--2">${L.map(tarjeta).join('')}</ul>`; }).join('') +
-    '<h2 class="gl-grupo-h">Cómo se hizo</h2><p class="gl-baja">Los simuladores se armaron con lo que enseñan las cátedras de Edición de la Facultad de Filosofía y Letras (UBA). Los criterios, las fuentes y la fecha de cada dato están en cada simulador; las cuentas son orientativas y los montos son en pesos argentinos ($, ARS).</p></div>';
+    '<h2 class="gl-grupo-h">Cómo se hizo</h2><p class="gl-baja">Los simuladores se armaron con lo que enseñan las cátedras de Edición de la Facultad de Filosofía y Letras (UBA). Los criterios, las fuentes y la fecha de cada dato están en cada simulador; las cuentas son orientativas y los montos son en pesos argentinos ($, ARS).</p>' +
+    '<h2 class="gl-grupo-h" id="docentes">Para docentes</h2><p class="gl-baja">Si das clase en una de estas materias, podés proyectar cualquier simulador o pasarles el link a tus estudiantes: cada uno tiene su botón QR para mostrar en el aula. No hace falta cuenta ni instalar nada, y lo que se carga queda en cada navegador. Si querés un caso o un ejemplo de tu materia, <button class="gl-enlace" type="button" data-clic="idea">escribime</button>.</p></div>';
 }
 // =====================================================================
 // EVENTOS DE LA INDUSTRIA (perfil profesional): datos/eventos.json, solo fuentes oficiales; lo que no confirmó el organizador se marca «a confirmar».
@@ -2228,12 +2252,15 @@ function avisame() {
     <p class="chico tenue" id="n-n">Uso tu mail solo para esto y no lo comparto. Primero te mando un mail para que confirmes (si no confirmás, se borra) y en cada novedad vas a tener el link para cambiar lo que recibís o darte de baja. No se manda nada de tus notas ni de tus horarios.</p>`, 'nov');
   setTimeout(() => $('#n-m').focus(), 50);
 }
-// Invitación a suscribirse, tras la primera carga: una tarjeta no modal, una sola vez por persona, solo en el plan y el calendario.
+// Invitación a suscribirse, tras la primera carga: una tarjeta no modal, solo en el plan y el calendario.
 // Nunca en el ejemplo ni con datos traídos de otro dispositivo; se apaga al cerrarla, al abrirla o al pedir la suscripción (E.invitacion).
+// Si solo se vio, sin tocarla, vuelve una sola vez más, cuando la persona regresa a la semana o después (vista2); después no vuelve nunca.
 function invitacionNov() {
-  if (!NOVEDADES || V.demo || !V.invitarListo || (V.tab !== 'carrera' && V.tab !== 'calendario')) return '';
-  if (E.invitacion === '' ) { E.invitacion = 'vista'; V.invitaVista = true; guardar(true); medir('nov_invitacion_vista'); }
-  else if (!(E.invitacion === 'vista' && V.invitaVista)) return '';
+  if (!NOVEDADES || V.demo || (V.tab !== 'carrera' && V.tab !== 'calendario')) return '';
+  const otraVez = E.invitacion === 'vista' && !V.invitaVista && (E.invitada || E.primera) && diasDesde(E.invitada || E.primera) >= 7 && conDatos();
+  if (E.invitacion === '' && V.invitarListo) { E.invitacion = 'vista'; E.invitada = hoy(); V.invitaVista = true; guardar(true); medir('nov_invitacion_vista', { vez: 1 }); }
+  else if (otraVez) { E.invitacion = 'vista2'; V.invitaVista = true; guardar(true); medir('nov_invitacion_vista', { vez: 2 }); }
+  else if (!((E.invitacion === 'vista' || E.invitacion === 'vista2') && V.invitaVista)) return '';
   return `<section class="gl-invita" role="region" aria-labelledby="inv-t"><div class="gl-crece"><b id="inv-t">¿Te aviso lo que cambia?</b>
     <span>Si querés, te aviso los lunes de las mesas y fechas de tus materias. Es gratis y te das de baja cuando quieras.</span></div>
     <div class="gl-invita-b"><button class="gl-btn" type="button" data-clic="invitacionAbrir">Avisame los lunes</button><button class="gl-btn gl-btn--sec" type="button" data-clic="invitacionCerrar">No, gracias</button></div></section>`;

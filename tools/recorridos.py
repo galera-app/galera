@@ -670,6 +670,143 @@ def r11_metrica(ses, fallas):
         ctx.close()
 
 
+def oferta_de_prueba(dist):
+    """La última oferta de Edición del sitio armado y una materia con teórico y al menos dos prácticos (los datos se actualizan solos)."""
+    idx = json.loads((Path(dist) / "datos" / "indice.json").read_text(encoding="utf-8"))
+    meta = [o for o in idx.get("ofertas", []) if o.get("carrera") == "edicion"][-1]
+    of = json.loads((Path(dist) / "datos" / meta["archivo"]).read_text(encoding="utf-8"))
+    por = {}
+    for c in of["comisiones"]:
+        por.setdefault((c["materia"], c["tipo"]), []).append(c)
+    for (m, t), cs in por.items():
+        teo = [c for c in cs if c["tipo"] == "Teórico"] if t == "Teórico" else []
+        pra = [c for (m2, t2), x in por.items() if m2 == m and t2 != "Teórico" for c in x]
+        if teo and len(pra) >= 2 and all(c["tipo"] == pra[0]["tipo"] for c in pra[:2]):
+            return of["id"], m, teo[0], pra[0], pra[1]
+    return None
+
+
+def r17_cursar_juntos(ses, fallas):
+    """Cursar juntos: llega un horario compartido (teórico + práctico) a quien ya eligió otro práctico de esa materia. Ve el cruce,
+    suma lo que le falta y su práctico queda como estaba."""
+    datos = oferta_de_prueba(ses.dist)
+    if not datos:
+        return fallas.append("no hay en la oferta una materia con teórico y dos prácticos para probar")
+    of, mat, teo, pra, otro = datos
+    siembra = {"v": 1, "perfil": "estudiante", "materias": {}, "horarios": {of: {"materias": [mat], "elegidas": {f"{mat}|{otro['tipo']}": otro["id"]},
+                                                                                  "propias": [], "bloqueos": [], "sinSabado": False, "listo": True}}}
+    ctx = ses.contexto(siembra)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/horarios/#horario=" + "~".join([of, teo["id"], pra["id"]]))
+        page.locator("#dlg[open] .hor-cruce").wait_for(timeout=10000)
+        if "Todavía no coinciden" not in page.locator("#dlg[open] .hor-cruce").inner_text():
+            fallas.append("con otro práctico elegido, el cruce no dice que todavía no coinciden")
+        page.locator("#dlg[open] [data-clic='sumarSemanaCompartida']").click()
+        page.wait_for_function("([of, k]) => { const h = ((JSON.parse(localStorage.getItem('cursada.v1')) || {}).horarios || {})[of] || {}; return !!(h.elegidas || {})[k]; }",
+                               arg=[of, f"{mat}|Teórico"], timeout=10000)
+        h = (guardado(page).get("horarios") or {}).get(of) or {}
+        el = h.get("elegidas") or {}
+        if el.get(f"{mat}|Teórico") != teo["id"]:
+            fallas.append(f"no se sumó el teórico compartido: {el}")
+        if el.get(f"{mat}|{otro['tipo']}") != otro["id"]:
+            fallas.append(f"se pisó el práctico que la persona ya tenía elegido: {el}")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
+def r18_invitacion_tras_listo(ses, fallas):
+    """Paso 36: quien hace su primera carga rápida y toca «Listo» ve enseguida la invitación a las novedades; «No, gracias» la apaga."""
+    ctx, page = abrir_carrera(ses, fallas, VACIO)
+    try:
+        page.get_by_role("button", name="Marcar las materias que ya aprobé").click()
+        page.locator(f'[data-f="ra-{MATERIA}"]').check()
+        page.locator("#dlg[open] [data-clic='cerrarListo']").click()
+        page.locator(".gl-invita").wait_for(state="visible", timeout=10000)
+        if (guardado(page) or {}).get("invitacion") != "vista":
+            fallas.append("la invitación se vio pero no quedó anotada como vista")
+        page.locator(".gl-invita [data-clic='invitacionCerrar']").click()
+        page.locator(".gl-invita").wait_for(state="detached", timeout=10000)
+        if (guardado(page) or {}).get("invitacion") != "cerrada":
+            fallas.append("«No, gracias» no apagó la invitación")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
+UA_IPHONE = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+             "Version/18.0 Mobile/15E148 Safari/604.1")
+
+
+def r19_verano_iphone(ses, fallas):
+    """Datos del verano: el 20/12, con materias cargadas y la última copia de noviembre, Mi carrera pide una copia; en un iPhone con
+    Safari (sin Galera en el inicio) explica que Safari puede borrar los datos y «Cómo agregarla al inicio» muestra los pasos."""
+    siembra = {"v": 1, "perfil": "estudiante", "copia": "2026-11-01", "modif": "2026-11-01",
+               "materias": {m: {"estado": "aprobada", "nota": "8"} for m in ("0902", "0911", "0913")}}
+    ua = "Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => %r });" % UA_IPHONE
+    ctx = ses.contexto(siembra, extra_init=[ua])
+    try:
+        page = ctx.new_page()
+        page.clock.set_fixed_time("2026-12-20T12:00:00")
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/carrera/")
+        N.esperar_h1(page, fallas)
+        tarjeta = page.locator(".gl-verano")
+        tarjeta.wait_for(state="visible", timeout=10000)
+        if "Safari borra" not in tarjeta.inner_text():
+            fallas.append("en el iPhone, la tarjeta del verano no explica que Safari puede borrar los datos")
+        tarjeta.locator("[data-clic='instalarApp']").click()
+        page.locator("#dlg[open]").filter(has_text="Agregar a inicio").wait_for(state="visible", timeout=10000)
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
+HISTORIA_SIU = "\n".join([
+    "Historia académica", "Actividad\tFecha\tTipo\tNota\tResultado",
+    "Corrección de Estilo (0911)\t05/12/2025\tExamen\t8 (Ocho)\tAprobado",
+    "Edición Editorial (0914)\t30/11/2025\tRegularidad\t\tAprobado",
+])
+
+
+def r20_historia_siu(ses, fallas):
+    """Mejora 4: desde la portada de Mi carrera, pegar la historia académica del SIU Guaraní, leerla y cargarla."""
+    ctx, page = abrir_carrera(ses, fallas, VACIO)
+    try:
+        page.locator("[data-clic='siuAbrir']").first.click()
+        page.locator("#dlg[open] #siu-t").fill(HISTORIA_SIU)
+        page.locator("#dlg[open] [data-clic='siuLeer']").click()
+        page.locator("#dlg[open] [data-clic='siuAplicar']").click()
+        page.wait_for_function("() => ((JSON.parse(localStorage.getItem('cursada.v1')) || {}).materias || {})['0911']", timeout=10000)
+        m = (guardado(page) or {}).get("materias") or {}
+        if (m.get("0911") or {}).get("estado") != "aprobada" or str((m.get("0911") or {}).get("nota")) != "8":
+            fallas.append(f"Corrección de Estilo no quedó aprobada con 8: {m.get('0911')}")
+        if (m.get("0914") or {}).get("estado") != "regular":
+            fallas.append(f"Edición Editorial no quedó regular: {m.get('0914')}")
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
+def r21_puerta_simulador(ses, fallas):
+    """Mejora 5: quien llega a un simulador sin nada cargado ve qué más tiene Galera y llega a Mi carrera con un clic."""
+    ctx = ses.contexto(VACIO)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        ir(page, ses, "/simuladores/escandallo.html")
+        puerta = page.locator(".gl-puerta")
+        puerta.wait_for(state="visible", timeout=15000)
+        puerta.locator("[data-clic='puertaClic']").first.click()
+        page.wait_for_url("**/carrera/", timeout=10000)
+        N.esperar_h1(page, fallas)
+        N.csp(page, fallas)
+    finally:
+        ctx.close()
+
+
 RECORRIDOS = [
     ("1 · cargar y volver a abrir", r1_cargar_y_reabrir),
     ("2 · exportar", r2_exportar),
@@ -688,6 +825,11 @@ RECORRIDOS = [
     ("14 · revisión ortotipográfica", r11_ortotipo),
     ("15 · dominio público", r11_dominio),
     ("16 · métrica castellana", r11_metrica),
+    ("17 · cursar juntos (horario compartido)", r17_cursar_juntos),
+    ("18 · invitación a las novedades tras la primera carga", r18_invitacion_tras_listo),
+    ("19 · datos del verano en el iPhone", r19_verano_iphone),
+    ("20 · historia académica del SIU Guaraní", r20_historia_siu),
+    ("21 · el simulador como puerta de entrada", r21_puerta_simulador),
 ]
 
 

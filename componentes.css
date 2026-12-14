@@ -616,6 +616,8 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-campo-sel{display:block}
 .gl-campo-sel select{min-width:200px;max-width:100%}
 .gl-sim-uso{margin-top:24px}
+.gl-puerta{margin-top:40px;max-width:760px;padding:24px;border-radius:var(--radio);background:var(--marca-suave)}
+.gl-puerta-b{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .gl-como{margin-top:56px;max-width:760px}
 .gl-como h3{margin:32px 0 0;font:600 var(--t-lg)/28px var(--gl-sans);color:var(--texto)}
 .gl-como p,.gl-como li{font:400 var(--t-base)/26px var(--gl-sans);color:var(--texto2)}

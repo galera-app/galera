@@ -6,7 +6,8 @@ Uso, desde la raíz del repo:
   python tools/controlar_changelog.py --autoprueba casos de la función pura
 
 Falla si: una novedad no tiene `v` entera, hay versiones repetidas, faltan versiones (huecos),
-una versión está de un lado y no del otro, o el CHANGELOG no va de la más nueva a la más vieja.
+una versión está de un lado y no del otro, el CHANGELOG no va de la más nueva a la más vieja,
+o una novedad lleva una marca de borrador: lo que Fidel no revisó no sale en el sitio ni en el mail.
 Sin excepciones históricas: hoy las 185 versiones están de los dos lados.
 """
 import argparse
@@ -40,6 +41,15 @@ def problemas_versiones(novedades, changelog):
     return mal
 
 
+MARCA_BORRADOR = re.compile(r"\(\s*borrador\s*:|lo pasa a su voz", re.I)
+
+
+def problemas_borrador(novedades):
+    """Función pura: novedades con marcas de borrador en el título o el texto (vacía = todo bien)."""
+    return [f"v{x.get('v')} tiene una marca de borrador: sacala o que Fidel la revise antes de publicar"
+            for x in novedades if MARCA_BORRADOR.search(f"{x.get('titulo', '')} {x.get('texto', '')}")]
+
+
 def autoprueba():
     n = lambda *vs: [{"v": v} for v in vs]
     ch = lambda *vs: "".join(f"## v{v} · 2026-01-01\n- x\n" for v in vs)
@@ -55,6 +65,10 @@ def autoprueba():
         ("novedad sin v", problemas_versiones([{"v": None}], ch(1)) == ["hay novedades sin versión (v) entera"]),
         ("v no entera", problemas_versiones([{"v": "2"}], ch(2)) == ["hay novedades sin versión (v) entera"]),
         ("solo cuentan los títulos «## vN »", problemas_versiones(n(1), "texto ## v9 · x\n## v1 · x\n") == []),
+        ("marca de borrador en el texto", problemas_borrador([{"v": 3, "texto": "Algo. (Borrador: Fidel lo pasa a su voz.)"}]) != []),
+        ("marca de borrador en el título", problemas_borrador([{"v": 3, "titulo": "Algo (borrador: revisar)", "texto": "y"}]) != []),
+        ("aviso público «Son un borrador:» pasa", problemas_borrador([{"v": 3, "texto": "Son un borrador: contrastá con la ley."}]) == []),
+        ("«borrador» sin marca pasa", problemas_borrador([{"v": 3, "texto": "Armás un borrador de contrato."}]) == []),
     ]
     fallas = [nombre for nombre, ok in casos if not ok]
     for nombre in fallas:
@@ -70,7 +84,7 @@ def main(argv=None):
     if args.autoprueba:
         return autoprueba()
     novedades = json.loads((RAIZ / "datos" / "novedades.json").read_text(encoding="utf-8"))["novedades"]
-    mal = problemas_versiones(novedades, (RAIZ / "CHANGELOG.md").read_text(encoding="utf-8"))
+    mal = problemas_versiones(novedades, (RAIZ / "CHANGELOG.md").read_text(encoding="utf-8")) + problemas_borrador(novedades)
     for p in mal:
         print("FALLA:", p)
     print("CHANGELOG y novedades.json: " + ("no coinciden" if mal else f"{len(novedades)} versiones, coinciden y están en orden"))

@@ -87,10 +87,11 @@ jobs:
           python tools/humo.py http://localhost:8000
           curl -fsS http://localhost:8000/buscar/ >/dev/null
           test -f dist/pagefind/pagefind.js
-      - name: "Navegador real: 8 pantallas con tamaño de iPhone en Chromium y WebKit"
+      - name: "Navegador real: 8 pantallas con tamaño de iPhone en Chromium y WebKit, con accesibilidad"
         env:
           GALERA_EXIGIR_BUSCADOR: "1"
         run: |
+          python tools/accesibilidad.py --autoprueba
           pip install playwright==1.65.2
           python -m playwright install --with-deps chromium webkit
           python tools/navegador.py --navegador todos --dist dist --estados
