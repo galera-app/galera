@@ -3,7 +3,7 @@
  "carrera": "edicion",
  "nombre": "Turno diciembre 2026",
  "fuente": "https://academica.filo.uba.ar/horarios-de-materias-y-seminarios",
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-15",
  "nota": "Cartelera sujeta a cambios: confirmá siempre en la planilla de la Facultad.",
  "mesas": [
   {
@@ -214,20 +214,20 @@
    "aula": "346"
   },
   {
-   "materia": "0915",
-   "nombre": "Registro y Organización de Materiales Editoriales",
-   "fecha": "2026-12-03",
-   "hora": "12:00",
-   "llamado": "1° llamado",
-   "aula": "344"
-  },
-  {
    "materia": "0921",
    "nombre": "Edición Electrónica y Multimedia",
    "fecha": "2026-12-03",
    "hora": "12:00",
    "llamado": "1° llamado",
    "aula": "356"
+  },
+  {
+   "materia": "0915",
+   "nombre": "Registro y Organización de Materiales Editoriales",
+   "fecha": "2026-12-03",
+   "hora": "12:00",
+   "llamado": "1° llamado",
+   "aula": "344"
   },
   {
    "materia": "0909",
@@ -294,6 +294,14 @@
    "aula": "144"
   },
   {
+   "materia": "0919",
+   "nombre": "Derechos Editoriales y del Autor",
+   "fecha": "2026-12-10",
+   "hora": "10:00",
+   "llamado": "2° llamado",
+   "aula": "B-202"
+  },
+  {
    "materia": "0902",
    "nombre": "Introducción a la Actividad Editorial",
    "fecha": "2026-12-10",
@@ -310,12 +318,12 @@
    "aula": "B203"
   },
   {
-   "materia": "0919",
-   "nombre": "Derechos Editoriales y del Autor",
+   "materia": "0921",
+   "nombre": "Edición Electrónica y Multimedia",
    "fecha": "2026-12-10",
-   "hora": "10:00",
+   "hora": "12:00",
    "llamado": "2° llamado",
-   "aula": "B-202"
+   "aula": "228"
   },
   {
    "materia": "0915",
@@ -324,14 +332,6 @@
    "hora": "12:00",
    "llamado": "2° llamado",
    "aula": "129"
-  },
-  {
-   "materia": "0921",
-   "nombre": "Edición Electrónica y Multimedia",
-   "fecha": "2026-12-10",
-   "hora": "12:00",
-   "llamado": "2° llamado",
-   "aula": "228"
   },
   {
    "materia": "0909",
@@ -406,6 +406,14 @@
    "aula": "144"
   },
   {
+   "materia": "0919",
+   "nombre": "Derechos Editoriales y del Autor",
+   "fecha": "2026-12-17",
+   "hora": "10:00",
+   "llamado": "3° llamado",
+   "aula": "B-202"
+  },
+  {
    "materia": "0902",
    "nombre": "Introducción a la Actividad Editorial",
    "fecha": "2026-12-17",
@@ -422,12 +430,12 @@
    "aula": "B-203"
   },
   {
-   "materia": "0919",
-   "nombre": "Derechos Editoriales y del Autor",
+   "materia": "0921",
+   "nombre": "Edición Electrónica y Multimedia",
    "fecha": "2026-12-17",
-   "hora": "10:00",
+   "hora": "12:00",
    "llamado": "3° llamado",
-   "aula": "B-202"
+   "aula": "228"
   },
   {
    "materia": "0915",
@@ -436,14 +444,6 @@
    "hora": "12:00",
    "llamado": "3° llamado",
    "aula": "129"
-  },
-  {
-   "materia": "0921",
-   "nombre": "Edición Electrónica y Multimedia",
-   "fecha": "2026-12-17",
-   "hora": "12:00",
-   "llamado": "3° llamado",
-   "aula": "228"
   },
   {
    "materia": "0909",
