@@ -3,7 +3,7 @@
  "carrera": "edicion",
  "nombre": "Turno diciembre 2026",
  "fuente": "https://academica.filo.uba.ar/horarios-de-materias-y-seminarios",
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-16",
  "nota": "Cartelera sujeta a cambios: confirmá siempre en la planilla de la Facultad.",
  "mesas": [
   {
@@ -25,6 +25,26 @@
    "origen": "Lenguas Modernas"
   },
   {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-11-30",
+   "hora": "10:00",
+   "llamado": "1° llamado",
+   "aula": "B401",
+   "origen": "Antropología",
+   "catedra": "Hernandez"
+  },
+  {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-11-30",
+   "hora": "10:00",
+   "llamado": "1° llamado",
+   "aula": "241",
+   "origen": "Antropología",
+   "catedra": "Balbi"
+  },
+  {
    "materia": "frances",
    "nombre": "Francés, nivel elemental",
    "fecha": "2026-11-30",
@@ -41,6 +61,16 @@
    "llamado": "1° llamado",
    "aula": "126",
    "origen": "Lenguas Modernas"
+  },
+  {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-11-30",
+   "hora": "10:00",
+   "llamado": "1° llamado",
+   "aula": "218",
+   "origen": "Letras",
+   "catedra": "Quintana"
   },
   {
    "materia": "",
@@ -62,7 +92,7 @@
   },
   {
    "materia": "0919",
-   "nombre": "Derechos Editoriales y del Autor",
+   "nombre": "Derechos editoriales y del autor",
    "fecha": "2026-12-01",
    "hora": "10:00",
    "llamado": "1° llamado",
@@ -96,6 +126,16 @@
    "origen": "Lenguas Modernas"
   },
   {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-12-01",
+   "hora": "10:00",
+   "llamado": "1° llamado",
+   "aula": "B-202",
+   "origen": "Letras",
+   "catedra": "Rodriguez"
+  },
+  {
    "materia": "ingles1",
    "nombre": "Inglés, nivel elemental",
    "fecha": "2026-12-01",
@@ -115,7 +155,7 @@
   },
   {
    "materia": "0911",
-   "nombre": "Corrección de Estilo",
+   "nombre": "Corrección de estilo",
    "fecha": "2026-12-01",
    "hora": "14:00",
    "llamado": "1° llamado",
@@ -132,7 +172,7 @@
   },
   {
    "materia": "0922",
-   "nombre": "Edición de Publicaciones Periódicas",
+   "nombre": "Edición de publicaciones periódicas",
    "fecha": "2026-12-02",
    "hora": "10:00",
    "llamado": "1° llamado",
@@ -140,7 +180,7 @@
   },
   {
    "materia": "0914",
-   "nombre": "Edición Editorial",
+   "nombre": "Edición editorial",
    "fecha": "2026-12-02",
    "hora": "12:00",
    "llamado": "1° llamado",
@@ -148,7 +188,7 @@
   },
   {
    "materia": "0905",
-   "nombre": "Fundamentos de la Producción de Impresos",
+   "nombre": "Fundamentos de la producción de impresos",
    "fecha": "2026-12-02",
    "hora": "16:00",
    "llamado": "1° llamado",
@@ -156,7 +196,7 @@
   },
   {
    "materia": "0917",
-   "nombre": "Informática Aplicada a la Producción Editorial",
+   "nombre": "Informática aplicada a la producción editorial",
    "fecha": "2026-12-02",
    "hora": "16:00",
    "llamado": "1° llamado",
@@ -182,7 +222,7 @@
   },
   {
    "materia": "0916",
-   "nombre": "Informática Aplicada a la Administración Editorial",
+   "nombre": "Informática aplicada a la administración editorial",
    "fecha": "2026-12-02",
    "hora": "18:00",
    "llamado": "1° llamado",
@@ -199,7 +239,7 @@
   },
   {
    "materia": "0902",
-   "nombre": "Introducción a la Actividad Editorial",
+   "nombre": "Introducción a la actividad editorial",
    "fecha": "2026-12-03",
    "hora": "10:00",
    "llamado": "1° llamado",
@@ -207,7 +247,7 @@
   },
   {
    "materia": "0913",
-   "nombre": "Teoría de los Medios y de la Cultura",
+   "nombre": "Teoría de los medios y de la cultura",
    "fecha": "2026-12-03",
    "hora": "10:00",
    "llamado": "1° llamado",
@@ -215,7 +255,7 @@
   },
   {
    "materia": "0921",
-   "nombre": "Edición Electrónica y Multimedia",
+   "nombre": "Edición electrónica y multimedia",
    "fecha": "2026-12-03",
    "hora": "12:00",
    "llamado": "1° llamado",
@@ -223,7 +263,7 @@
   },
   {
    "materia": "0915",
-   "nombre": "Registro y Organización de Materiales Editoriales",
+   "nombre": "Registro y organización de materiales editoriales",
    "fecha": "2026-12-03",
    "hora": "12:00",
    "llamado": "1° llamado",
@@ -231,7 +271,7 @@
   },
   {
    "materia": "0909",
-   "nombre": "Administración de la Empresa Editorial",
+   "nombre": "Administración de la empresa editorial",
    "fecha": "2026-12-03",
    "hora": "16:00",
    "llamado": "1° llamado",
@@ -239,7 +279,7 @@
   },
   {
    "materia": "0918",
-   "nombre": "Marketing Editorial",
+   "nombre": "Marketing editorial",
    "fecha": "2026-12-03",
    "hora": "18:00",
    "llamado": "1° llamado",
@@ -247,7 +287,7 @@
   },
   {
    "materia": "0920",
-   "nombre": "Fundamentos de Diseño Gráfico para Editores",
+   "nombre": "Fundamentos de diseño gráfico para editores",
    "fecha": "2026-12-04",
    "hora": "16:00",
    "llamado": "1° llamado",
@@ -255,7 +295,7 @@
   },
   {
    "materia": "0922",
-   "nombre": "Edición de Publicaciones Periódicas",
+   "nombre": "Edición de publicaciones periódicas",
    "fecha": "2026-12-09",
    "hora": "10:00",
    "llamado": "2° llamado",
@@ -263,7 +303,7 @@
   },
   {
    "materia": "0914",
-   "nombre": "Edición Editorial",
+   "nombre": "Edición editorial",
    "fecha": "2026-12-09",
    "hora": "12:00",
    "llamado": "2° llamado",
@@ -271,7 +311,7 @@
   },
   {
    "materia": "0905",
-   "nombre": "Fundamentos de la Producción de Impresos",
+   "nombre": "Fundamentos de la producción de impresos",
    "fecha": "2026-12-09",
    "hora": "16:00",
    "llamado": "2° llamado",
@@ -279,7 +319,7 @@
   },
   {
    "materia": "0917",
-   "nombre": "Informática Aplicada a la Producción Editorial",
+   "nombre": "Informática aplicada a la producción editorial",
    "fecha": "2026-12-09",
    "hora": "16:00",
    "llamado": "2° llamado",
@@ -287,7 +327,7 @@
   },
   {
    "materia": "0916",
-   "nombre": "Informática Aplicada a la Administración Editorial",
+   "nombre": "Informática aplicada a la administración editorial",
    "fecha": "2026-12-09",
    "hora": "18:00",
    "llamado": "2° llamado",
@@ -295,7 +335,7 @@
   },
   {
    "materia": "0919",
-   "nombre": "Derechos Editoriales y del Autor",
+   "nombre": "Derechos editoriales y del autor",
    "fecha": "2026-12-10",
    "hora": "10:00",
    "llamado": "2° llamado",
@@ -303,7 +343,7 @@
   },
   {
    "materia": "0902",
-   "nombre": "Introducción a la Actividad Editorial",
+   "nombre": "Introducción a la actividad editorial",
    "fecha": "2026-12-10",
    "hora": "10:00",
    "llamado": "2° llamado",
@@ -311,7 +351,7 @@
   },
   {
    "materia": "0913",
-   "nombre": "Teoría de los Medios y de la Cultura",
+   "nombre": "Teoría de los medios y de la cultura",
    "fecha": "2026-12-10",
    "hora": "10:00",
    "llamado": "2° llamado",
@@ -319,7 +359,7 @@
   },
   {
    "materia": "0921",
-   "nombre": "Edición Electrónica y Multimedia",
+   "nombre": "Edición electrónica y multimedia",
    "fecha": "2026-12-10",
    "hora": "12:00",
    "llamado": "2° llamado",
@@ -327,7 +367,7 @@
   },
   {
    "materia": "0915",
-   "nombre": "Registro y Organización de Materiales Editoriales",
+   "nombre": "Registro y organización de materiales editoriales",
    "fecha": "2026-12-10",
    "hora": "12:00",
    "llamado": "2° llamado",
@@ -335,7 +375,7 @@
   },
   {
    "materia": "0909",
-   "nombre": "Administración de la Empresa Editorial",
+   "nombre": "Administración de la empresa editorial",
    "fecha": "2026-12-10",
    "hora": "16:00",
    "llamado": "2° llamado",
@@ -343,7 +383,7 @@
   },
   {
    "materia": "0918",
-   "nombre": "Marketing Editorial",
+   "nombre": "Marketing editorial",
    "fecha": "2026-12-10",
    "hora": "18:00",
    "llamado": "2° llamado",
@@ -351,15 +391,55 @@
   },
   {
    "materia": "0920",
-   "nombre": "Fundamentos de Diseño Gráfico para Editores",
+   "nombre": "Fundamentos de diseño gráfico para editores",
    "fecha": "2026-12-11",
    "hora": "16:00",
    "llamado": "2° llamado",
    "aula": "144"
   },
   {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-12-14",
+   "hora": "10:00",
+   "llamado": "2° llamado",
+   "aula": "B101",
+   "origen": "Antropología",
+   "catedra": "Hernandez"
+  },
+  {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-12-14",
+   "hora": "10:00",
+   "llamado": "2° llamado",
+   "aula": "241",
+   "origen": "Antropología",
+   "catedra": "Balbi"
+  },
+  {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-12-14",
+   "hora": "10:00",
+   "llamado": "2° llamado",
+   "aula": "218",
+   "origen": "Letras",
+   "catedra": "Quintana"
+  },
+  {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-12-15",
+   "hora": "10:00",
+   "llamado": "2° llamado",
+   "aula": "B-401",
+   "origen": "Letras",
+   "catedra": "Rodriguez"
+  },
+  {
    "materia": "0911",
-   "nombre": "Corrección de Estilo",
+   "nombre": "Corrección de estilo",
    "fecha": "2026-12-15",
    "hora": "14:00",
    "llamado": "2° llamado",
@@ -367,7 +447,7 @@
   },
   {
    "materia": "0922",
-   "nombre": "Edición de Publicaciones Periódicas",
+   "nombre": "Edición de publicaciones periódicas",
    "fecha": "2026-12-16",
    "hora": "10:00",
    "llamado": "3° llamado",
@@ -375,7 +455,7 @@
   },
   {
    "materia": "0914",
-   "nombre": "Edición Editorial",
+   "nombre": "Edición editorial",
    "fecha": "2026-12-16",
    "hora": "12:00",
    "llamado": "3° llamado",
@@ -383,7 +463,7 @@
   },
   {
    "materia": "0905",
-   "nombre": "Fundamentos de la Producción de Impresos",
+   "nombre": "Fundamentos de la producción de impresos",
    "fecha": "2026-12-16",
    "hora": "16:00",
    "llamado": "3° llamado",
@@ -391,7 +471,7 @@
   },
   {
    "materia": "0917",
-   "nombre": "Informática Aplicada a la Producción Editorial",
+   "nombre": "Informática aplicada a la producción editorial",
    "fecha": "2026-12-16",
    "hora": "16:00",
    "llamado": "3° llamado",
@@ -399,7 +479,7 @@
   },
   {
    "materia": "0916",
-   "nombre": "Informática Aplicada a la Administración Editorial",
+   "nombre": "Informática aplicada a la administración editorial",
    "fecha": "2026-12-16",
    "hora": "18:00",
    "llamado": "3° llamado",
@@ -407,7 +487,7 @@
   },
   {
    "materia": "0919",
-   "nombre": "Derechos Editoriales y del Autor",
+   "nombre": "Derechos editoriales y del autor",
    "fecha": "2026-12-17",
    "hora": "10:00",
    "llamado": "3° llamado",
@@ -415,7 +495,7 @@
   },
   {
    "materia": "0902",
-   "nombre": "Introducción a la Actividad Editorial",
+   "nombre": "Introducción a la actividad editorial",
    "fecha": "2026-12-17",
    "hora": "10:00",
    "llamado": "3° llamado",
@@ -423,7 +503,7 @@
   },
   {
    "materia": "0913",
-   "nombre": "Teoría de los Medios y de la Cultura",
+   "nombre": "Teoría de los medios y de la cultura",
    "fecha": "2026-12-17",
    "hora": "10:00",
    "llamado": "3° llamado",
@@ -431,7 +511,7 @@
   },
   {
    "materia": "0921",
-   "nombre": "Edición Electrónica y Multimedia",
+   "nombre": "Edición electrónica y multimedia",
    "fecha": "2026-12-17",
    "hora": "12:00",
    "llamado": "3° llamado",
@@ -439,7 +519,7 @@
   },
   {
    "materia": "0915",
-   "nombre": "Registro y Organización de Materiales Editoriales",
+   "nombre": "Registro y organización de materiales editoriales",
    "fecha": "2026-12-17",
    "hora": "12:00",
    "llamado": "3° llamado",
@@ -447,15 +527,15 @@
   },
   {
    "materia": "0909",
-   "nombre": "Administración de la Empresa Editorial",
+   "nombre": "Administración de la empresa editorial",
    "fecha": "2026-12-17",
    "hora": "16:00",
    "llamado": "3° llamado",
-   "aula": "144"
+   "aula": "148"
   },
   {
    "materia": "0918",
-   "nombre": "Marketing Editorial",
+   "nombre": "Marketing editorial",
    "fecha": "2026-12-17",
    "hora": "18:00",
    "llamado": "3° llamado",
@@ -463,15 +543,55 @@
   },
   {
    "materia": "0920",
-   "nombre": "Fundamentos de Diseño Gráfico para Editores",
+   "nombre": "Fundamentos de diseño gráfico para editores",
    "fecha": "2026-12-18",
    "hora": "16:00",
    "llamado": "3° llamado",
-   "aula": "144"
+   "aula": "B201"
+  },
+  {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-12-21",
+   "hora": "10:00",
+   "llamado": "3° llamado",
+   "aula": "347",
+   "origen": "Antropología",
+   "catedra": "Hernandez"
+  },
+  {
+   "materia": "antropo",
+   "nombre": "Epistemología y métodos de investigación social",
+   "fecha": "2026-12-21",
+   "hora": "10:00",
+   "llamado": "3° llamado",
+   "aula": "241",
+   "origen": "Antropología",
+   "catedra": "Balbi"
+  },
+  {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-12-21",
+   "hora": "10:00",
+   "llamado": "3° llamado",
+   "aula": "218",
+   "origen": "Letras",
+   "catedra": "Quintana"
+  },
+  {
+   "materia": "tal",
+   "nombre": "Teoría y análisis literario",
+   "fecha": "2026-12-22",
+   "hora": "10:00",
+   "llamado": "3° llamado",
+   "aula": "129",
+   "origen": "Letras",
+   "catedra": "Rodriguez"
   },
   {
    "materia": "0911",
-   "nombre": "Corrección de Estilo",
+   "nombre": "Corrección de estilo",
    "fecha": "2026-12-22",
    "hora": "14:00",
    "llamado": "3° llamado",
