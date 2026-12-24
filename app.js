@@ -558,16 +558,16 @@ function vConfig() {
   return `<div class="gl-v gl-cfg"><div class="gl-cab"><h2 class="gl-display">Configuración</h2></div><p class="gl-baja">Tus datos viven en este dispositivo. Desde acá los movés o los borrás.</p>
     <div class="gl-cfg-pag"><aside class="gl-lateral" aria-label="Secciones"><nav class="gl-toc" aria-label="Configuración"><a href="#cfg-perfil" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-perfil&quot;]">Perfil</a><a href="#cfg-apariencia" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-apariencia&quot;]">Apariencia</a><a href="#cfg-avisos" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-avisos&quot;]">Avisos</a><a href="#cfg-datos" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-datos&quot;]">Datos</a></nav></aside>
     <div class="gl-cfg-cuerpo">
-      <section id="cfg-perfil"><h3 class="gl-t2">¿Qué te representa?</h3><p class="gl-cfg-p">Elegí qué secciones ver. Podés volver acá cuando quieras.</p>
+      <section id="cfg-perfil"><h2 class="gl-t2">¿Qué te representa?</h2><p class="gl-cfg-p">Elegí qué secciones ver. Podés volver acá cuando quieras.</p>
         <div class="gl-perfiles">${op('estudiante', 'Estudiar', 'Para estudiantes de Edición: plan, notas, horarios y apuntes de la carrera.')}${op('profesional', 'Trabajar', 'Para profesionales del libro: herramientas, eventos, contactos y los apuntes de Edición.')}</div></section>
-      <section id="cfg-apariencia"><h3 class="gl-t2">Apariencia</h3>
+      <section id="cfg-apariencia"><h2 class="gl-t2">Apariencia</h2>
         <div class="gl-seg" role="group" aria-label="Tema">${[['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']].map(([k, n]) => `<button type="button" class="${tema === k ? 'on' : ''}" aria-pressed="${tema === k}" data-clic="ponerTema" data-clic-a="[${arg(k)}]">${n}</button>`).join('')}</div>
         <p class="gl-chico">«Automática» sigue la configuración de tu dispositivo.</p></section>
-      <section id="cfg-avisos"><h3 class="gl-t2">Avisos</h3><div class="gl-cfg-filas">
+      <section id="cfg-avisos"><h2 class="gl-t2">Avisos</h2><div class="gl-cfg-filas">
         ${sw('sw-juego', !!E.juego.on, 'Avisos de progreso y retos', 'Cierres de ronda, repasos y registro de lo que hiciste. Sin puntos ni rachas.', 'data-clic="setJuegoCfg" data-clic-a="[{&quot;t&quot;:1}]"')}
         ${sw('sw-stats', stats, 'Estadísticas anónimas', 'Google Analytics cuenta visitas: no ve tus notas ni tus horarios.', 'data-clic="setStats" data-clic-a="[{&quot;t&quot;:1}]"')}
         <div class="gl-cfg-fila"><div class="gl-crece"><b>Mail de los lunes</b><span>Novedades y mesas de la semana, solo lo que te importa.</span></div><button class="gl-btn gl-btn--sec" type="button" data-clic="avisame">Configurar</button></div></div></section>
-      <section id="cfg-datos"><h3 class="gl-t2">Datos</h3><p class="gl-cfg-p">Se guardan solo en este navegador.${E.copia ? ' Tu última copia es del ' + fmt(E.copia) + '.' : ''}</p>
+      <section id="cfg-datos"><h2 class="gl-t2">Datos</h2><p class="gl-cfg-p">Se guardan solo en este navegador.${E.copia ? ' Tu última copia es del ' + fmt(E.copia) + '.' : ''}</p>
         <div class="gl-cfg-acc"><button class="gl-btn gl-btn--sec" type="button" data-clic="abrirDatos">Guardar una copia</button><button class="gl-btn gl-btn--sec" type="button" data-clic="abrirTraspaso">Pasar a otro dispositivo</button><button class="gl-btn gl-btn--pel" type="button" data-clic="borrarTodo">Borrar mis datos</button></div></section>
     </div></div></div>`;
 }
