@@ -395,6 +395,13 @@ const modsListos = g => !g || typeof PRERENDER !== 'undefined' || MARCO.carga[g]
 const mostrarMain = () => document.documentElement.classList.remove('con-datos');
 setTimeout(mostrarMain, 6000);
 async function arrancar() { try { await arrancarVista(); } finally { mostrarMain(); } }
+// Turno «2027-febrero» → 202702: los dos últimos turnos son los dos más nuevos aunque el índice venga en orden alfabético
+// (ahí «2027-diciembre» quedaba antes que «2027-septiembre» y las mesas de diciembre no se pedían). Un mes desconocido va primero.
+const MESES_TURNO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function ordenTurno(id) {
+  const [anio, mes = ''] = String(id).split(/-(.*)/), m = mes.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('setiembre', 'septiembre');
+  return (parseInt(anio, 10) || 0) * 100 + (MESES_TURNO.indexOf(m) + 1);
+}
 async function arrancarVista() {
   V.preApunte = !!$('#main article.apunte'); // el prerender ya dejó el apunte en pantalla: no se lo cambia por «Cargando…» ni se lo reinserta igual (sin saltos)
   V.docHtml = $('#main').innerHTML; V.docClase = $('#main').className; V.docRuta = location.pathname + location.search; desdeUrl(); V.arrancando = true;
@@ -404,7 +411,7 @@ async function arrancarVista() {
     // En paralelo, y solo lo que hace falta: el último cuatrimestre (los anteriores se piden si se eligen) y los dos últimos turnos de examen.
     const ult = a => a[a.length - 1];
     D.ofertasMeta = D.indice.ofertas.filter(o => o.carrera === c.id);
-    const turnos = (D.indice.mesas || []).filter(o => o.carrera === c.id).slice(-2);
+    const turnos = (D.indice.mesas || []).filter(o => o.carrera === c.id).sort((a, b) => ordenTurno(a.id) - ordenTurno(b.id)).slice(-2);
     const [plan, cal, of, ...mesas] = await Promise.all([json(c.archivo), json(ult(D.indice.calendarios).archivo),
       D.ofertasMeta.length ? json(ult(D.ofertasMeta).archivo).catch(() => null) : null].concat(turnos.map(m => json(m.archivo).catch(() => null))));
     D.plan = plan; D.calendario = cal; D.ofertas = of ? [await conIdiomas(of)] : []; D.mesas = mesas.filter(Boolean);
