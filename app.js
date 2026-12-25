@@ -395,6 +395,13 @@ const modsListos = g => !g || typeof PRERENDER !== 'undefined' || MARCO.carga[g]
 const mostrarMain = () => document.documentElement.classList.remove('con-datos');
 setTimeout(mostrarMain, 6000);
 async function arrancar() { try { await arrancarVista(); } finally { mostrarMain(); } }
+// Turno «2027-febrero» → 202702: los dos últimos turnos son los dos más nuevos aunque el índice venga en orden alfabético
+// (ahí «2027-diciembre» quedaba antes que «2027-septiembre» y las mesas de diciembre no se pedían). Un mes desconocido va primero.
+const MESES_TURNO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function ordenTurno(id) {
+  const [anio, mes = ''] = String(id).split(/-(.*)/), m = mes.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('setiembre', 'septiembre');
+  return (parseInt(anio, 10) || 0) * 100 + (MESES_TURNO.indexOf(m) + 1);
+}
 async function arrancarVista() {
   V.preApunte = !!$('#main article.apunte'); // el prerender ya dejó el apunte en pantalla: no se lo cambia por «Cargando…» ni se lo reinserta igual (sin saltos)
   V.docHtml = $('#main').innerHTML; V.docClase = $('#main').className; V.docRuta = location.pathname + location.search; desdeUrl(); V.arrancando = true;
@@ -404,7 +411,7 @@ async function arrancarVista() {
     // En paralelo, y solo lo que hace falta: el último cuatrimestre (los anteriores se piden si se eligen) y los dos últimos turnos de examen.
     const ult = a => a[a.length - 1];
     D.ofertasMeta = D.indice.ofertas.filter(o => o.carrera === c.id);
-    const turnos = (D.indice.mesas || []).filter(o => o.carrera === c.id).slice(-2);
+    const turnos = (D.indice.mesas || []).filter(o => o.carrera === c.id).sort((a, b) => ordenTurno(a.id) - ordenTurno(b.id)).slice(-2);
     const [plan, cal, of, ...mesas] = await Promise.all([json(c.archivo), json(ult(D.indice.calendarios).archivo),
       D.ofertasMeta.length ? json(ult(D.ofertasMeta).archivo).catch(() => null) : null].concat(turnos.map(m => json(m.archivo).catch(() => null))));
     D.plan = plan; D.calendario = cal; D.ofertas = of ? [await conIdiomas(of)] : []; D.mesas = mesas.filter(Boolean);
@@ -551,16 +558,16 @@ function vConfig() {
   return `<div class="gl-v gl-cfg"><div class="gl-cab"><h2 class="gl-display">Configuración</h2></div><p class="gl-baja">Tus datos viven en este dispositivo. Desde acá los movés o los borrás.</p>
     <div class="gl-cfg-pag"><aside class="gl-lateral" aria-label="Secciones"><nav class="gl-toc" aria-label="Configuración"><a href="#cfg-perfil" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-perfil&quot;]">Perfil</a><a href="#cfg-apariencia" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-apariencia&quot;]">Apariencia</a><a href="#cfg-avisos" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-avisos&quot;]">Avisos</a><a href="#cfg-datos" data-clic="cfgIr" data-clic-a="[{&quot;e&quot;:1},&quot;cfg-datos&quot;]">Datos</a></nav></aside>
     <div class="gl-cfg-cuerpo">
-      <section id="cfg-perfil"><h3 class="gl-t2">¿Qué te representa?</h3><p class="gl-cfg-p">Elegí qué secciones ver. Podés volver acá cuando quieras.</p>
+      <section id="cfg-perfil"><h2 class="gl-t2">¿Qué te representa?</h2><p class="gl-cfg-p">Elegí qué secciones ver. Podés volver acá cuando quieras.</p>
         <div class="gl-perfiles">${op('estudiante', 'Estudiar', 'Para estudiantes de Edición: plan, notas, horarios y apuntes de la carrera.')}${op('profesional', 'Trabajar', 'Para profesionales del libro: herramientas, eventos, contactos y los apuntes de Edición.')}</div></section>
-      <section id="cfg-apariencia"><h3 class="gl-t2">Apariencia</h3>
+      <section id="cfg-apariencia"><h2 class="gl-t2">Apariencia</h2>
         <div class="gl-seg" role="group" aria-label="Tema">${[['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']].map(([k, n]) => `<button type="button" class="${tema === k ? 'on' : ''}" aria-pressed="${tema === k}" data-clic="ponerTema" data-clic-a="[${arg(k)}]">${n}</button>`).join('')}</div>
         <p class="gl-chico">«Automática» sigue la configuración de tu dispositivo.</p></section>
-      <section id="cfg-avisos"><h3 class="gl-t2">Avisos</h3><div class="gl-cfg-filas">
+      <section id="cfg-avisos"><h2 class="gl-t2">Avisos</h2><div class="gl-cfg-filas">
         ${sw('sw-juego', !!E.juego.on, 'Avisos de progreso y retos', 'Cierres de ronda, repasos y registro de lo que hiciste. Sin puntos ni rachas.', 'data-clic="setJuegoCfg" data-clic-a="[{&quot;t&quot;:1}]"')}
         ${sw('sw-stats', stats, 'Estadísticas anónimas', 'Google Analytics cuenta visitas: no ve tus notas ni tus horarios.', 'data-clic="setStats" data-clic-a="[{&quot;t&quot;:1}]"')}
         <div class="gl-cfg-fila"><div class="gl-crece"><b>Mail de los lunes</b><span>Novedades y mesas de la semana, solo lo que te importa.</span></div><button class="gl-btn gl-btn--sec" type="button" data-clic="avisame">Configurar</button></div></div></section>
-      <section id="cfg-datos"><h3 class="gl-t2">Datos</h3><p class="gl-cfg-p">Se guardan solo en este navegador.${E.copia ? ' Tu última copia es del ' + fmt(E.copia) + '.' : ''}</p>
+      <section id="cfg-datos"><h2 class="gl-t2">Datos</h2><p class="gl-cfg-p">Se guardan solo en este navegador.${E.copia ? ' Tu última copia es del ' + fmt(E.copia) + '.' : ''}</p>
         <div class="gl-cfg-acc"><button class="gl-btn gl-btn--sec" type="button" data-clic="abrirDatos">Guardar una copia</button><button class="gl-btn gl-btn--sec" type="button" data-clic="abrirTraspaso">Pasar a otro dispositivo</button><button class="gl-btn gl-btn--pel" type="button" data-clic="borrarTodo">Borrar mis datos</button></div></section>
     </div></div></div>`;
 }

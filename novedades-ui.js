@@ -44,7 +44,7 @@ function vNovedades() {
   const N = D.novedades.novedades.filter(x => Number.isInteger(x.v) && perfilNovVisible(x)), vers = [...new Set(N.map(x => x.v))].sort((a, b) => b - a);
   const hechos = (D.pedidos && D.pedidos.pedidos || []).filter(p => p.estado === 'hecho' && Number.isInteger(p.v));
   const tarjeta = x => { const tm = (TEMAS_NOV.find(t => t[0] === x.tipo) || ['', ''])[1], meta = [tm, x.para ? 'Para: ' + esc(x.para) : ''].filter(Boolean).join(' · ');
-    return `<div class="gl-nov-item"><h3 class="gl-nov-t">${esc(x.titulo)}</h3>
+    return `<div class="gl-nov-item"><h2 class="gl-nov-t">${esc(x.titulo)}</h2>
     ${x.texto ? `<p class="gl-nov-tx">${esc(x.texto)}</p>` : ''}
     ${hechos.filter(p => p.v === x.v).map(p => `<p class="meta"><span class="gl-chip gl-chip--ok">Lo pidieron</span> «${esc(p.resumen)}» <a href="/novedades/?ver=pedidos" data-clic="verNov" data-clic-a="[&quot;pedidos&quot;]" data-clic-pd>Ver pedidos</a></p>`).join('')}
     ${(meta || enlaceNov(x.url)) ? `<p class="meta">${meta}${enlaceNov(x.url).replace(/^ · /, meta ? ' · ' : '')}</p>` : ''}</div>`; };

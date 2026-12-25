@@ -148,3 +148,24 @@ test('v172: en el plan público, nada planeado o en curso dice que ya está hech
   const malos = items.filter(i => i.estado !== 'listo' && /\bya (est[aá]n?|sali[oó]|se puede|funciona)\b/i.test(i.t + ' ' + (i.d || ''))).map(i => i.id);
   assert.deepEqual(malos, []);
 });
+
+// ---------- mantenimiento de enero 2027: el índice ordenaba los turnos de examen por nombre de archivo ----------
+// La app pide los dos últimos turnos del índice. Por orden alfabético, «2027-diciembre» quedaba antes que «2027-septiembre»,
+// y en diciembre de 2027 Galera habría mostrado julio y septiembre en lugar del turno vigente.
+test('turnos de examen: la app toma los dos más nuevos por año y mes, en cualquier orden del índice', () => {
+  const { ordenTurno } = correr('app.js', ['MESES_TURNO', 'ordenTurno']);
+  const ids = ['2027-diciembre', '2026-septiembre', '2027-julio', '2026-diciembre', '2027-febrero', '2027-septiembre'];
+  const orden = [...ids].sort((a, b) => ordenTurno(a) - ordenTurno(b));
+  assert.deepEqual(orden, ['2026-septiembre', '2026-diciembre', '2027-febrero', '2027-julio', '2027-septiembre', '2027-diciembre']);
+  assert.equal(ordenTurno('2027-setiembre'), ordenTurno('2027-septiembre'));
+  assert.ok(ordenTurno('2027-raro') < ordenTurno('2027-enero'), 'un mes desconocido va primero del año');
+});
+
+test('turnos de examen: datos/indice.json los guarda en orden de año y mes (como los ordena cursada_datos.py)', () => {
+  const { ordenTurno } = correr('app.js', ['MESES_TURNO', 'ordenTurno']);
+  const M = json('datos', 'indice.json').mesas.map(m => m.id);
+  assert.deepEqual(M, [...M].sort((a, b) => ordenTurno(a) - ordenTurno(b)));
+  assert.ok(M.every(id => ordenTurno(id) % 100 > 0), 'cada turno tiene un mes reconocible: ' + M.join(', '));
+  const py = fs.readFileSync(path.join(raiz, '.github', 'scripts', 'cursada_datos.py'), 'utf8');
+  assert.match(py, /indice\["mesas"\]\.sort\(key=orden_turno\)/, 'el script vuelve a ordenar por nombre de archivo');
+});

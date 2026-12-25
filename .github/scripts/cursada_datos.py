@@ -47,6 +47,17 @@ RE_HORA = re.compile(r"\b(\d{1,2})(?:[:.](\d\d))?\s*A\s*(\d{1,2})(?:[:.](\d\d))?
 RE_ETIQUETA = re.compile(r"^(Te[oó]rico\s*-?\s*Pr[aá]ctico|Te[oó]rico|Pr[aá]ctico|Comisi[oó]n\s*\d+|HORARIO)\b", re.I)
 
 
+MESES_TURNO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def orden_turno(t):
+    """Orden de los turnos en el índice: por año y mes, no por nombre de archivo (la app toma los dos últimos,
+    y por orden alfabético «2027-diciembre» quedaba antes que «2027-septiembre»). Un mes que no reconoce va primero."""
+    anio, _, mes = str(t["id"]).partition("-")
+    mes = norm(mes).replace("setiembre", "septiembre")
+    return (anio, MESES_TURNO.index(mes) + 1 if mes in MESES_TURNO else 0, t["id"])
+
+
 def norm(s):
     s = unicodedata.normalize("NFD", str(s)).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
@@ -547,7 +558,7 @@ def main():
     cambios += actualizar_feriados(indice)
     cambios += actualizar_pedidos()
     indice["ofertas"].sort(key=lambda x: x["id"])
-    indice["mesas"].sort(key=lambda x: x["archivo"])
+    indice["mesas"].sort(key=orden_turno)
     if escribir("indice.json", indice):
         cambios.append("indice.json")
     print("cambios:", ", ".join(cambios) or "ninguno")
