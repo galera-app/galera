@@ -224,3 +224,20 @@ test('v180: en el álbum, una aprobada sin ejemplar se cuenta como aprobada pero
     }
   }, { n: 300 });
 });
+
+// ---------- v219: tablero de la bibliografía (/textos/) ----------
+test('v219: datos/textos.json y la cobertura de resumenes/indice.json cuentan lo mismo, materia por materia', () => {
+  const T = datos('textos.json').materias, C = JSON.parse(fs.readFileSync(path.join(raiz, 'resumenes', 'indice.json'), 'utf8')).cobertura;
+  const n = (m, e) => m.textos.filter(x => x[2] === e).length;
+  assert.deepEqual(T.map(m => [m.id, m.textos.length, n(m, 'r'), n(m, 'p'), n(m, 'f')]), C.map(c => [c.id, c.total, c.resumidos, c.en_proceso, c.faltan.length]));
+});
+test('v219: el tablero filtra por estado y sin tildes, pone primero los que faltan y «Tengo este texto» manda la cita que se tocó', () => {
+  const V = { tx: { q: '', mat: '', est: '' } }, mails = [];
+  const m = { id: 'x', nombre: 'X', textos: [['U1', 'Áviles, uno', 'r'], ['U1', 'Eco, dos', 'p'], ['U2', 'Aviles, tres', 'f']] };
+  const { textosDe, txMandar } = correr('textos-ui.js', ['textosDe', 'txMandar'], { V, D: { textos: { materias: [m] } }, sinTildes: s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), mailTexto: (...a) => mails.push(a) });
+  assert.deepEqual(Array.from(textosDe(m), x => x[1]), [2, 1, 0]);
+  V.tx.q = 'avilés'; assert.deepEqual(Array.from(textosDe(m), x => x[1]), [2, 0]);
+  V.tx.est = 'r'; assert.deepEqual(Array.from(textosDe(m), x => x[1]), [0]);
+  txMandar(0, 2); txMandar(0, 9);
+  assert.deepEqual(mails, [['x', 'X', 'U2', 'Aviles, tres']]);
+});

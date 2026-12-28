@@ -84,6 +84,7 @@ def pantallas(dist):
         ("apunte de /r/", apunte_de_r(dist), None),
         ("simulador de escandallo", "/simuladores/escandallo.html", None),
         ("directorio", "/directorio/", None),
+        ("textos", "/textos/", None),
         ("buscar", "/buscar/", None),
     ]
 

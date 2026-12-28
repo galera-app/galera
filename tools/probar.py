@@ -195,6 +195,7 @@ ESQUEMAS = {
     "datos/calendario-2026.json": ("feriados", {"fecha": str, "t": str, "tipo": str}),
     "datos/glosario.json": ("terminos", {"t": str, "materias": list, "acepciones": list}),
     "datos/directorio.json": ("actores", {"id": str, "tipo": str, "n": str}),
+    "datos/textos.json": ("materias", {"id": str, "nombre": str, "textos": list}),
     "datos/biblioteca.json": ("libros", {"id": str, "t": str, "autor": str}),
     "datos/eventos.json": ("eventos", {"id": str, "t": str, "tipo": str, "desde": str, "hasta": str}),
     "datos/plan.json": ("etapas", {"id": str, "t": str, "items": list}),

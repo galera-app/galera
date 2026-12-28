@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05",
+ "actualizado": "2026-12-28",
  "nota": "Apuntes propios de Fidel Chaves, hechos para estudiar. No reemplazan la bibliografía ni las clases. Pueden tener errores: si encontrás uno, avisame con «Contame qué falta».",
  "materias": [
   {
@@ -1274,12 +1274,8 @@
    "nombre": "Corrección de Estilo",
    "total": 38,
    "resumidos": 26,
-   "en_proceso": 2,
+   "en_proceso": 3,
    "faltan": [
-    [
-     "Unidad 1",
-     "Ahern, A., 2020, “Modalidad, modo y actitudes proposicionales”, en Escandell Vidal, M.V., Amenós Pons, J. y Ahern, A. (eds.), Pragmática, Madrid: Akal, pp. 190-211."
-    ],
     [
      "Unidad 1",
      "Real Academia Española, 2010, Nueva gramática de la lengua española, Madrid. Espasa Calpe (§ 24.7 y §24.8 Concordancia de tiempos I y II)."
@@ -1445,79 +1441,15 @@
    "nombre": "Registro y Organización de Materiales Editoriales",
    "total": 78,
    "resumidos": 1,
-   "en_proceso": 26,
+   "en_proceso": 50,
    "faltan": [
-    [
-     "Unidad 1",
-     "Cordón García, José A. “Bibliografía general internacional y control bibliográfico universal”. En: Las fuentes de información, coord. por Isabel de Torres Ramírez. Madrid: Síntesis, 1999. (p. 9-38)"
-    ],
-    [
-     "Unidad 1",
-     "Cordón García, José A. et al.\"Libros y e-libros\". En: Las nuevas fuentes de información: información y búsqueda documental en el contexto de la web 2.0. Madrid: Pirámide, 2010. (p. 71-110)"
-    ],
-    [
-     "Unidad 1",
-     "Etorena, Joaquín. “La cuchara y el océano: la red de las redes y el trabajo editorial”. Libros de México, n. 74, (agosto-octubre 2004), p. 19-24"
-    ],
-    [
-     "Unidad 1",
-     "Uribe, Richard y Robert Max Steenkist. El depósito legal en los países de Latinoamérica en 2005. Bogotá: Centro Regional para el Fomento del Libro en América Latina y el Caribe (CERLALC), 2005. https://cerlalc.org/wp-content/uploads/publicaciones/olb/PUBLICACIONES_OLB_ %20El-deposito-legal-en-los-paises-de-Latinoamerica-en-2005-Su-vigencia-ynormatividad-Estadisticas-comparativas_v1_011205.pdf"
-    ],
-    [
-     "Unidad 1",
-     "Zaid, Gabriel. Los demasiados libros. Barcelona: Anagrama, 1996. (p. 11-38)"
-    ],
-    [
-     "Unidad 2",
-     "Angelozzi, Silvina M. y Sandra G. Martín. “Metadatos”. En: Metadatos para la descripción de recursos electrónicos en línea. Buenos Aires: Alfagrama, 2010. (p. 23-28)."
-    ],
-    [
-     "Unidad 2",
-     "Cámara Argentina del Libro. Manual para editoriales. Buenos Aires: CAL, 2005."
-    ],
-    [
-     "Unidad 2",
-     "Human Rights Information and Documentation Systems (HURIDOCS). Guías para registrar nombres de personas. Versoix (Suiza): Huridocs, 2002."
-    ],
     [
      "Unidad 2",
      "Martínez Arellano, F. F.; Palma Peña, J. M. “Metadatos para la organización de publicaciones académicas”. En Filiberto Felipe Martínez Arellano, coord. Organización de la información con RDA: su presencia en los catálogos de bibliotecas de América Latina. México: UNAM, 2020. (p. 1-27)"
     ],
     [
      "Unidad 2",
-     "Ríos Hilario, Ana B. “El registro bibliográfico”. En: Nuevos horizontes en el análisis de los registros y la normativa bibliográfica. Gijón: Trea, 2003. (p. 23-33)."
-    ],
-    [
-     "Unidad 2",
-     "Spedalieri, Graciela. “Forma de los nombres (nombres personales)”, En Catalogación de monografías impresas. Buenos Aires: Alfagrama, 2007. (p. 238-255)."
-    ],
-    [
-     "Unidad 2",
      "Torres, Silvia; Adina González Bonorino; Irina Vavilova. (2017). La cita y referencia bibliográfica: guía basada en las normas APA. 3ª edición, rev. y ampl. Buenos Aires, Universidad de Ciencias Empresariales y Sociales."
-    ],
-    [
-     "Unidad 3",
-     "Calasso, Roberto. “Solapa de solapas”, En Cien cartas a un desconocido. Madrid: Anagrama, 2007. (p. 15-21)."
-    ],
-    [
-     "Unidad 3",
-     "Eco, Umberto. “Elogio del resumen”. Libros y artes, n. 4, abril 2003, p. 24-26."
-    ],
-    [
-     "Unidad 3",
-     "Del Castillo Zayas, Yulennys M. \"El hipertexto: su implicación en resúmenes automáticos\". En: Resúmenes documentales: su evolución. Buenos Aires: Alfagrama, 2009. (p. 53-73)."
-    ],
-    [
-     "Unidad 3",
-     "Pinto, María. “Hacia un modelo de representación documental: la técnica de resumir”. Investigación bibliotecológica, v. 5, n. 10 (1991), p. 17-28."
-    ],
-    [
-     "Unidad 3",
-     "Pinto, María. “La operación de resumir: formulación teórica, procedimientos y perspectiva”. Documentación de las Ciencias de la Información, v. 11 (1987), p. 75-99."
-    ],
-    [
-     "Unidad 4",
-     "Argentina. Ley 22.399 ISBN, y decreto reglamentario, 1981."
     ],
     [
      "Unidad 4",
@@ -1525,27 +1457,7 @@
     ],
     [
      "Unidad 5",
-     "Colleu, Gilles. “Construir su catálogo cotidianamente”, En La edición independiente. Buenos Aires: La Marca Editora, 2008. (p. 125-142)."
-    ],
-    [
-     "Unidad 5",
      "Cordón García, José Antonio; Raquel Gómez Díaz, Julio Alonso Arévalo. “Las plataformas de venta de libros electrónicos: modelos de negocio y estrategias de mercado”. BiD: textos universitaris de biblioteconomia i documentació, n. 26 (juny 2011). http://www.ub.edu/bid/26/cordon2.htm."
-    ],
-    [
-     "Unidad 5",
-     "Genette, Gérard. “Introducción” y “El peritexto editorial”, En:Umbrales. México: Siglo XXI, 2001. (p. 7-35)."
-    ],
-    [
-     "Unidad 5",
-     "Pensato, Rino. “La compilación de bibliografías”. En: Curso de bibliografía. Gijón: Trea, 1994. (p. 46-71)."
-    ],
-    [
-     "Unidad 5",
-     "Ramírez, Antonio. “Los años del declive”, En Listos para leer: diseño de libros en España. Madrid: Ministerio de Asuntos Exteriores y de Cooperación, 2005. (p. 2.039-2.043)."
-    ],
-    [
-     "Unidad 5",
-     "Sánchez Vigil, Juan Miguel; Juan Carlos Marcos Recio y Belén Fernández Fuentes. “Catálogos editoriales: características, funciones, tipología y análisis de contenido”. Scire: Representación y organización del conocimiento, v. 14, n. 1 (2008), p. 111-124. http://ibersid.eu/ojs/index.php/scire/issue/view/183."
     ],
     [
      "Unidad 6",
@@ -1565,15 +1477,7 @@
     ],
     [
      "Unidad 6",
-     "Giménez Toledo, Elea; Adelaida Román y Manola Vázquez. “Normalización”, En Adelaida Román, coord., La edición de revistas científicas: guía de buenos usos, 17-33. Madrid: CSIC-CINDOC, 2001."
-    ],
-    [
-     "Unidad 6",
      "Giménez Toledo, Elea; Juan Felipe Córdoba Restrepo, eds. Edición académica y difusión. Libro abierto en Iberoamérica. Bogotá: Editorial Universidad del Rosario - Editorial Comares, 2018."
-    ],
-    [
-     "Unidad 6",
-     "Giordanino, Eduardo P.et al. “Mesa redonda: Escritura y evaluación de trabajos psicoanalíticos”. Revista de Psicoanálisis, v. 58, n. 1 (2001), p. 155-196."
     ],
     [
      "Unidad 6",
@@ -1590,10 +1494,6 @@
     [
      "Unidad 6",
      "Martínez Arellano, Filiberto F.; Palma Peña, Juan M. “Metadatos para la organización de publicaciones académicas”, En Filiberto Felipe Martínez Arellano, coord. Organización de la información con RDA : su presencia en los catálogos de bibliotecas de América Latina, p. 1-27. México: IIBI-UNAM, 2020. http://ru.iibi.unam.mx/jspui/handle/IIBI_UNAM/55"
-    ],
-    [
-     "Unidad 6",
-     "Martinovich, Viviana. El rol de la gestión editorial en las revistas científicas. Apunte de Cátedra. Registro y organización de materiales editoriales, lunes 23 de junio de 2014."
     ],
     [
      "Unidad 6",
@@ -2095,31 +1995,11 @@
    "nombre": "Edición de Publicaciones Periódicas",
    "total": 33,
    "resumidos": 19,
-   "en_proceso": 8,
+   "en_proceso": 13,
    "faltan": [
     [
      "Unidad 1: Introducción a la historia de la prensa y su regulación en la Argentina",
      "Zabaljauregui, Esteban y Dobruskin, Mauro (2006) Historia y crítica de la circulación de publicaciones periódicas. Ficha de cátedra."
-    ],
-    [
-     "Unidad 3: El campo periodístico",
-     "AAVV (2006). “El desafío de la verdad” (Mesa Redonda 1) y “El desafío de la independencia” (Mesa Redonda 7) de Ponencias y Conferencias del Seminario Internacional Desafíos del Periodismo real, en Los Diarios en la Encrucijada del Siglo XXI, Buenos Aires, Clarín (págs. 27 a 45 y 157 a 178)."
-    ],
-    [
-     "Unidad 3: El campo periodístico",
-     "Foglia, Marcos. (2015) “El fin de la nostalgia y la gestión exitosa de medios digitales”, en Roitberg, G. Periodismo disruptivo, (págs. 25 a 31), La crujía."
-    ],
-    [
-     "Unidad 3: El campo periodístico",
-     "Pujol, Dolores (2015) “Algoritmos, editores y métricas en el negocio digital”, en Roitberg, G. Periodismo disruptivo, (págs. 64 a 68), La crujía."
-    ],
-    [
-     "Unidad 3: El campo periodístico",
-     "Dobruskin, Mauro (2021). Periodistas en Debate. Aportes al estudio del campo periodístico. Buenos Aires, Ediciones Imago Mundi."
-    ],
-    [
-     "Unidad 5: Acción editorial: tareas del editor en soporte digital",
-     "Canavilhas, J. (2007) Investigaciones empíricas sobre webperiodismo: estado de la cuestión. En Webnoticia. Propuesta de modelo periodístico para la WWW. (pp. 79-95). Labcom."
     ]
    ]
   },

@@ -456,6 +456,31 @@ def r8_directorio(ses, fallas):
         ctx.close()
 
 
+def r22_textos(ses, fallas):
+    """Tablero de la bibliografía: filtrar por «Faltan», buscar sin tildes y pedir el mail de un texto (la navegación a mailto: se corta)."""
+    ctx = ses.contexto(None)
+    try:
+        page = ctx.new_page()
+        N.observar(page, fallas, ses.origen)
+        page.goto(ses.origen + "/textos/", wait_until="networkidle", timeout=30000)
+        page.click('[data-f="tx-f"]')
+        page.wait_for_timeout(200)
+        if page.locator("#tx-lista .gl-chip--ok").count():
+            fallas.append("con «Faltan» siguen apareciendo textos resumidos")
+        page.fill("#tx-q", "chartíer")
+        page.wait_for_timeout(200)
+        filas = page.locator("#tx-lista .gl-tx-fila")
+        if not filas.count() or "Chartier" not in filas.first.inner_text():
+            fallas.append("buscar «chartíer» no encuentra a Chartier")
+        page.evaluate("window.mailTexto = (...a) => { window.__mail = a; }")
+        page.locator('[data-clic="txMandar"]').first.click()
+        if "Chartier" not in str(page.evaluate("window.__mail || ''")):
+            fallas.append("«Tengo este texto» no arma el mail con la cita")
+        page.click('[data-clic="txCompartir"]')
+    finally:
+        ctx.close()
+
+
 def r9_escansion(ses, fallas):
     """Escansión latina: se escribe un verso, se elige el metro y se apaga el ictus; el resultado sigue al texto."""
     ctx = ses.contexto(None)
@@ -830,6 +855,7 @@ RECORRIDOS = [
     ("19 · datos del verano en el iPhone", r19_verano_iphone),
     ("20 · historia académica del SIU Guaraní", r20_historia_siu),
     ("21 · el simulador como puerta de entrada", r21_puerta_simulador),
+    ("22 · tablero de la bibliografía", r22_textos),
 ]
 
 

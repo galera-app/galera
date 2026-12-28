@@ -67,6 +67,7 @@ Hasta 720 px la cabecera se reemplaza por una barra inferior: un botón por grup
 | Novedades | [/novedades/](/novedades/) | Lo último que se publicó en Galera, las herramientas abiertas para quienes hacen libros, y lo que pidieron quienes la usan. |
 | Preguntas frecuentes | [/preguntas/](/preguntas/) | Respuestas sobre Edición en la Facultad de Filosofía y Letras (UBA): qué cursar primero, inscripción, finales, idiomas y título. Y un lugar para dejar tu pregunta. |
 | Mapas de lectura | [/lecturas/](/lecturas/) | Qué se lee en la carrera de Letras (FFyL, UBA), materia por materia: mapas de los programas 2026, con la teoría de cada lectura y dónde leer las de dominio público. |
+| ¿Qué textos faltan? | [/textos/](/textos/) | El avance de los resúmenes de Edición (FFyL, UBA), texto por texto: qué está resumido, qué está en proceso y qué PDF faltan. Si tenés alguno, mandalo. |
 | Cómo ayudar | [/sostener/](/sostener/) | Cuántas horas lleva Galera, qué cuesta y cómo ayudar con un aporte mensual, un cafecito o tu tiempo. Y el plan de lo que viene. Gratis, sin cuenta ni publicidad. |
 | Configuración | [/config/](/config/) | Perfil, apariencia, avisos y copia de tus datos en Galera. Todo queda en este navegador: sin cuentas ni servidores. |
 | Arcade | [/arcade/](/arcade/) | Jugá para el parcial de Corrección de Estilo (Edición, UBA): preguntas con tres vidas y racha, o tocá el error en un texto. Récords en tu navegador. Gratis. |
@@ -117,7 +118,7 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 163 páginas. Por sección:
+`sitemap.xml` lista 164 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
@@ -146,3 +147,4 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 | /preguntas/ | 1 |
 | /prensa/ | 1 |
 | /sostener/ | 1 |
+| /textos/ | 1 |

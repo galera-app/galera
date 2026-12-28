@@ -583,6 +583,9 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-cob-nom{font:600 var(--t-base)/24px var(--gl-sans);color:var(--texto)}
 .gl-cob-lista .gl-faltan{margin:0 0 16px;gap:8px}
 .gl-cob-mat>summary{cursor:pointer;display:grid;gap:4px}
+.gl-tx-barra{display:flex}.gl-tx-barra .proc{opacity:.45}
+.gl-tx-fila{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px}
+@media (max-width:720px){.gl-tx-fila,.gl-tx summary{grid-template-columns:minmax(0,1fr)!important}}
 .gl-res .gl-aviso{align-items:flex-start}
 .gl-todos{margin:32px 0 0}
 .gl-todos>summary{cursor:pointer;list-style:revert}

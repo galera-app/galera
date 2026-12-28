@@ -132,7 +132,7 @@ CARGA = {"horarios": ["horarios", "mesas", "horarios-ui"], "grafo": ["grafo", "g
          "met": SIM + ["silabas", "metrica", "metrica-ui"],   # met: métrica castellana (metrica.js usa silabas.js)
          "siu": ["siu", "siu-ui"],   # siu: historia académica del SIU Guaraní pegada en Mi carrera (acción siuAbrir)
          "imprenta": ["imprenta"], "gracias": ["gracias"], "prensa": ["imprenta", "imprenta-editor"],   # pdf-lib (vendor/) no va acá: lo baja imprenta.js recién cuando alguien elige un PDF
-         **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
+         **{p: [p + "-ui"] for p in ("biblioteca", "buscar", "directorio", "lecturas", "novedades", "preguntas", "sostener", "textos")}}   # pantallas con un script propio (PANTALLA_SOLA en app.js)
 
 META_COMUN = ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
               '<meta name="author" content="Fidel Chaves">\n'

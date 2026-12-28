@@ -91,6 +91,12 @@
    "titulo": "Mapas de lectura de Letras: qué se lee, materia por materia · Galera",
    "desc": "Qué se lee en la carrera de Letras (FFyL, UBA), materia por materia: mapas de los programas 2026, con la teoría de cada lectura y dónde leer las de dominio público."
   },
+  "textos": {
+   "t": "¿Qué textos faltan?",
+   "url": "/textos/",
+   "titulo": "¿Qué textos faltan? Bibliografía de Edición (UBA) · Galera",
+   "desc": "El avance de los resúmenes de Edición (FFyL, UBA), texto por texto: qué está resumido, qué está en proceso y qué PDF faltan. Si tenés alguno, mandalo."
+  },
   "sostener": {
    "t": "Cómo ayudar",
    "url": "/sostener/",
@@ -185,6 +191,7 @@
  "tabs_ocultas": [
   "arcade",
   "buscar",
+  "textos",
   "inicio"
  ],
  "menu": {
