@@ -583,19 +583,9 @@ main summary{padding-block:10px;min-height:44px;box-sizing:border-box}
 .gl-cob-nom{font:600 var(--t-base)/24px var(--gl-sans);color:var(--texto)}
 .gl-cob-lista .gl-faltan{margin:0 0 16px;gap:8px}
 .gl-cob-mat>summary{cursor:pointer;display:grid;gap:4px}
-/* Tablero de la bibliografía (/textos/): avance en dos tramos (resumido y en proceso) y estado de cada texto */
 .gl-tx-barra{display:flex}.gl-tx-barra .proc{opacity:.45}
-.gl-tx h2.gl-cob-nom{margin:0}
-.gl-tx .gl-barra{align-items:flex-end;flex-wrap:wrap;gap:16px}
-.gl-tx-cifra{margin:0;font:400 var(--t-base)/24px var(--gl-sans);color:var(--texto2)}
-.gl-tx-cifra b{font:600 var(--t-2xl)/38px var(--gl-sans);letter-spacing:-.02em;color:var(--texto)}
-.gl-tx-ley{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font:400 var(--t-sm)/20px var(--gl-sans);color:var(--texto2)}
-.gl-tx-fila{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;align-items:start;overflow-wrap:anywhere}
-.gl-tx-fila .gl-chip{justify-self:start}
-.gl-tx-fila .gl-enlace{display:flex}
-.gl-tx .gl-tarjeta .gl-enlace{display:inline;min-height:0;font:inherit}
-.gl-tx .gl-filtros{margin-top:16px}
-@media (max-width:720px){.gl-tx-fila,.gl-tx .gl-cob-lista summary{grid-template-columns:minmax(0,1fr)}.gl-tx .gl-campo-sel{flex:1 1 100%}}
+.gl-tx-fila{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px}
+@media (max-width:720px){.gl-tx-fila,.gl-tx summary{grid-template-columns:minmax(0,1fr)!important}}
 .gl-res .gl-aviso{align-items:flex-start}
 .gl-todos{margin:32px 0 0}
 .gl-todos>summary{cursor:pointer;list-style:revert}
