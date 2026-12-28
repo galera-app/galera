@@ -17,6 +17,7 @@
   "preguntas": ["app", "preguntas-ui"],
   "lecturas": ["app", "lecturas-ui"],
   "sostener": ["app", "sostener-ui"],
+  "textos": ["app", "textos-ui"],
   "config": ["app"],
   "arcade": ["arcade", "arcade-ui"],
   "buscar": ["buscador", "buscar-ui"],

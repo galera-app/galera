@@ -82,6 +82,9 @@ TOQUES = {
         "Filtrar por tipo y abrir una ficha",
         "Bajar hasta el final de la lista sin que se corte ni se repita",
     ],
+    "textos": [
+        "Filtrar por «Faltan», abrir una materia y tocar «Tengo este texto»: abre el mail con la cita",
+    ],
     "biblioteca": [
         "Filtrar por idioma y abrir un libro con su link oficial",
     ],
@@ -136,6 +139,7 @@ REGLAS = [
     (r"^datos/oferta", ["horarios", "calendario"]),
     (r"^datos/calendario", ["calendario"]),
     (r"^datos/directorio", ["directorio"]),
+    (r"^datos/textos", ["textos"]),
     (r"^datos/(novedades|plan)", ["novedades", "sostener"]),
     (r"^datos/(mecenas|sostener)", ["sostener"]),
     (r"^datos/marca\.json$", ["inicio", "menu"]),

@@ -40,7 +40,7 @@ const ajustarTab = () => { if (esPro() && V.tab !== 'inicio' && V.tab !== 'doc' 
 const CONTACTO = 'hola@galera.com.ar'; // alias público de Galera (Email Routing)
 const SOPORTE = 'soporte@galera.com.ar'; // errores y fallas de la app
 const V = { sim: '', nov: '', lec: '', pos: false, faq: '', faqAbierta: '', faqEnviada: '', faqCerrada: '', bib: 'libros', perIdi: 'es', perTipo: '', bl: { q: '', origen: '', tema: '', mat: '', n: 0 }, tab: 'inicio', cambiaPerfil: false, vista: 'tabla', oferta: '', verPasados: false, calFiltro: 'todo', sugeridas: null, verAprobadas: false, verSem: false,
-  res: { materia: '', apunte: '', sec: '' }, busq: '', bus: { q: '', pide: null, hecha: null, res: [], rap: [], pregs: [], error: false }, quiz: {}, ayuda: {}, tema: '', glo: { q: '', mat: '', vista: 'lista', sel: -1, vb: null }, dir: { tipo: 'editorial', q: '', prov: '', linea: '', web: false, letra: '' },
+  res: { materia: '', apunte: '', sec: '' }, busq: '', bus: { q: '', pide: null, hecha: null, res: [], rap: [], pregs: [], error: false }, quiz: {}, ayuda: {}, tema: '', glo: { q: '', mat: '', vista: 'lista', sel: -1, vb: null }, dir: { tipo: 'editorial', q: '', prov: '', linea: '', web: false, letra: '' }, tx: { q: '', mat: '', est: '' },
   invitar: false, invitarTab: '', invitarListo: false, invitaVista: false,
   demo: null, prac: null, retos: false, ausencia: 0, retomado: false, recNota: false }; // demo: el estado real guardado aparte mientras se mira el ejemplo; prac: la ronda de práctica en curso
 // Datos para donar por transferencia (sin comisión). Alias vacío = no se muestra el botón.
@@ -106,6 +106,8 @@ window.ACC = window.ACC || {};
     busRepetir: () => { V.bus.pide = null; lanzarBusqueda(); pintarBusqueda(); },
     busTipeo: (v) => { clearTimeout(buscarEnviar.t); buscarEnviar.t = setTimeout(() => buscarCon(v), 350); },
     dirPag: (n) => { V.dir.n = n; $('#dir-lista').innerHTML = directorioLista(); const c = $('#dir-lista .gl-cuenta'); if (c) { c.setAttribute('tabindex', '-1'); c.focus(); } },
+    txBuscar: (v) => { V.tx.q = v; $('#tx-lista').innerHTML = textosLista(); },
+    txCompartir: () => compartir(location.origin + '/textos/', '¿Qué textos faltan? Resúmenes de Edición (UBA)', 'pantalla', 'textos'),
     dirBuscar: (v) => { V.dir.q = v; V.dir.n = 0; $('#dir-lista').innerHTML = directorioLista(); $('#dir-mapa').innerHTML = directorioMapaVista(); },
     dirTipo: (t) => { V.dir = { tipo: t, q: '', prov: '', linea: '', web: false, letra: '', mapa: V.dir.mapa }; render(); },
     dirLimpiar: () => { V.dir = { tipo: V.dir.tipo, q: '', prov: '', linea: '', web: false, letra: '', mapa: V.dir.mapa }; render(); },
@@ -361,7 +363,7 @@ async function conIdiomas(of) {
 }
 // Scripts bajo demanda (MARCO.carga lo escribe tools/armar.py). Cada pantalla pide los suyos; el resto de la gente no los baja.
 // Pantallas con un script propio del mismo nombre que la pestaña (directorio-ui.js, biblioteca-ui.js…).
-const PANTALLA_SOLA = new Set(['biblioteca', 'buscar', 'directorio', 'lecturas', 'novedades', 'preguntas', 'sostener']);
+const PANTALLA_SOLA = new Set(['biblioteca', 'buscar', 'directorio', 'lecturas', 'novedades', 'preguntas', 'sostener', 'textos']);
 // Simuladores con un motor propio que los demás no bajan: su grupo de CARGA (tools/armar.py). Uno por renglón.
 const SIM_GRUPO = {
   escansion: 'escl',
@@ -508,7 +510,7 @@ function precargar() {
   const t = V.tab;
   if (t === 'resumenes') return cargarResumenes().then(() => V.res.apunte ? traerApunte().catch(() => {}) : null);
   if (t === 'biblioteca') return Promise.all([cargarBiblioteca(), cargarBibExtra('sobre', 'libros-sobre-libros.json'), cargarBibExtra('prog', 'libros-programas.json'), V.bib === 'per' ? cargarBibExtra('per', 'periodicas.json') : null]);
-  const f = { simuladores: cargarSimInfo, arcade: cargarSimInfo, glosario: cargarGlosario, preguntas: cargarPreguntas, lecturas: cargarLecturas, directorio: cargarDirectorio, eventos: cargarEventos, sostener: cargarSostener, novedades: cargarNovedades, links: cargarLinksLibro, inicio: cargarNovedades, imprimir: () => typeof cargarChecklist === 'function' ? cargarChecklist() : null, imprenta: () => typeof prensaAlEntrar === 'function' ? prensaAlEntrar() : null }[t];
+  const f = { simuladores: cargarSimInfo, arcade: cargarSimInfo, glosario: cargarGlosario, preguntas: cargarPreguntas, lecturas: cargarLecturas, directorio: cargarDirectorio, textos: cargarTextos, eventos: cargarEventos, sostener: cargarSostener, novedades: cargarNovedades, links: cargarLinksLibro, inicio: cargarNovedades, imprimir: () => typeof cargarChecklist === 'function' ? cargarChecklist() : null, imprenta: () => typeof prensaAlEntrar === 'function' ? prensaAlEntrar() : null }[t];
   return f ? f() : null;
 }
 // Para tools/prerender.js: deja el estado como lo vería alguien sin datos que entra por esa dirección.
@@ -728,7 +730,7 @@ function render() {
   document.title = tituloPagina();
   altoCab();
   const gr = grupoDe(V.tab); if (gr) (V.gUlt = V.gUlt || {})[gr[0]] = V.tab;
-  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: () => vBiblioteca(), simuladores: vSimuladores, glosario: () => vGlosario(), preguntas: () => vPreguntas(), lecturas: () => vLecturas(), buscar: () => vBuscar(), directorio: () => vDirectorio(), links: vLinks, novedades: () => vNovedades(), sostener: () => vSostener(), eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
+  conFoco($('#main'), () => { ponerMain((V.demo ? bandaEjemplo() : '') + subnav() + invitacionNov() + conTitulo({ doc: () => V.docHtml, inicio: vInicio, carrera: vCarrera, horarios: () => vHorarios(), calendario: () => vCalendario(), resumenes: vResumenes, biblioteca: () => vBiblioteca(), simuladores: vSimuladores, glosario: () => vGlosario(), preguntas: () => vPreguntas(), lecturas: () => vLecturas(), buscar: () => vBuscar(), directorio: () => vDirectorio(), textos: () => vTextos(), links: vLinks, novedades: () => vNovedades(), sostener: () => vSostener(), eventos: vEventos, arcade: () => vArcade() + arcadeInfo(), config: vConfig, imprimir: () => vImprimir(), imprenta: () => vImprenta() }[V.tab]())); capitulares(); ajustarPoster(); });
   $('#main').className = V.tab === 'doc' ? V.docClase : '';
   document.body.classList.toggle('lectura', V.tab === 'doc');
   const can = document.querySelector('link[rel="canonical"]'); if (can && V.tab !== 'doc') can.href = 'https://galera.com.ar' + rutaActual().split('#')[0].split('?')[0];
@@ -1533,6 +1535,7 @@ function vCobertura() {
     <p class="gl-baja">De los ${tot} textos obligatorios de la carrera, ${res} ya están resumidos (${Math.round(res / tot * 100)} %). Para resumir el resto me faltan ${falt} PDF.
       Si tenés alguno (el PDF, fotos o el link de dónde bajarlo), tocá «Tengo este texto» o escribime a <a class="gl-enlace" href="mailto:${CONTACTO}">${CONTACTO}</a>.
       Lo uso solo para armar los resúmenes: la bibliografía no se publica.</p>
+    <p class="gl-m16"><a class="gl-btn gl-btn--sec" href="/textos/">Ver el tablero completo</a></p>
     <ul class="gl-cob-lista">${C.map(c => `<li><details><summary><span class="gl-cob-nom">${esc(c.nombre)}</span>
       <span class="meta gl-num">${pctCob(c)} % resumido${c.en_proceso ? ` · ${c.en_proceso} en proceso` : ''} · ${c.faltan.length ? `faltan ${c.faltan.length}` : 'no falta ninguno'}</span>
       <span class="gl-barra-p" aria-hidden="true"><i data-est="width:${pctCob(c)}%"></i></span></summary>
@@ -1546,16 +1549,25 @@ function faltanMateria(id) {
 }
 function mandarTexto(id, i) {
   const c = coberturaDe(id), f = c && c.faltan[i];
-  if (!f) return;
+  if (f) mailTexto(id, c.nombre, f[0], f[1]);
+}
+function mailTexto(id, nombre, u, cita) {
   medir('tengo_texto', { item_id: id });
-  const asunto = 'Tengo un texto para los resúmenes de ' + c.nombre;
-  const cuerpo = `Hola, tengo este texto de ${c.nombre}${f[0] ? ' (' + f[0] + ')' : ''}:
+  const asunto = 'Tengo un texto para los resúmenes de ' + nombre;
+  const cuerpo = `Hola, tengo este texto de ${nombre}${u ? ' (' + u + ')' : ''}:
 
-${f[1]}
+${cita}
 
 Te lo adjunto (o te paso el link):
 `;
   location.href = 'mailto:' + CONTACTO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+}
+// TABLERO DE LA BIBLIOGRAFÍA (/textos/): datos/textos.json, los mismos textos que `cobertura` con el estado de cada uno. La pantalla está en textos-ui.js.
+async function cargarTextos() {
+  if (D.textos || cargarTextos.va) return;
+  cargarTextos.va = true;
+  try { D.textos = await json('textos.json'); } catch (e) { D.textos = { materias: [], error: true }; }
+  if (V.tab === 'textos') render();
 }
 const leidosDe = m => m.apuntes.filter(a => E.leidos[m.id + '/' + a.id]).length;
 function avanceLectura(m) {
@@ -2511,7 +2523,7 @@ Object.assign(ACC, {
   setCrPre: (...a) => setCrPre(...a), setCrT: (...a) => setCrT(...a), setEsc: (...a) => setEsc(...a), setEstado: (...a) => setEstado(...a),
   setJuego: (...a) => setJuego(...a), setJuegoCfg: (...a) => setJuegoCfg(...a), setNota: (...a) => setNota(...a), setPag: (...a) => setPag(...a), setProp: (...a) => setProp(...a), setEscl: (...a) => setEscl(...a),
   setPagParte: (...a) => setPagParte(...a), setPap: (...a) => setPap(...a), setStats: (...a) => setStats(...a),
-  siguientePrac: (...a) => siguientePrac(...a), sugerir: (...a) => sugerir(...a), sugerirActor: (...a) => sugerirActor(...a),
+  siguientePrac: (...a) => siguientePrac(...a), sugerir: (...a) => sugerir(...a), sugerirActor: (...a) => sugerirActor(...a), txMandar: (...a) => txMandar(...a),
   sugerirLibro: (...a) => sugerirLibro(...a), sugerirPeriodica: (...a) => sugerirPeriodica(...a), sumarAplazo: (...a) => sumarAplazo(...a),
   sumarCanal: (...a) => sumarCanal(...a), sumarCmp: (...a) => sumarCmp(...a), sumarCr: (...a) => sumarCr(...a),
   sumarExamen: (...a) => sumarExamen(...a), tarRubro: (...a) => tarRubro(...a), tarUnidad: (...a) => tarUnidad(...a), tarVigentes: (...a) => tarVigentes(...a), tarComparar: (...a) => tarComparar(...a), tengoTexto: (...a) => tengoTexto(...a),

@@ -1,5 +1,9 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v219 · 2026-12-28
+- Pantalla nueva `/textos/`, «¿Qué textos faltan?»: el tablero de la bibliografía obligatoria para compartir. Avance total y por materia (resumido, en proceso, falta), búsqueda por autor o título, filtros por materia y estado, y «Tengo este texto» en cada uno que falta (`mailTexto()`, que ahora comparte `mandarTexto()`). Interfaz en `textos-ui.js` (grupo `textos` de `CARGA`), datos en `datos/textos.json` (los arma `resumenes.py` de 104 con `cobertura.json`), estilos `.gl-tx-*`. No va en el menú: se entra desde la sección de Resúmenes, que suma el enlace.
+- Resúmenes: `resumenes/indice.json` (`cobertura`) al día: 30 textos bajados del campus pasan de «falta» a «en proceso». Novedad v219 en borrador (voz de Fidel).
+
 ## v218 · 2026-12-10
 - Simulador nuevo, «Métrica castellana» (`/simuladores/metrica.html`, tema «Literatura», materia Teoría y Análisis Literario): mide cada verso con las sílabas de `silabas.js`, sinalefa (también con h muda) y ley del acento final; si no da la medida prueba dialefa, sinéresis, diéresis y sinalefa con la y, y dice cuál usó; nombre del verso, acentos rítmicos y tipo de endecasílabo, hemistiquios del alejandrino y de los compuestos; rima consonante y asonante, esquema y estrofa (soneto, lira, décima, octava real, romance, silva, seguidilla y más). Once ejemplos de dominio público con la edición citada. Motor sin DOM en `metrica.js`, interfaz en `metrica-ui.js` con su grupo `met` de `CARGA`; reusa los estilos `.escl-*`. Pruebas de unidad con versos de medida conocida (99,1 % de líneas), humo, recorrido 16 y pieza en el mapa. Fuentes: Navarro Tomás y Quilis, *Métrica española*. Novedad v218 en borrador (voz de Fidel).
 
