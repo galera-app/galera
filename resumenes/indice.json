@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-30",
  "nota": "Apuntes propios de Fidel Chaves, hechos para estudiar. No reemplazan la bibliografía ni las clases. Pueden tener errores: si encontrás uno, avisame con «Contame qué falta».",
  "materias": [
   {
@@ -470,6 +470,13 @@
      "preguntas": 14
     },
     {
+     "id": "e10-kelly-scan-this-book",
+     "t": "Kevin Kelly: «Scan this book» (2006)",
+     "clave": "E10",
+     "min": 12,
+     "preguntas": 11
+    },
+    {
      "id": "z-simulacro",
      "t": "Simulacro de final — Introducción a la Actividad Editorial",
      "clave": "Z",
@@ -668,6 +675,13 @@
      "preguntas": 15
     },
     {
+     "id": "e7-seleccion-de-originales-piccolini",
+     "t": "Piccolini: la selección de originales en la edición universitaria",
+     "clave": "E7",
+     "min": 10,
+     "preguntas": 11
+    },
+    {
      "id": "z-simulacro",
      "t": "Simulacro integrador de Edición Editorial (0914)",
      "clave": "Z",
@@ -798,6 +812,13 @@
      "preguntas": 15
     },
     {
+     "id": "e9-san-martin-hipertexto",
+     "t": "San Martín: hipertexto, claves de Calvino y análisis de sitios y CD-ROM",
+     "clave": "E9",
+     "min": 16,
+     "preguntas": 12
+    },
+    {
      "id": "z-simulacro",
      "t": "Simulacro integrador (Informática Aplicada a la Producción Editorial, 0917)",
      "clave": "Z",
@@ -813,6 +834,37 @@
     }
    ],
    "pdfs": []
+  },
+  {
+   "id": "0921",
+   "nombre": "Edición Electrónica y Multimedia",
+   "anio": 2026,
+   "examen": "los parciales",
+   "apuntes": [
+    {
+     "id": "e1-libro-y-cultura-de-masas",
+     "t": "Libro y cultura de masas: del debate sobre los medios al libro digital",
+     "clave": "E1",
+     "min": 26,
+     "preguntas": 15
+    },
+    {
+     "id": "e2-lectura-hipertexto-e-interfaces",
+     "t": "Lectura, hipertexto, interfaces y tiempo de consumo",
+     "clave": "E2",
+     "min": 29,
+     "preguntas": 15
+    },
+    {
+     "id": "e3-generaciones-transmedia-y-medios",
+     "t": "Generaciones digitales, transmedia, prosumo y preguntas por el medio",
+     "clave": "E3",
+     "min": 33,
+     "preguntas": 15
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Este resumen se hizo a partir de los textos de la bibliografía. Cubre parte de las unidades 1 a 4: faltan textos en todas, y también la unidad 5. Contrastalo con la bibliografía antes de citar."
   },
   {
    "id": "0922",
@@ -875,6 +927,41 @@
      "clave": "E5",
      "min": 21,
      "preguntas": 15
+    },
+    {
+     "id": "e6-periodismo-disruptivo",
+     "t": "Periodismo disruptivo: gestión de medios digitales, algoritmos y métricas",
+     "clave": "E6",
+     "min": 6,
+     "preguntas": 7
+    },
+    {
+     "id": "e7-escribir-para-la-red",
+     "t": "Escribir y editar para la red",
+     "clave": "E7",
+     "min": 26,
+     "preguntas": 15
+    },
+    {
+     "id": "e8-mesas-redondas-verdad-e-independencia",
+     "t": "Mesas redondas de Clarín: el desafío de la verdad y el de la independencia",
+     "clave": "E8",
+     "min": 14,
+     "preguntas": 12
+    },
+    {
+     "id": "e9-dobruskin-periodistas-en-debate",
+     "t": "Dobruskin: metaperiodismo y crisis del campo periodístico",
+     "clave": "E9",
+     "min": 19,
+     "preguntas": 12
+    },
+    {
+     "id": "e10-canavilhas-investigaciones-sobre-webperiodismo",
+     "t": "Canavilhas: qué dicen las investigaciones sobre webperiodismo",
+     "clave": "E10",
+     "min": 12,
+     "preguntas": 12
     },
     {
      "id": "z-simulacro",
@@ -953,6 +1040,13 @@
      "clave": "E3",
      "min": 24,
      "preguntas": 14
+    },
+    {
+     "id": "e3b-adorno-horkheimer-industria-cultural",
+     "t": "Adorno y Horkheimer: la industria cultural",
+     "clave": "E3b",
+     "min": 14,
+     "preguntas": 12
     },
     {
      "id": "e4a-sujeto-y-poder",
@@ -1058,8 +1152,8 @@
    "id": "0902",
    "nombre": "Introducción a la Actividad Editorial",
    "total": 41,
-   "resumidos": 9,
-   "en_proceso": 1,
+   "resumidos": 10,
+   "en_proceso": 2,
    "faltan": [
     [
      "Unidad 1",
@@ -1115,10 +1209,6 @@
     ],
     [
      "Unidad 4",
-     "“Ley de defensa de la actividad librera” (ley de precio fijo de los libros), Congreso de la Nación, en www.editores.com/documentos/preciofijo.htm"
-    ],
-    [
-     "Unidad 4",
      "Arribas, Adriana, Actores institucionales del sector, ficha de cátedra."
     ],
     [
@@ -1164,10 +1254,6 @@
     [
      "General",
      "Nunberg, Geoffrey (comp.), El futuro del libro. ¿Esto matará eso?, Barcelona, Paidós, 1998."
-    ],
-    [
-     "General",
-     "Vandendorpe, Christian, Del papiro al hipertexto. Ensayo sobre las mutaciones del texto y de la lectura, México, Buenos Aires, Fondo de Cultura Económica, 2003"
     ],
     [
      "General",
@@ -1318,8 +1404,8 @@
    "id": "0913",
    "nombre": "Teoría de los Medios y de la Cultura",
    "total": 25,
-   "resumidos": 22,
-   "en_proceso": 1,
+   "resumidos": 23,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 1: ¿Qué es hacer teoría? Interseccionalidad y pensamiento situado",
@@ -1441,7 +1527,7 @@
    "nombre": "Registro y Organización de Materiales Editoriales",
    "total": 78,
    "resumidos": 1,
-   "en_proceso": 50,
+   "en_proceso": 51,
    "faltan": [
     [
      "Unidad 2",
@@ -1466,10 +1552,6 @@
     [
      "Unidad 6",
      "Abadal, E. & Rius Alcaraz, Ll. “Revistas científicas digitales: características e indicadores“. Revista de Universidad y Sociedad del Conocimiento (RUSC, UOC), v. 3, n. 1 (2006). http://dx.doi.org/10.7238/rusc.v3i1.272."
-    ],
-    [
-     "Unidad 6",
-     "Aparicio, Alicia; Banzato, Guillermo; Liberatore, Gustavo. Manual de gestión editorial de revistas científicas de ciencias sociales y humanas: buenas prácticas y criterios de calidad. Buenos Aires: CLACSO: CAICYT-CONICET: PISAC: MINCyT, 2016."
     ],
     [
      "Unidad 6",
@@ -1558,15 +1640,11 @@
    "nombre": "Informática Aplicada a la Administración Editorial",
    "total": 38,
    "resumidos": 19,
-   "en_proceso": 2,
+   "en_proceso": 3,
    "faltan": [
     [
      "Unidad 2: Dimensiones de la empresa editorial y sus requerimientos de información",
      "Alonso Erausquin, M. (2004). “Las señas del cambio”. El libro en un libro. Madrid, Torre."
-    ],
-    [
-     "Unidad 2: Dimensiones de la empresa editorial y sus requerimientos de información",
-     "Zallo Elguezabal, R. (2017). Desenredando la economía de la cultura. Madrid, Periférica."
     ],
     [
      "Unidad 3: Fundamentos del enfoque sistémico aplicado a la organización editorial",
@@ -1634,14 +1712,9 @@
    "id": "0917",
    "nombre": "Informática Aplicada a la Producción Editorial",
    "total": 14,
-   "resumidos": 13,
+   "resumidos": 14,
    "en_proceso": 0,
-   "faltan": [
-    [
-     "Unidad 5: La producción de publicaciones digitales",
-     "SAN MARTÍN, P. (2003). Hipertexto. Seis propuestas para este milenio. Buenos Aires: La crujía."
-    ]
-   ]
+   "faltan": []
   },
   {
    "id": "0918",
@@ -1905,17 +1978,9 @@
    "id": "0921",
    "nombre": "Edición Electrónica y Multimedia",
    "total": 42,
-   "resumidos": 2,
-   "en_proceso": 20,
+   "resumidos": 20,
+   "en_proceso": 5,
    "faltan": [
-    [
-     "Unidad 1",
-     "Chartier, R. (2021). Lectura y pandemia (1ª ed., pp. 11–27, 38–41). Katz Editores."
-    ],
-    [
-     "Unidad 1",
-     "Landow, G. (1995). El hipertexto y la teoría crítica. En Hipertexto: la convergencia de la teoría crítica contemporánea y la tecnología (pp. 13–49). Paidós."
-    ],
     [
      "Unidad 1",
      "Murduchowicz, R. (2021). Competencias digitales. En Adolescentes, participación y ciudadanía digital (pp. 34–38). Fondo de Cultura Económica."
@@ -1951,10 +2016,6 @@
     [
      "Unidad 3",
      "Murduchowicz, R. (2018). Prólogo. En Cómo se informan los adolescentes en la era digital (pp. 9–19). Penguin Random House Grupo Editorial."
-    ],
-    [
-     "Unidad 3",
-     "Scolari, C. A. (2013). ¿Qué son las narrativas transmedia? En Narrativas transmedia: Cuando todos los medios cuentan (pp. 21–58). Deusto."
     ],
     [
      "Unidad 3",
@@ -1994,8 +2055,8 @@
    "id": "0922",
    "nombre": "Edición de Publicaciones Periódicas",
    "total": 33,
-   "resumidos": 19,
-   "en_proceso": 13,
+   "resumidos": 31,
+   "en_proceso": 1,
    "faltan": [
     [
      "Unidad 1: Introducción a la historia de la prensa y su regulación en la Argentina",
@@ -2008,15 +2069,11 @@
    "nombre": "Teoría y Análisis Literario (Letras)",
    "total": 40,
    "resumidos": 0,
-   "en_proceso": 32,
+   "en_proceso": 33,
    "faltan": [
     [
      "Unidad I",
      "Ludmer, J. Clases 1985. Algunos problemas de teoría literaria. (selección)"
-    ],
-    [
-     "Unidad I",
-     "Piglia, R. “Teoría del complot”"
     ],
     [
      "Unidad I",

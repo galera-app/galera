@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v226 · 2026-12-30
+- Resúmenes: doce apuntes nuevos (0902 E10, 0913 E3b, 0914 E7, 0917 E9, 0922 E6 a E10 y 0921 E1 a E3, materia nueva) y el aviso del principio corregido en E3 y E5 de 0922. La 0917 queda con toda su bibliografía obligatoria resumida. `datos/textos.json` y la cobertura de `resumenes/indice.json` al día. Novedad v226, con el texto aprobado por Fidel.
+
 ## v225 · 2026-12-28
 - Para docentes: al pie de `/simuladores/` (ancla `#docentes`), cómo usar los simuladores en clase (proyectarlos con el QR de cada uno o pasar el link; sin cuenta ni instalar nada) y un enlace al buzón para pedir un caso de la materia. Los mensajes a las cátedras, con los links por materia, quedan en borrador para Fidel (no van en el repositorio). Novedad v225, revisada por Fidel (el cambio es del 14/12).
 
