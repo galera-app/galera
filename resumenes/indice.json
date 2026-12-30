@@ -1113,6 +1113,86 @@
    "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar."
   },
   {
+   "id": "0920",
+   "nombre": "Fundamentos de Diseño Gráfico para Editores",
+   "anio": 2026,
+   "examen": "los parciales",
+   "apuntes": [
+    {
+     "id": "e1a-cultura-del-diseno-y-empresa",
+     "t": "Cultura del diseño, diseño global en la empresa y branding digital",
+     "clave": "E1a",
+     "min": 23,
+     "preguntas": 15
+    },
+    {
+     "id": "e1b-diseno-grafico-profesion-y-responsabilidad",
+     "t": "El diseño gráfico como profesión: funciones, responsabilidad social y profesiones del diseño",
+     "clave": "E1b",
+     "min": 21,
+     "preguntas": 15
+    },
+    {
+     "id": "e2-lectura-libro-y-revolucion-digital",
+     "t": "Lectura, libro y revolución digital",
+     "clave": "E2",
+     "min": 24,
+     "preguntas": 15
+    },
+    {
+     "id": "e3-historia-del-libro-y-la-tipografia",
+     "t": "Historia del libro y la tipografía: de Morris a Cranbrook",
+     "clave": "E3",
+     "min": 21,
+     "preguntas": 15
+    },
+    {
+     "id": "e3b-pelta-pensamiento-tipografico-moderno",
+     "t": "Pelta: el pensamiento tipográfico moderno (de la Bauhaus al Estilo Internacional)",
+     "clave": "E3b",
+     "min": 10,
+     "preguntas": 15
+    },
+    {
+     "id": "e4a-diseno-de-libros-haslam",
+     "t": "Diseño de libros: enfoques, página, retícula y tipo-imagen",
+     "clave": "E4a",
+     "min": 21,
+     "preguntas": 15
+    },
+    {
+     "id": "e4b-tipografia-digital-e-interfaz-del-libro",
+     "t": "Tipografía digital e interfaz del libro",
+     "clave": "E4b",
+     "min": 23,
+     "preguntas": 15
+    },
+    {
+     "id": "e5-diseno-de-informacion-e-inclusion",
+     "t": "Diseño de información, accesibilidad e inclusión",
+     "clave": "E5",
+     "min": 27,
+     "preguntas": 15
+    },
+    {
+     "id": "z-simulacro",
+     "t": "Simulacro de parcial (Fundamentos de Diseño Gráfico para Editores, 0920)",
+     "clave": "Z",
+     "min": 6,
+     "preguntas": 0
+    },
+    {
+     "id": "z-simulacro-respuestas",
+     "t": "Respuestas del simulacro (0920)",
+     "clave": "Z",
+     "min": 7,
+     "preguntas": 0
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Este resumen se hizo a partir de los textos de la cátedra, varios escaneados. Lo marcado como [verificar] o [reconstruido] no se pudo confirmar en esos textos: contrastalo con la bibliografía antes de citar."
+  },
+  {
    "id": "ingles",
    "nombre": "Inglés (niveles 1, 2 y 3)",
    "anio": 2026,
@@ -1970,8 +2050,8 @@
    "id": "0920",
    "nombre": "Fundamentos de Diseño Gráfico para Editores",
    "total": 25,
-   "resumidos": 1,
-   "en_proceso": 24,
+   "resumidos": 25,
+   "en_proceso": 0,
    "faltan": []
   },
   {

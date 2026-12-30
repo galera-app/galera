@@ -1,5 +1,8 @@
 # Cambios de Cursada (ficha.github.io/cursada)
 
+## v227 · 2026-12-30
+- Resúmenes: materia nueva, Fundamentos de Diseño Gráfico para Editores (0920), con ocho apuntes (E1a, E1b, E2, E3, E3b, E4a, E4b, E5) y el simulacro con respuestas, cotejados con los textos de la cátedra. Los 25 textos obligatorios pasan a «resumido» en `datos/textos.json` y en la cobertura. Novedad v227 en borrador (voz de Fidel).
+
 ## v226 · 2026-12-30
 - Resúmenes: doce apuntes nuevos (0902 E10, 0913 E3b, 0914 E7, 0917 E9, 0922 E6 a E10 y 0921 E1 a E3, materia nueva) y el aviso del principio corregido en E3 y E5 de 0922. La 0917 queda con toda su bibliografía obligatoria resumida. `datos/textos.json` y la cobertura de `resumenes/indice.json` al día. Novedad v226, con el texto aprobado por Fidel.
 

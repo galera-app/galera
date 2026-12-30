@@ -2,6 +2,18 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 227,
+   "fecha": "2026-12-30",
+   "tipo": "resumenes",
+   "perfil": "estudiante",
+   "materias": [
+    "0920"
+   ],
+   "titulo": "Fundamentos de Diseño Gráfico, con toda la bibliografía resumida",
+   "texto": "Fundamentos de Diseño Gráfico para Editores entra a Resúmenes con los 25 textos obligatorios. Son ocho apuntes con preguntas para autoevaluarte, de Morris y la Bauhaus a la tipografía digital y el diseño inclusivo, y un simulacro de parcial con sus respuestas. Si ves un error, contámelo.",
+   "url": "https://galera.com.ar/r/"
+  },
+  {
    "v": 226,
    "fecha": "2026-12-30",
    "tipo": "resumenes",
