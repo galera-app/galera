@@ -118,11 +118,11 @@ Columnas con los mismos grupos del menú (perfil estudiante) más:
 
 ## Páginas publicadas
 
-`sitemap.xml` lista 164 páginas. Por sección:
+`sitemap.xml` lista 251 páginas. Por sección:
 
 | Sección | Páginas |
 |---|---:|
-| /r/ | 113 |
+| /r/ | 200 |
 | /simuladores/ | 21 |
 | /lecturas/ | 6 |
 | /guias/ | 2 |
