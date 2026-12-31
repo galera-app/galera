@@ -3,6 +3,7 @@
 ## v228 · 2026-12-31
 - Resúmenes: cuatro materias nuevas, Registro y Organización de Materiales Editoriales (0915, 17 apuntes y un simulacro con respuestas), Marketing Editorial (0918, 14), Teoría y Análisis Literario (`tal`, 8) y Epistemología y Métodos de Antropología (`antropo`, 12). Suman apuntes 0902 (3), 0911 (1), 0916 (3), 0919 (1) y 0921 (2). Todos cotejados con sus textos. `datos/textos.json` y la cobertura al día.
 - Resúmenes: los apuntes de 0905 y 0911 que ya estaban publicados quedan cotejados con los textos de la cátedra. Cambian respuestas: en 0905, E6 (preguntas 1 y 5), E4b (pregunta 9) y los ejercicios de cálculo 1 y 6; en 0911, T03 (pregunta 13), P06, P10, P11, el modelo de primer parcial (pregunta 10) y el simulacro B del segundo parcial. Hay que regenerar sus descargas.
+- Descargas: los 65 apuntes nuevos (v226 a v228) salen sin PDF ni EPUB, y se oculta la descarga vieja de los 92 corregidos (sus entradas salen de `datos/descargas/`). Quedan en `PENDIENTES` de `tools/controlar_descargas.py`, que pide sacarlos cuando tengan sus archivos. Decisión de Fidel. Antropología y Teoría Literaria tampoco tienen descargas todavía (el control solo mira materias con código).
 
 ## v227 · 2026-12-30
 - Resúmenes: materia nueva, Fundamentos de Diseño Gráfico para Editores (0920), con ocho apuntes (E1a, E1b, E2, E3, E3b, E4a, E4b, E5) y el simulacro con respuestas, cotejados con los textos de la cátedra. Los 25 textos obligatorios pasan a «resumido» en `datos/textos.json` y en la cobertura. Novedad v227, con el texto aprobado por Fidel.
