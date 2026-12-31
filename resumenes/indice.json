@@ -117,14 +117,14 @@
      "id": "e12-impersonalidad-y-usos-de-se",
      "t": "Impersonalidad, sujetos arbitrarios y usos de *se*",
      "clave": "T11",
-     "min": 25,
+     "min": 19,
      "preguntas": 14
     },
     {
      "id": "e13a-locutor-ethos-y-generos-editoriales-tosi",
      "t": "Construcción del locutor, destinatario y ethos autoral; géneros editoriales",
      "clave": "T12a",
-     "min": 19,
+     "min": 18,
      "preguntas": 14
     },
     {
@@ -145,21 +145,21 @@
      "id": "g-gerundios-usos-y-tipos",
      "t": "Gerundios: usos correctos e incorrectos, tipos de gerundio",
      "clave": "T12c",
-     "min": 17,
+     "min": 12,
      "preguntas": 15
     },
     {
      "id": "m-tiempo-modo-condicionales-y-estructura-argumental",
      "t": "Tiempo, modo y aspecto: correlación, modalidad, aspectualidad, condicionales y estructura argumental",
      "clave": "T10c",
-     "min": 16,
+     "min": 13,
      "preguntas": 15
     },
     {
      "id": "d-determinativos-subjetivemas-y-convenciones-editoriales",
      "t": "Determinativos, subjetivemas y convenciones editoriales",
      "clave": "T05b",
-     "min": 15,
+     "min": 14,
      "preguntas": 15
     },
     {
@@ -482,6 +482,27 @@
      "clave": "E10",
      "min": 12,
      "preguntas": 11
+    },
+    {
+     "id": "e11-vandendorpe-del-papiro-al-hipertexto",
+     "t": "Vandendorpe: del papiro al hipertexto",
+     "clave": "E11",
+     "min": 18,
+     "preguntas": 15
+    },
+    {
+     "id": "e12-ley-25542-precio-uniforme",
+     "t": "Ley 25.542: precio uniforme del libro",
+     "clave": "E12",
+     "min": 5,
+     "preguntas": 11
+    },
+    {
+     "id": "e13-epstein-decadencia-y-auge-de-las-editoriales",
+     "t": "Epstein: decadencia y auge de las editoriales",
+     "clave": "E13",
+     "min": 11,
+     "preguntas": 14
     },
     {
      "id": "z-simulacro",
@@ -1162,6 +1183,149 @@
    "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar."
   },
   {
+   "id": "0915",
+   "nombre": "Registro y Organización de Materiales Editoriales",
+   "anio": 2026,
+   "examen": "los parciales",
+   "apuntes": [
+    {
+     "id": "e1-control-bibliografico-y-paratextos",
+     "t": "Control bibliográfico y paratextos",
+     "clave": "E1",
+     "min": 23,
+     "preguntas": 15
+    },
+    {
+     "id": "e2-descripcion-bibliografica-y-encabezamientos",
+     "t": "Descripción bibliográfica y encabezamientos de autores",
+     "clave": "E2",
+     "min": 22,
+     "preguntas": 15
+    },
+    {
+     "id": "e3-resumenes-y-resenas",
+     "t": "La descripción del contenido: resúmenes y reseñas",
+     "clave": "E3",
+     "min": 27,
+     "preguntas": 15
+    },
+    {
+     "id": "e4-metadatos-e-identificadores",
+     "t": "Metadatos e identificadores bibliográficos",
+     "clave": "E4",
+     "min": 32,
+     "preguntas": 15
+    },
+    {
+     "id": "e5-catalogos-editoriales",
+     "t": "Catálogos editoriales y comunicación científica",
+     "clave": "E5",
+     "min": 21,
+     "preguntas": 18
+    },
+    {
+     "id": "e6-lecturas-complementarias-u1-u5",
+     "t": "Lecturas complementarias de las unidades 1 a 5",
+     "clave": "E6",
+     "min": 59,
+     "preguntas": 15
+    },
+    {
+     "id": "e7-comunicacion-cientifica-y-acceso-abierto",
+     "t": "Comunicación científica, revistas y acceso abierto",
+     "clave": "E7",
+     "min": 31,
+     "preguntas": 15
+    },
+    {
+     "id": "e8-solapas-resumenes-y-catalogos",
+     "t": "Solapas, resúmenes automáticos y catálogos",
+     "clave": "E8",
+     "min": 15,
+     "preguntas": 14
+    },
+    {
+     "id": "e9-control-bibliografico-deposito-legal-y-paratextos",
+     "t": "Control bibliográfico, depósito legal y paratextos",
+     "clave": "E9",
+     "min": 17,
+     "preguntas": 14
+    },
+    {
+     "id": "e10-registro-bibliografico-metadatos-y-nombres",
+     "t": "Registro bibliográfico, metadatos y nombres de autor",
+     "clave": "E10",
+     "min": 11,
+     "preguntas": 14
+    },
+    {
+     "id": "e11-resumir-numerar-y-compilar-bibliografias",
+     "t": "Resumir, numerar y compilar bibliografías",
+     "clave": "E11",
+     "min": 11,
+     "preguntas": 14
+    },
+    {
+     "id": "e12-revistas-cientificas-normas-arbitraje-y-gestion",
+     "t": "Revistas científicas: normas, arbitraje y gestión",
+     "clave": "E12",
+     "min": 9,
+     "preguntas": 14
+    },
+    {
+     "id": "e13-revistas-digitales-y-articulo-cientifico",
+     "t": "Revistas digitales y artículo científico",
+     "clave": "E13",
+     "min": 11,
+     "preguntas": 14
+    },
+    {
+     "id": "e14-abadal-revistas-cientificas-situacion-y-retos",
+     "t": "Revistas científicas: situación y retos",
+     "clave": "E14",
+     "min": 14,
+     "preguntas": 15
+    },
+    {
+     "id": "e15-unesco-recomendacion-sobre-ciencia-abierta",
+     "t": "Unesco: la Recomendación sobre la Ciencia Abierta",
+     "clave": "E15",
+     "min": 14,
+     "preguntas": 15
+    },
+    {
+     "id": "e16-edicion-academica-y-difusion",
+     "t": "Edición académica y difusión: el libro en acceso abierto en Iberoamérica",
+     "clave": "E16",
+     "min": 17,
+     "preguntas": 15
+    },
+    {
+     "id": "e17-manual-de-gestion-editorial-de-revistas",
+     "t": "Manual de gestión editorial de revistas científicas",
+     "clave": "E17",
+     "min": 18,
+     "preguntas": 15
+    },
+    {
+     "id": "z-simulacro",
+     "t": "Simulacro de parcial (Registro y Organización de Materiales Editoriales, 0915)",
+     "clave": "Z",
+     "min": 6,
+     "preguntas": 0
+    },
+    {
+     "id": "z-simulacro-respuestas",
+     "t": "Respuestas del simulacro (0915)",
+     "clave": "Z",
+     "min": 7,
+     "preguntas": 0
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Este resumen se hizo a partir del manual de la cátedra (Giordanino, 2010), escaneado, y tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con el libro antes de citar."
+  },
+  {
    "id": "0918",
    "nombre": "Marketing Editorial",
    "anio": 2026,
@@ -1414,6 +1578,100 @@
    ],
    "pdfs": [],
    "aviso": "Este resumen se hizo a partir de los textos de la cátedra, varios escaneados, y tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Cubre parte de la unidad I y todavía no los prácticos por autor. Contrastalo con la bibliografía antes de citar."
+  },
+  {
+   "id": "antropo",
+   "nombre": "Epistemología y métodos de investigación social (Antropología)",
+   "anio": 2024,
+   "examen": "el final",
+   "apuntes": [
+    {
+     "id": "e1-universidad-saber-y-emancipacion",
+     "t": "Universidad, saber y emancipación (Unidad I)",
+     "clave": "E1",
+     "min": 24,
+     "preguntas": 15
+    },
+    {
+     "id": "e2-campo-cientifico-poder-y-verdad",
+     "t": "Campo científico, poder y verdad (Unidad II: condiciones de producción del conocimiento en la academia)",
+     "clave": "E2",
+     "min": 30,
+     "preguntas": 15
+    },
+    {
+     "id": "e3-nietzsche-federici-y-arango",
+     "t": "Nietzsche, Federici y la etnografía audiovisual",
+     "clave": "E3",
+     "min": 21,
+     "preguntas": 16
+    },
+    {
+     "id": "e3b-platon-fedon-y-republica-vii",
+     "t": "Platón: conocimiento, muerte y educación en el *Fedón* y la *República*",
+     "clave": "E3b",
+     "min": 10,
+     "preguntas": 14
+    },
+    {
+     "id": "e3c-butler-sometimiento-resistencia-resignificacion",
+     "t": "Butler: sometimiento, resistencia, resignificación",
+     "clave": "E3c",
+     "min": 12,
+     "preguntas": 14
+    },
+    {
+     "id": "e4a-foucault-la-verdad-y-las-formas-juridicas",
+     "t": "Poder, saber y sociedad disciplinaria (Foucault, cuarta conferencia y quinta)",
+     "clave": "E4a",
+     "min": 8,
+     "preguntas": 13
+    },
+    {
+     "id": "e4b-foucault-ciencia-y-saber",
+     "t": "Ciencia y saber (Foucault)",
+     "clave": "E4b",
+     "min": 7,
+     "preguntas": 13
+    },
+    {
+     "id": "e4c-ibanez-variaciones-sobre-el-relativismo",
+     "t": "Ibáñez: un mundo sin Iglesias, variaciones sobre el relativismo",
+     "clave": "E4c",
+     "min": 8,
+     "preguntas": 14
+    },
+    {
+     "id": "e4d-scavino-el-giro-linguistico",
+     "t": "Scavino: el giro lingüístico",
+     "clave": "E4d",
+     "min": 19,
+     "preguntas": 14
+    },
+    {
+     "id": "e5a-popper-la-logica-de-las-ciencias-sociales",
+     "t": "Popper y la lógica de las ciencias sociales",
+     "clave": "E5a",
+     "min": 9,
+     "preguntas": 15
+    },
+    {
+     "id": "e5b-kuhn-la-estructura-de-las-revoluciones-cientificas",
+     "t": "Kuhn: paradigmas, ciencia normal y revoluciones científicas",
+     "clave": "E5b",
+     "min": 12,
+     "preguntas": 15
+    },
+    {
+     "id": "e6a-boas-metodologia-y-metodos-de-la-etnologia",
+     "t": "Boas: del método comparativo al método histórico y a la dinámica cultural",
+     "clave": "E6a",
+     "min": 12,
+     "preguntas": 15
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Resumen de la cursada de Antropología (cátedra Glavich, 2024), una de las opciones del área de Metodología. Cubre las unidades I y II y parte de las demás: faltan varios textos. Tiene partes por verificar (marcadas como [verificar] o [reconstruido])."
   },
   {
    "id": "ingles",
@@ -1720,8 +1978,8 @@
    "id": "0914",
    "nombre": "Edición Editorial",
    "total": 39,
-   "resumidos": 14,
-   "en_proceso": 1,
+   "resumidos": 15,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 2: El libro como objeto",

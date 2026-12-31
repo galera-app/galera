@@ -2,6 +2,27 @@
  "nota": "Lo que va en el mail de los lunes (Novedades.gs) y en la pestaña Novedades. v: número de versión (obligatorio; ver CHANGELOG.md). tipo: herramientas | resumenes | fechas. perfil: estudiante (por defecto) | profesional | todos; el mail y la pestaña Novedades lo usan para mostrar a cada perfil lo suyo. materias: ids del plan (vacío = para todas). url: solo links a galera.com.ar/. Sumar una entrada por cada cosa que se publica; el script manda solo lo posterior al último envío de cada persona, así que las viejas no se reenvían.",
  "novedades": [
   {
+   "v": 228,
+   "fecha": "2026-12-31",
+   "tipo": "resumenes",
+   "perfil": "estudiante",
+   "materias": [
+    "0902",
+    "0905",
+    "0911",
+    "0915",
+    "0916",
+    "0918",
+    "0919",
+    "digital",
+    "literaria",
+    "metodologia"
+   ],
+   "titulo": "Cuatro materias nuevas en Resúmenes, y correcciones para repasar",
+   "texto": "Entran Registro y Organización de Materiales Editoriales, Marketing Editorial, Teoría y Análisis Literario y Epistemología y Métodos (Antropología). Entre esas y otras cinco materias son 61 apuntes nuevos, con preguntas para autoevaluarte, y un simulacro de Registro. Además comparé con los textos los apuntes de Corrección de Estilo y de Fundamentos de la Producción de Impresos, y corregí errores, también en algunas respuestas. Si ya los usaste, volvé a mirarlos antes de rendir.",
+   "url": "https://galera.com.ar/r/"
+  },
+  {
    "v": 227,
    "fecha": "2026-12-30",
    "tipo": "resumenes",
