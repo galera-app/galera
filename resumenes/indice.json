@@ -19,7 +19,7 @@
      "id": "e2-saussure-lengua-habla-valor",
      "t": "Saussure: lingüística estructural (lengua y habla, valor)",
      "clave": "T01b",
-     "min": 13,
+     "min": 14,
      "preguntas": 15
     },
     {
@@ -47,7 +47,7 @@
      "id": "e6-prescripcion-descripcion-y-academias",
      "t": "Prescripción, descripción, estandarización y academias (parte A)",
      "clave": "T06a",
-     "min": 29,
+     "min": 30,
      "preguntas": 15
     },
     {
@@ -107,17 +107,24 @@
      "preguntas": 14
     },
     {
+     "id": "e11c-modalidad-modo-y-actitudes-ahern",
+     "t": "TD - Modalidad, modo y actitudes proposicionales (Ahern)",
+     "clave": "TD",
+     "min": 11,
+     "preguntas": 15
+    },
+    {
      "id": "e12-impersonalidad-y-usos-de-se",
      "t": "Impersonalidad, sujetos arbitrarios y usos de *se*",
      "clave": "T11",
-     "min": 19,
+     "min": 25,
      "preguntas": 14
     },
     {
      "id": "e13a-locutor-ethos-y-generos-editoriales-tosi",
      "t": "Construcción del locutor, destinatario y ethos autoral; géneros editoriales",
      "clave": "T12a",
-     "min": 18,
+     "min": 19,
      "preguntas": 14
     },
     {
@@ -138,21 +145,21 @@
      "id": "g-gerundios-usos-y-tipos",
      "t": "Gerundios: usos correctos e incorrectos, tipos de gerundio",
      "clave": "T12c",
-     "min": 12,
+     "min": 17,
      "preguntas": 15
     },
     {
      "id": "m-tiempo-modo-condicionales-y-estructura-argumental",
      "t": "Tiempo, modo y aspecto: correlación, modalidad, aspectualidad, condicionales y estructura argumental",
      "clave": "T10c",
-     "min": 13,
+     "min": 16,
      "preguntas": 15
     },
     {
      "id": "d-determinativos-subjetivemas-y-convenciones-editoriales",
      "t": "Determinativos, subjetivemas y convenciones editoriales",
      "clave": "T05b",
-     "min": 14,
+     "min": 15,
      "preguntas": 15
     },
     {
@@ -166,7 +173,7 @@
      "id": "s-soluciones-practicos",
      "t": "Solucionario de las ejercitaciones (P01-P10 + modelo Tema 2)",
      "clave": "S",
-     "min": 47,
+     "min": 48,
      "preguntas": 0
     },
     {
@@ -236,7 +243,7 @@
      "id": "z3-simulacro-2do-parcial-b",
      "t": "Simulacro B del 2.º parcial (90 minutos, sin apuntes)",
      "clave": "Z3",
-     "min": 3,
+     "min": 4,
      "preguntas": 0
     },
     {
@@ -615,6 +622,13 @@
      "clave": "E9",
      "min": 28,
      "preguntas": 10
+    },
+    {
+     "id": "e10-normativa-internacional",
+     "t": "Normativa internacional: tratados, DMCA y directivas europeas",
+     "clave": "E10",
+     "min": 28,
+     "preguntas": 15
     }
    ],
    "pdfs": []
@@ -731,6 +745,27 @@
      "clave": "E4",
      "min": 33,
      "preguntas": 15
+    },
+    {
+     "id": "e5-zallo-economia-de-la-cultura",
+     "t": "Zallo: desenredando la economía de la cultura",
+     "clave": "E5",
+     "min": 11,
+     "preguntas": 14
+    },
+    {
+     "id": "e6-inteligencia-de-negocios-y-ti",
+     "t": "Inteligencia de negocios, gestión del conocimiento e inversión en TI",
+     "clave": "E6",
+     "min": 8,
+     "preguntas": 11
+    },
+    {
+     "id": "e7-teoria-general-de-sistemas-enfoque-practico",
+     "t": "Teoría General de Sistemas, un enfoque práctico",
+     "clave": "E7",
+     "min": 9,
+     "preguntas": 14
     },
     {
      "id": "z-simulacro",
@@ -860,6 +895,20 @@
      "t": "Generaciones digitales, transmedia, prosumo y preguntas por el medio",
      "clave": "E3",
      "min": 33,
+     "preguntas": 15
+    },
+    {
+     "id": "e4-morduchowicz-competencias-digitales",
+     "t": "Morduchowicz: competencias digitales",
+     "clave": "E4",
+     "min": 4,
+     "preguntas": 10
+    },
+    {
+     "id": "e5-paradigmas-ux-transmedia-y-television",
+     "t": "Paradigmas digitales, experiencia de usuario, transmedia y televisión",
+     "clave": "E5",
+     "min": 19,
      "preguntas": 15
     }
    ],
@@ -1113,6 +1162,114 @@
    "aviso": "Este resumen se hizo a partir de los textos, pero tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Contrastalas con la bibliografía antes de citar."
   },
   {
+   "id": "0918",
+   "nombre": "Marketing Editorial",
+   "anio": 2026,
+   "examen": "los parciales",
+   "apuntes": [
+    {
+     "id": "e1a-reingenieria-cx-y-organizaciones",
+     "t": "Reingeniería organizacional: negocio, CX y cultura",
+     "clave": "E1a",
+     "min": 16,
+     "preguntas": 15
+    },
+    {
+     "id": "e1b-mayonesa-y-orientacion-de-las-empresas",
+     "t": "Mayonesa (Levy) y orientación de las empresas (Valenzuela)",
+     "clave": "E1b",
+     "min": 12,
+     "preguntas": 15
+    },
+    {
+     "id": "e2-investigacion-segmentacion-y-consumidor",
+     "t": "Investigación de mercado, segmentación y comportamiento del consumidor",
+     "clave": "E2",
+     "min": 11,
+     "preguntas": 15
+    },
+    {
+     "id": "e3a-entorno-competitivo-y-tendencias",
+     "t": "Análisis del entorno competitivo y tendencias",
+     "clave": "E3a",
+     "min": 15,
+     "preguntas": 15
+    },
+    {
+     "id": "e3b-diagnostico-y-clasificacion-de-la-informacion",
+     "t": "Diagnóstico en entornos complejos y clasificación de la información",
+     "clave": "E3b",
+     "min": 12,
+     "preguntas": 15
+    },
+    {
+     "id": "e4-portfolio-catalogo-y-editoriales-emergentes",
+     "t": "Portfolio, catálogo y editoriales emergentes",
+     "clave": "E4",
+     "min": 11,
+     "preguntas": 14
+    },
+    {
+     "id": "e5-estrategia-mercado-y-decisiones",
+     "t": "Diapositivas de la cátedra: estrategia, mercado y decisiones",
+     "clave": "E5",
+     "min": 16,
+     "preguntas": 15
+    },
+    {
+     "id": "e6-producto-y-distribucion",
+     "t": "Producto y distribución",
+     "clave": "E6",
+     "min": 13,
+     "preguntas": 15
+    },
+    {
+     "id": "e7a-comunicaciones-integradas",
+     "t": "Comunicaciones integradas de marketing: diseño y administración",
+     "clave": "E7a",
+     "min": 16,
+     "preguntas": 15
+    },
+    {
+     "id": "e7b-identidad-de-marca-y-comunicacion-experiencial",
+     "t": "Identidad de marca, comunicación experiencial y cubiertas",
+     "clave": "E7b",
+     "min": 13,
+     "preguntas": 14
+    },
+    {
+     "id": "e8-precio",
+     "t": "Precio",
+     "clave": "E8",
+     "min": 20,
+     "preguntas": 15
+    },
+    {
+     "id": "e10-marketing-digital-y-edicion-universitaria",
+     "t": "Marketing digital y edición universitaria",
+     "clave": "E10",
+     "min": 15,
+     "preguntas": 12
+    },
+    {
+     "id": "e11-kotler-h2h",
+     "t": "Kotler: el Proceso H2H (repensar el marketing operativo)",
+     "clave": "E11",
+     "min": 9,
+     "preguntas": 15
+    },
+    {
+     "id": "e12-la-tirada-malumian",
+     "t": "La tirada: cuánto imprimir, cuándo reimprimir y qué hacer con lo que sobra",
+     "clave": "E12",
+     "min": 11,
+     "preguntas": 15
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Este resumen se hizo a partir de los textos y las diapositivas de la cátedra, varios escaneados. Lo marcado como [verificar] o [reconstruido] no se pudo confirmar en esos textos: contrastalo con la bibliografía antes de citar. Todavía no cubre los videos de la cátedra ni varios capítulos de Santesmases y de Kotler y Keller."
+  },
+  {
    "id": "0920",
    "nombre": "Fundamentos de Diseño Gráfico para Editores",
    "anio": 2026,
@@ -1193,6 +1350,72 @@
    "aviso": "Este resumen se hizo a partir de los textos de la cátedra, varios escaneados. Lo marcado como [verificar] o [reconstruido] no se pudo confirmar en esos textos: contrastalo con la bibliografía antes de citar."
   },
   {
+   "id": "tal",
+   "nombre": "Teoría y Análisis Literario (Letras)",
+   "anio": 2026,
+   "examen": "los parciales",
+   "apuntes": [
+    {
+     "id": "e1a-panesi-la-caja-de-herramientas",
+     "t": "Panesi: qué hacer (y qué no) con la teoría literaria",
+     "clave": "E1a",
+     "min": 11,
+     "preguntas": 15
+    },
+    {
+     "id": "e1b-piglia-complot-y-tres-propuestas",
+     "t": "Piglia: el complot y las tres propuestas",
+     "clave": "E1b",
+     "min": 14,
+     "preguntas": 14
+    },
+    {
+     "id": "e2a-formalismo-ruso",
+     "t": "Formalismo ruso: de la especificidad a la evolución literaria",
+     "clave": "E2a",
+     "min": 35,
+     "preguntas": 15
+    },
+    {
+     "id": "e2b-bajtin-dialogismo-y-carnaval",
+     "t": "Bajtín, dialogismo y carnaval (Unidad II b)",
+     "clave": "E2b",
+     "min": 26,
+     "preguntas": 15
+    },
+    {
+     "id": "e3-vanguardia-benjamin-y-reproductibilidad",
+     "t": "Vanguardia, Benjamin y reproductibilidad (Unidad III: estéticas de la ruptura)",
+     "clave": "E3",
+     "min": 41,
+     "preguntas": 15
+    },
+    {
+     "id": "e4-realismo-y-autonomia-lukacs-brecht-adorno",
+     "t": "La pulsión antimimética: realismo, vanguardia y autonomía del arte",
+     "clave": "E4",
+     "min": 26,
+     "preguntas": 15
+    },
+    {
+     "id": "e5-barthes-foucault-deleuze",
+     "t": "Barthes, Foucault, Deleuze y Guattari: las vanguardias teóricas (Unidad V)",
+     "clave": "E5",
+     "min": 36,
+     "preguntas": 15
+    },
+    {
+     "id": "e6-genero-molloy-perlongher-y-ocampo",
+     "t": "Género, pose y exceso: Molloy, Perlongher y Silvina Ocampo",
+     "clave": "E6",
+     "min": 30,
+     "preguntas": 15
+    }
+   ],
+   "pdfs": [],
+   "aviso": "Este resumen se hizo a partir de los textos de la cátedra, varios escaneados, y tiene partes por verificar (marcadas como [verificar] o [reconstruido]). Cubre parte de la unidad I y todavía no los prácticos por autor. Contrastalo con la bibliografía antes de citar."
+  },
+  {
    "id": "ingles",
    "nombre": "Inglés (niveles 1, 2 y 3)",
    "anio": 2026,
@@ -1232,8 +1455,8 @@
    "id": "0902",
    "nombre": "Introducción a la Actividad Editorial",
    "total": 41,
-   "resumidos": 10,
-   "en_proceso": 2,
+   "resumidos": 13,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 1",
@@ -1254,10 +1477,6 @@
     [
      "Unidad 1",
      "Cobo Borda, Gustavo (editor), Historia de las empresas editoriales de América Latina, Siglo XX, Colombia CERLALC, 2000."
-    ],
-    [
-     "Unidad 2",
-     "Epstein, Jason, “Decadencia y auge de las editoriales”, en La Gaceta, México, Fondo de Cultura Económica, Nueva Época, Núm. 238, octubre 1990, pp. 44-50."
     ],
     [
      "Unidad 2",
@@ -1439,8 +1658,8 @@
    "id": "0911",
    "nombre": "Corrección de Estilo",
    "total": 38,
-   "resumidos": 26,
-   "en_proceso": 3,
+   "resumidos": 27,
+   "en_proceso": 2,
    "faltan": [
     [
      "Unidad 1",
@@ -1606,8 +1825,8 @@
    "id": "0915",
    "nombre": "Registro y Organización de Materiales Editoriales",
    "total": 78,
-   "resumidos": 1,
-   "en_proceso": 51,
+   "resumidos": 57,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 2",
@@ -1627,22 +1846,6 @@
     ],
     [
      "Unidad 6",
-     "Abadal, Ernest (ed.). Revistas científicas: situación actual y retos de futuro. EdicionsUniversitat de Barcelona, 2017. http://www.publicacions.ub.edu/ficha.aspx? cod=08744"
-    ],
-    [
-     "Unidad 6",
-     "Abadal, E. & Rius Alcaraz, Ll. “Revistas científicas digitales: características e indicadores“. Revista de Universidad y Sociedad del Conocimiento (RUSC, UOC), v. 3, n. 1 (2006). http://dx.doi.org/10.7238/rusc.v3i1.272."
-    ],
-    [
-     "Unidad 6",
-     "Camacho Villalobos, M. E.; Rojas Porras, M. E. & Rojas Blanco, L. “El artículo científico para revista académica: Pautas para su planificación y edición de acuerdo con el modelo APA”. e-Ciencias de la Información, v. 4, n. 2 (2014). doi 10.15517/eci.v4i2.15129."
-    ],
-    [
-     "Unidad 6",
-     "Giménez Toledo, Elea; Juan Felipe Córdoba Restrepo, eds. Edición académica y difusión. Libro abierto en Iberoamérica. Bogotá: Editorial Universidad del Rosario - Editorial Comares, 2018."
-    ],
-    [
-     "Unidad 6",
      "International JournalofPsychoanalisis. “Notas para los colaboradores”. 2009."
     ],
     [
@@ -1656,10 +1859,6 @@
     [
      "Unidad 6",
      "Martínez Arellano, Filiberto F.; Palma Peña, Juan M. “Metadatos para la organización de publicaciones académicas”, En Filiberto Felipe Martínez Arellano, coord. Organización de la información con RDA : su presencia en los catálogos de bibliotecas de América Latina, p. 1-27. México: IIBI-UNAM, 2020. http://ru.iibi.unam.mx/jspui/handle/IIBI_UNAM/55"
-    ],
-    [
-     "Unidad 6",
-     "Unesco. Recomendación de la UNESCO sobre la Ciencia Abierta. Paris, 2021.https://unesdoc.unesco.org/ark:/48223/pf0000379949_spa"
     ],
     [
      "General",
@@ -1719,16 +1918,12 @@
    "id": "0916",
    "nombre": "Informática Aplicada a la Administración Editorial",
    "total": 38,
-   "resumidos": 19,
-   "en_proceso": 3,
+   "resumidos": 23,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 2: Dimensiones de la empresa editorial y sus requerimientos de información",
      "Alonso Erausquin, M. (2004). “Las señas del cambio”. El libro en un libro. Madrid, Torre."
-    ],
-    [
-     "Unidad 3: Fundamentos del enfoque sistémico aplicado a la organización editorial",
-     "Alonso Domínguez-Ríos, V. y López-Santillán, M. (2016). “Teoría General de Sistemas, un enfoque práctico”. Tecnociencia, vol. X, núm. 3. México, UAC."
     ],
     [
      "Unidad 3: Fundamentos del enfoque sistémico aplicado a la organización editorial",
@@ -1800,8 +1995,8 @@
    "id": "0918",
    "nombre": "Marketing Editorial",
    "total": 85,
-   "resumidos": 0,
-   "en_proceso": 31,
+   "resumidos": 31,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad 1: PRINCIPALES CONCEPTOS",
@@ -2025,8 +2220,8 @@
    "id": "0919",
    "nombre": "Derechos Editoriales y del Autor",
    "total": 18,
-   "resumidos": 4,
-   "en_proceso": 10,
+   "resumidos": 14,
+   "en_proceso": 0,
    "faltan": [
     [
      "General",
@@ -2058,13 +2253,9 @@
    "id": "0921",
    "nombre": "Edición Electrónica y Multimedia",
    "total": 42,
-   "resumidos": 20,
-   "en_proceso": 5,
+   "resumidos": 26,
+   "en_proceso": 0,
    "faltan": [
-    [
-     "Unidad 1",
-     "Murduchowicz, R. (2021). Competencias digitales. En Adolescentes, participación y ciudadanía digital (pp. 34–38). Fondo de Cultura Económica."
-    ],
     [
      "Unidad 1",
      "Neri, C. (2002). Textos, tramas y dígitos. En Bytes y papel (pp. 12–40). Editando Lo Digital."
@@ -2148,8 +2339,8 @@
    "id": "tal",
    "nombre": "Teoría y Análisis Literario (Letras)",
    "total": 40,
-   "resumidos": 0,
-   "en_proceso": 33,
+   "resumidos": 33,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad I",
@@ -2185,8 +2376,8 @@
    "id": "antropo",
    "nombre": "Epistemología y Metodología (Antropología)",
    "total": 40,
-   "resumidos": 3,
-   "en_proceso": 16,
+   "resumidos": 23,
+   "en_proceso": 0,
    "faltan": [
     [
      "Unidad III",
@@ -2205,24 +2396,8 @@
      "NIETZSCHE, F., “Cómo el ‘mundo verdadero’ acabó convirtiéndose en una fábula”. En: Crepúsculo de los ídolos, Madrid, Alianza, 2006, p. 57-58."
     ],
     [
-     "Unidad III",
-     "PLATÓN, Fedón, Madrid, Gredos, 1988, 64a-67d."
-    ],
-    [
-     "Unidad III",
-     "PLATÓN, República, Madrid, Gredos, 1988, VII, 514a - 519d."
-    ],
-    [
      "Unidad IV",
      "FOUCAULT, M., La verdad y las formas jurídicas, Barcelona, Gedisa, 1989, Primera conferencia, (pp. 13–33)."
-    ],
-    [
-     "Unidad IV",
-     "IBÁÑEZ, T., “Variaciones sobre el relativismo”, en: Municiones para disidentes, Barcelona, Gedisa, 2002."
-    ],
-    [
-     "Unidad IV",
-     "SCAVINO, D., “El giro lingüístico” En: La filosofía actual (Pensar sin certezas), Buenos Aires, Paidós, 2000."
     ],
     [
      "Unidad V",
